@@ -41,6 +41,7 @@
 .summary-list { display: grid; align-items: baseline; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-5); margin: 0; padding: var(--s-4) var(--s-5); background: var(--sand-100); border-radius: var(--r-md); }
 .summary-list dt { color: var(--ink-muted); font-size: var(--step--1); font-weight: 600; }
 .summary-list dd { margin: 0; font-weight: 700; }
+.booking__message { min-height: 0; padding: var(--s-3) var(--s-4); line-height: 1.5; resize: vertical; font-size: 0.95rem; }
 .booking__summary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
 .booking__note { color: var(--ink-muted); font-size: var(--step--1); }
 

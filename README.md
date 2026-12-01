@@ -44,10 +44,19 @@ tools/make-placeholders.mjs Generates the placeholder illustrations
 tests/  e2e/                Unit tests and browser checks
 ```
 
+## Hosting as a claude.ai Artifact
+
+```bash
+node tools/build-artifact.mjs   # writes .artifact/ (publishable) and .artifact-test/ (local test copy)
+```
+
+The artifact host wraps the page in its own skeleton, so the build strips the document tags, embeds the fonts as data URIs and turns scroll reveals off so everything is visible at rest.
+To test the built copy under a strict content-security policy: `SITE_ROOT=.artifact-test CSP=1 node e2e/shell.cjs`. Re-run the build after any change, then republish `.artifact/index.html`.
+
 ## How the booking bar works
 
 There is no backend. The visitor picks **Student room** or **Venue hire**, fills three fields, and the form validates inline.
-A summary step then offers **Send on WhatsApp** or **Send by email**, which open WhatsApp or the email app with the message already written.
+A summary step shows the exact message and offers **Send on WhatsApp**, **Send by email** (both open with the message already written) and **Copy message** for devices where neither opens.
 Buttons elsewhere on the page ("Enquire", "Check your date") preselect the matching option in the bar.
 
 ## Before launch

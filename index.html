@@ -214,12 +214,17 @@
           <div class="booking__summary" data-booking-summary hidden>
             <h3 data-summary-title tabindex="-1">Almost there. Send your enquiry</h3>
             <dl class="summary-list" data-summary-list></dl>
+            <div class="field">
+              <label for="booking-message">Your message</label>
+              <textarea id="booking-message" class="booking__message" rows="6" readonly></textarea>
+            </div>
             <div class="booking__summary-actions">
               <a class="btn btn--primary" data-send-whatsapp href="#booking" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send on WhatsApp</a>
               <a class="btn btn--outline" data-send-email href="#booking"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send by email</a>
+              <button class="btn btn--outline" type="button" data-copy-message><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> <span data-copy-label>Copy message</span></button>
               <button class="link-btn" type="button" data-edit>Edit details</button>
             </div>
-            <p class="booking__note">This opens WhatsApp or your email app with your message ready to send. We reply as soon as we can.</p>
+            <p class="booking__note">WhatsApp and email open with this message ready to send. If neither opens on your device, copy the message and send it to us any way you like.</p>
           </div>
 
           <noscript><p class="booking__note">The enquiry form needs JavaScript. Message us on <a href="https://wa.me/27000000000">WhatsApp</a> or email <a href="mailto:hello@abusekhovillage.example">hello@abusekhovillage.example</a> instead.</p></noscript>

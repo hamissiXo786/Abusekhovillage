@@ -1,3 +1,6 @@
 .superpowers/
 node_modules/
 .DS_Store
+.artifact/
+.artifact-test/
+.artifact-files.json

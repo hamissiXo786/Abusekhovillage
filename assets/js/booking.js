@@ -21,6 +21,8 @@ export function initBooking() {
   const summary = root.querySelector('[data-booking-summary]');
   const live = root.querySelector('[data-booking-live]');
   const today = todayISO();
+  const COPY_IDLE = 'Copy message';
+  const copyLabel = summary.querySelector('[data-copy-label]');
 
   root.querySelectorAll('input[type="date"]').forEach((input) => { input.min = today; });
   initTabs(root.querySelector('[role="tablist"]'));
@@ -53,6 +55,9 @@ export function initBooking() {
     const mail = summary.querySelector('[data-send-email]');
     try { wa.href = buildWhatsAppUrl(SITE.whatsapp, message); wa.hidden = false; } catch { wa.hidden = true; }
     mail.href = buildMailtoUrl(SITE.email, `${SUBJECTS[kind]}: ${SITE.name}`, message);
+    const box = summary.querySelector('#booking-message');
+    box.value = message;
+    copyLabel.textContent = COPY_IDLE;
     flow.hidden = true; summary.hidden = false;
     summary.querySelector('[data-summary-title]').focus();
     live.textContent = 'Your enquiry is ready. Choose WhatsApp or email to send it.';
@@ -65,6 +70,21 @@ export function initBooking() {
     form?.querySelector('input, select')?.focus();
   };
   summary.querySelector('[data-edit]').addEventListener('click', editDetails);
+
+  // Copy works without WhatsApp or an email app. If the clipboard is refused, select the text so Ctrl/Cmd+C works.
+  summary.querySelector('[data-copy-message]').addEventListener('click', async () => {
+    const box = summary.querySelector('#booking-message');
+    try {
+      await navigator.clipboard.writeText(box.value);
+      copyLabel.textContent = 'Copied';
+      live.textContent = 'Message copied to the clipboard.';
+    } catch {
+      box.focus(); box.select();
+      copyLabel.textContent = 'Press Ctrl+C to copy';
+      live.textContent = 'Your message is selected. Press Control or Command plus C to copy it.';
+    }
+    setTimeout(() => { copyLabel.textContent = COPY_IDLE; }, 2500);
+  });
 
   root.querySelectorAll('form[data-kind]').forEach((form) => {
     const kind = form.dataset.kind;
