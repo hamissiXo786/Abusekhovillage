@@ -1,0 +1,11 @@
+{
+  "name": "abusekho-village",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Abusekho Village marketing site (static HTML/CSS/JS)",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/"
+  }
+}
