@@ -274,6 +274,22 @@ garden('gallery-garden.svg', 1200, 900, {
   trees: ['#2f5a3c', '#3f6f4a', '#244a33'], path: '#d9c39a', wood: '#5a3f27', flowers: ['#f6c9cf', '#f3d28b', '#fbf3e3'],
 });
 
+
+function mapPlaceholder(file, w, h) {
+  const r = rng(77);
+  let b = `<rect width="${w}" height="${h}" fill="#e9e2cf"/>`;
+  for (let i = 0; i < 38; i++) {
+    const x = r() * w, y = r() * h, bw = 70 + r() * 150, bh = 50 + r() * 110;
+    b += `<rect x="${f(x)}" y="${f(y)}" width="${f(bw)}" height="${f(bh)}" rx="10" fill="${r() > 0.82 ? '#cfe0bd' : '#f5f0e2'}"/>`;
+  }
+  b += `<path d="M-20 ${h * 0.72} C ${w * 0.25} ${h * 0.55}, ${w * 0.45} ${h * 0.95}, ${w * 0.7} ${h * 0.68} S ${w} ${h * 0.5} ${w + 20} ${h * 0.58}" stroke="#bcd7dd" stroke-width="46" fill="none"/>`;
+  const road = (d, wd) => `<path d="${d}" stroke="#fffaf0" stroke-width="${wd}" fill="none" stroke-linecap="round"/>`;
+  b += road(`M-20 ${h * 0.3} L${w + 20} ${h * 0.38}`, 26) + road(`M${w * 0.28} -20 L${w * 0.36} ${h + 20}`, 22) + road(`M${w * 0.7} -20 L${w * 0.62} ${h + 20}`, 18) + road(`M-20 ${h * 0.12} L${w + 20} ${h * 0.08}`, 12);
+  b += `<ellipse cx="${w * 0.5}" cy="${h * 0.62}" rx="26" ry="9" fill="#14281f" opacity=".25"/><path d="M${w * 0.5} ${h * 0.6} c-34 -48 -52 -72 -52 -100 a52 52 0 1 1 104 0 c0 28 -18 52 -52 100z" fill="#b4532f"/><circle cx="${w * 0.5}" cy="${h * 0.6 - 100}" r="20" fill="#fbf7f0"/>`;
+  writeFileSync(new URL(file, OUT), wrap(w, h, 'Illustrated map with a location pin', '', b));
+}
+mapPlaceholder('map-placeholder.svg', 1200, 900);
+
 // favicon / logo mark
 const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14281f"/><circle cx="32" cy="22" r="8" fill="#e2ab4e"/><path d="M10 46 L32 30 L54 46" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 46 V54 H46 V46" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>\n`;
 writeFileSync(new URL('favicon.svg', OUT), mark);

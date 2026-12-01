@@ -85,4 +85,20 @@ export function initBooking() {
     form.addEventListener('input', (e) => { if (e.target.name) setError(form, e.target.name, null); });
     form.addEventListener('change', (e) => { if (e.target.name) setError(form, e.target.name, null); });
   });
+
+  // "Enquire" / "Reserve" buttons elsewhere on the page preselect the booking bar: data-prefill="room:single" or "venue:wedding".
+  const PREFILL_FIELD = { room: 'roomType', venue: 'eventType' };
+  document.querySelectorAll('[data-prefill]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const [kind, value] = el.dataset.prefill.split(':');
+      if (!PREFILL_FIELD[kind]) return;
+      if (!summary.hidden) editDetails();
+      document.getElementById(`tab-${kind}`).click();
+      const select = document.getElementById(`${kind}-${PREFILL_FIELD[kind]}`);
+      select.value = value;
+      setError(root.querySelector(`form[data-kind="${kind}"]`), PREFILL_FIELD[kind], null);
+      const first = root.querySelector(`form[data-kind="${kind}"] input`);
+      setTimeout(() => first.focus({ preventScroll: true }), 450);
+    });
+  });
 }
