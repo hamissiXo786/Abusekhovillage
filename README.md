@@ -75,7 +75,12 @@ All animation lives in `assets/css/motion.css` and `assets/js/reveal.js`.
 
 The site is published by GitHub Actions to **https://hamissixo786.github.io/Abusekhovillage/**.
 
-**One-time setup (about 30 seconds):** in the repository go to **Settings > Pages > Build and deployment > Source** and choose **GitHub Actions**. Then open the **Actions** tab, pick **Deploy to GitHub Pages** and click **Run workflow** (it also runs on every push to `main`).
+**One-time setup (about a minute, three clicks):**
+1. **Settings > Branches > Default branch**: switch it to `main`. Pages only deploys from the default branch unless you change the `github-pages` environment rules.
+2. **Settings > Pages > Build and deployment > Source**: choose **GitHub Actions**.
+3. Open the **Actions** tab, pick **Deploy to GitHub Pages** and click **Run workflow**. After this it runs by itself on every push to `main`.
+
+Until step 2 is done the deploy workflow fails at "Set up Pages" with "Get Pages site failed ... Pages enabled": that is expected, not a bug.
 
 How it works:
 - `tools/build-pages.mjs` copies only the website files into `_site/` (no tests, tools, README or credits), makes the share-image and canonical URLs absolute, adds `404.html`, `robots.txt` and `.nojekyll`.
