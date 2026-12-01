@@ -3,7 +3,7 @@
 Static marketing site for **Abusekho Village**: student accommodation (room enquiries) and venue hire for weddings and events.
 Plain HTML, CSS and JavaScript. There is no framework and no build step.
 
-> **Status:** Home page complete. All copy, prices, contact details, testimonials and imagery are **placeholders** (see [Before launch](#before-launch)).
+> **Status:** Home page complete, in the place's black-and-white branding with real photography. Copy, prices, contact details and testimonials are **placeholders**, and the photos are **stand-ins** (see [Before launch](#before-launch)).
 
 ## Run it
 
@@ -27,7 +27,7 @@ npm run e2e       # layout, accessibility, keyboard and interaction checks in re
 
 ```
 index.html                  Home page
-assets/css/tokens.css       Colors, type scale, spacing, shadows: change the brand here
+assets/css/tokens.css       The whole palette (black, white, greys), type scale, spacing, shadows: re-brand here
 assets/css/fonts.css        Self-hosted fonts (latin subset)
 assets/css/base.css         Reset, typography, focus styles, utilities
 assets/css/components.css   Buttons, header, drawer, footer, form fields, tabs
@@ -40,8 +40,10 @@ assets/js/tabs.js           Accessible tabs (used by the booking bar and the ven
 assets/js/carousel.js       Testimonials carousel (no autoplay)
 assets/js/nav.js            Header, mobile drawer, back-to-top
 assets/js/reveal.js         Scroll reveals (skipped when the visitor prefers reduced motion)
-assets/img/                 Placeholder illustrations: swap for real photos
-tools/make-placeholders.mjs Generates the placeholder illustrations
+assets/img/photos/          Stand-in photographs (WebP, two sizes each) + manifest.json
+assets/img/CREDITS.md       Photographer, source and licence for every photo
+assets/img/                 Favicon, map graphic, share image
+tools/make-placeholders.mjs Generates the favicon and the greyscale map graphic
 tests/  e2e/                Unit tests and browser checks
 ```
 
@@ -75,13 +77,19 @@ Buttons elsewhere on the page ("Enquire", "Check your date") preselect the match
 Replace the placeholders. Search for `Your Street`, `27000000000`, `abusekhovillage.example` and `Sample testimonial`.
 
 - [ ] **Contact details**: `assets/js/config.js`, plus the phone, email, WhatsApp and address that are repeated in `index.html` (drawer, contact section, footer, no-JS note). The `+27` number is a placeholder, not an assumption about your country.
-- [ ] **Photos**: replace the files in `assets/img/` (keep the names, or update the `<img src>`), and set real `alt` text. Use ~1200×900 WebP/JPEG; keep the hero under ~200 KB.
+- [ ] **Photos**: the 16 photos in `assets/img/photos/` are **stand-ins** from Pexels (free for commercial use) chosen to suggest a Southern African setting. They are not photographs of Abusekho Village, and a few interiors and halls look generic or non-regional. Replace them with real photos: drop in files with the same names and pixel sizes (hero 1920×1080 and 960×540; others 1200×900 and 600×450, WebP) and update that slot in `manifest.json` and `CREDITS.md`. Budgets: hero ≤ 170 KB, others ≤ 110 KB (`npm run e2e` enforces them). Re-generate `assets/img/og-image.jpg` from the new hero.
+- [ ] **Photo credits**: one photographer name (venue-wedding) was confirmed from a single source, so check it on the Pexels page. Credits are not legally required but are kept in `CREDITS.md`.
 - [ ] **Prices**: room cards say "Rates on request". Replace with real prices when you have them.
 - [ ] **Claims to confirm**: security, Wi-Fi, laundry, parking, backup power, "easy to reach", lease lengths (6/10/12 months), room features.
 - [ ] **Testimonials**: sample text. Use real, permissioned reviews.
 - [ ] **Footer**: remove the "Placeholder content" line. Add real social links (currently generic `facebook.com` / `instagram.com`).
 - [ ] **Share image**: `og:image` and the JSON-LD `image` must be **absolute URLs** once the domain is known. Add `og:url`, a canonical link, and your address and phone to the JSON-LD.
 - [ ] **Hosting**: serve with long cache lifetimes for `/assets/` (Lighthouse flags this on the dev server) and gzip/brotli.
+
+## Brand
+
+Primary and secondary brand colours are **black and white**. The interface uses only black, white and neutral greys, with every colour defined in `assets/css/tokens.css`. Only the error red and success green are coloured, and only for form states. Photos keep their natural colour.
+Primary buttons are black on light surfaces and white on dark ones, and the focus ring flips the same way. `e2e/brand.cjs` fails the build if any gold, green or other colour appears in the UI or CSS.
 
 ## Quality bar (checked on this build)
 

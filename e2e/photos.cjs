@@ -69,7 +69,10 @@ const KB = 1024;
   check('width/height attributes match the real aspect ratio (no layout shift)', info.length >= 16 && info.every((i) => Math.abs(i.w / i.h - i.nw / i.nh) < 0.01), JSON.stringify(info.filter((i) => Math.abs(i.w / i.h - i.nw / i.nh) >= 0.01).map((i) => `${i.src} ${i.w}x${i.h} vs ${i.nw}x${i.nh}`)));
   check('content photos have descriptive alt text (hero and promo banners are decorative: empty alt)', info.length >= 16 && info.every((i) => /hero-|promo-/.test(i.src) ? i.alt === '' : (i.alt && i.alt.length >= 15)), JSON.stringify(info.filter((i) => !(/hero-|promo-/.test(i.src) ? i.alt === '' : (i.alt && i.alt.length >= 15))).map((i) => i.src)));
   const hero = info.find((i) => /hero-/.test(i.src));
-  check('hero is eager and high priority; every other photo is lazy', !!hero && hero.loading !== 'lazy' && hero.fp === 'high' && info.filter((i) => !/hero-/.test(i.src)).every((i) => i.loading === 'lazy'), JSON.stringify(info.map((i) => [i.src, i.loading, i.fp])));
+  // Initial markup is what counts: main.js deliberately flips hidden venue-tab images to eager once that section nears the viewport.
+  const tags = [...html.matchAll(/<img\b[^>]*photos\/[^>]*>/g)].map((m) => m[0]);
+  const heroTag = tags.find((x) => /hero-/.test(x)) || '';
+  check('markup: hero is eager and high priority; every other photo is loading="lazy"', tags.length >= 16 && /fetchpriority="high"/.test(heroTag) && !/loading="lazy"/.test(heroTag) && tags.filter((x) => !/hero-/.test(x)).every((x) => /loading="lazy"/.test(x)), JSON.stringify(tags.filter((x) => !/hero-/.test(x) && !/loading="lazy"/.test(x)).map((x) => x.slice(0, 80))));
   check('desktop picks the 1920 hero; no photo is upscaled beyond its file', hero && /hero-1920/.test(hero.src) && info.every((i) => i.nw >= Math.min(i.rw, 1) ));
   check('all photos are served as image/webp', d.types.size >= 16 && [...d.types.values()].every((t) => t.type === 'image/webp'), JSON.stringify([...d.types.entries()].filter(([, t]) => t.type !== 'image/webp')));
   const m = await run(390, 844);

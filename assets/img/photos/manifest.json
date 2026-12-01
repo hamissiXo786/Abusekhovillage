@@ -1,0 +1,292 @@
+{
+  "slots": {
+    "hero": {
+      "alt": "Dusty gravel road through acacia bushveld at golden-hour sunset, with a lone wildebeest crossing in the distance",
+      "photographer": "Natalie Chiasson Weyers",
+      "source": "https://www.pexels.com/photo/5280678/",
+      "license": "Pexels License",
+      "width": 1920,
+      "height": 1080,
+      "files": [
+        {
+          "file": "hero-960.webp",
+          "width": 960
+        },
+        {
+          "file": "hero-1920.webp",
+          "width": 1920
+        }
+      ]
+    },
+    "intro": {
+      "alt": "Traditional round thatched hut with decorated mud walls behind a low stone wall on a grassy hillside under a bright sky",
+      "photographer": "Elina Emeleeva",
+      "source": "https://www.pexels.com/photo/20427056/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "intro-600.webp",
+          "width": 600
+        },
+        {
+          "file": "intro-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "room-single": {
+      "alt": "Tidy single bedroom with a white bed, a small desk and office chair, and wooden flooring in bright natural light",
+      "photographer": "Mateusz Pielech",
+      "source": "https://www.pexels.com/photo/39338470/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "room-single-600.webp",
+          "width": 600
+        },
+        {
+          "file": "room-single-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "room-sharing": {
+      "alt": "Sunlit room with two single beds made up with rose-coloured bedspreads and padded headboards",
+      "photographer": "Ahmet ÇÖTÜR",
+      "source": "https://www.pexels.com/photo/28054887/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "room-sharing-600.webp",
+          "width": 600
+        },
+        {
+          "file": "room-sharing-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "room-premium": {
+      "alt": "Spacious warm-toned bedroom with a large white king bed, writing desk, fireplace and arched windows",
+      "photographer": "Moussa Idrissi",
+      "source": "https://www.pexels.com/photo/34672503/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "room-premium-600.webp",
+          "width": 600
+        },
+        {
+          "file": "room-premium-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "venue-wedding": {
+      "alt": "Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch",
+      "photographer": "Lukas Blazek",
+      "source": "https://www.pexels.com/photo/574011/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "venue-wedding-600.webp",
+          "width": 600
+        },
+        {
+          "file": "venue-wedding-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "venue-events": {
+      "alt": "Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains",
+      "photographer": "Mehmed Lukavackic",
+      "source": "https://www.pexels.com/photo/36028895/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "venue-events-600.webp",
+          "width": 600
+        },
+        {
+          "file": "venue-events-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "venue-gardens": {
+      "alt": "Wide garden venue in afternoon light, with a green aisle lined with white flowers leading to a leafy floral arch, wooden chairs either side and wooded hills beyond",
+      "photographer": "Jonathan Borba",
+      "source": "https://www.pexels.com/photo/35985249/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "venue-gardens-600.webp",
+          "width": 600
+        },
+        {
+          "file": "venue-gardens-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "venue-catering": {
+      "alt": "Long rustic banqueting table laid with glassware, amber tumblers, folded napkins and cutlery in warm light",
+      "photographer": "Lelani Badenhorst",
+      "source": "https://www.pexels.com/photo/6789692/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "venue-catering-600.webp",
+          "width": 600
+        },
+        {
+          "file": "venue-catering-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "promo-early": {
+      "alt": "Study desk with an open textbook and pens in front of a laptop and keyboard, with a small slice of cake",
+      "photographer": "Nishino Minase",
+      "source": "https://www.pexels.com/photo/33936499/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "promo-early-600.webp",
+          "width": 600
+        },
+        {
+          "file": "promo-early-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "promo-wedding": {
+      "alt": "Close-up of two gold wedding rings resting on white satin roses and floral decorations",
+      "photographer": "Mochammad Algi",
+      "source": "https://www.pexels.com/photo/9967319/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "promo-wedding-600.webp",
+          "width": 600
+        },
+        {
+          "file": "promo-wedding-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "gallery-1": {
+      "alt": "Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky",
+      "photographer": "Zak H",
+      "source": "https://www.pexels.com/photo/33399776/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "gallery-1-600.webp",
+          "width": 600
+        },
+        {
+          "file": "gallery-1-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "gallery-2": {
+      "alt": "Bright lounge with a cream sofa, table lamp, built-in shelves and tall windows looking onto trees",
+      "photographer": "Curtis Adams",
+      "source": "https://www.pexels.com/photo/16641324/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "gallery-2-600.webp",
+          "width": 600
+        },
+        {
+          "file": "gallery-2-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "gallery-3": {
+      "alt": "Long wooden banquet table with tall candles and flowers on a garden lawn under strings of lights at dusk",
+      "photographer": "Josh Withers",
+      "source": "https://www.pexels.com/photo/26975888/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "gallery-3-600.webp",
+          "width": 600
+        },
+        {
+          "file": "gallery-3-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "gallery-4": {
+      "alt": "Candlelit long wooden banquet table at an evening reception, with blush napkins, glass candle holders, a pale table runner and rustic chairs on a timber floor",
+      "photographer": "Aşkın polat",
+      "source": "https://www.pexels.com/photo/30742026/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "gallery-4-600.webp",
+          "width": 600
+        },
+        {
+          "file": "gallery-4-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "gallery-5": {
+      "alt": "Sandy garden path winding between lush leafy plants and orange flowers in dappled sunlight under overhanging trees",
+      "photographer": "Magda Ehlers",
+      "source": "https://www.pexels.com/photo/9890612/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "gallery-5-600.webp",
+          "width": 600
+        },
+        {
+          "file": "gallery-5-1200.webp",
+          "width": 1200
+        }
+      ]
+    }
+  }
+}

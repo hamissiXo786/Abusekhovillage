@@ -16,7 +16,7 @@
   <meta property="og:image" content="assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preload" as="image" href="assets/img/hero.svg" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/img/photos/hero-960.webp 960w, assets/img/photos/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -124,7 +124,7 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero__img" src="assets/img/hero.svg" alt="" width="1920" height="1080" fetchpriority="high">
+      <img class="hero__img" src="assets/img/photos/hero-1920.webp" srcset="assets/img/photos/hero-960.webp 960w, assets/img/photos/hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="container hero__content">
         <p class="hero__kicker"><span>Student living</span><span>Weddings</span><span>Events</span></p>
@@ -248,7 +248,7 @@
           </div>
         </div>
         <figure class="intro__media" data-reveal="right">
-          <img src="assets/img/gallery-village.svg" alt="Illustration of the village's cottages at golden hour" width="1200" height="900" loading="lazy">
+          <img src="assets/img/photos/intro-1200.webp" srcset="assets/img/photos/intro-600.webp 600w, assets/img/photos/intro-1200.webp 1200w" sizes="(min-width: 900px) 46vw, calc(100vw - 32px)" alt="Traditional round thatched hut with decorated mud walls behind a low stone wall on a grassy hillside under a bright sky" width="1200" height="900" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
@@ -289,7 +289,7 @@
         </div>
         <div class="cards">
           <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/room-single.svg" alt="Illustration of a single room with a bed, lamp and window" width="1200" height="900" loading="lazy"></div>
+            <div class="card__media"><img src="assets/img/photos/room-single-1200.webp" srcset="assets/img/photos/room-single-600.webp 600w, assets/img/photos/room-single-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Tidy single bedroom with a white bed, a small desk and office chair, and wooden flooring in bright natural light" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="card__body">
               <h3>Single Room</h3>
               <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> 1 bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Study desk</li></ul>
@@ -298,7 +298,7 @@
             <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:single">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>
           <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/room-sharing.svg" alt="Illustration of a shared room with two beds" width="1200" height="900" loading="lazy"></div>
+            <div class="card__media"><img src="assets/img/photos/room-sharing-1200.webp" srcset="assets/img/photos/room-sharing-600.webp 600w, assets/img/photos/room-sharing-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Sunlit room with two single beds made up with rose-coloured bedspreads and padded headboards" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="card__body">
               <h3>Sharing Room</h3>
               <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> 2 beds</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Shared with 1</li></ul>
@@ -307,7 +307,7 @@
             <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:sharing">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>
           <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/room-premium.svg" alt="Illustration of a premium en-suite room with a large bed and armchair" width="1200" height="900" loading="lazy"></div>
+            <div class="card__media"><img src="assets/img/photos/room-premium-1200.webp" srcset="assets/img/photos/room-premium-600.webp 600w, assets/img/photos/room-premium-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Spacious warm-toned bedroom with a large white king bed, writing desk, fireplace and arched windows" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="card__body">
               <h3>Premium En-suite</h3>
               <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Large bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Private bathroom</li></ul>
@@ -333,7 +333,7 @@
           <button class="venue-tab" role="tab" type="button" id="vt-catering" aria-controls="vp-catering" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="venue-tab__label">Catering</span></button>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-wedding" aria-labelledby="vt-wedding">
-          <img src="assets/img/venue-wedding.svg" alt="Illustration of an outdoor wedding ceremony with a floral arch" width="1200" height="900" loading="lazy">
+          <img src="assets/img/photos/venue-wedding-1200.webp" srcset="assets/img/photos/venue-wedding-600.webp 600w, assets/img/photos/venue-wedding-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Weddings</h3>
             <p>Exchange vows outdoors and celebrate in the same place, so your guests never have far to go.</p>
@@ -342,7 +342,7 @@
           </div>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-events" aria-labelledby="vt-events" hidden>
-          <img src="assets/img/venue-events.svg" alt="Illustration of a banquet hall with long tables and string lights" width="1200" height="900" loading="lazy">
+          <img src="assets/img/photos/venue-events-1200.webp" srcset="assets/img/photos/venue-events-600.webp 600w, assets/img/photos/venue-events-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Events and functions</h3>
             <p>Birthdays, graduations, family gatherings and corporate days with flexible layouts.</p>
@@ -351,7 +351,7 @@
           </div>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-gardens" aria-labelledby="vt-gardens" hidden>
-          <img src="assets/img/venue-gardens.svg" alt="Illustration of a garden with a pergola and lanterns" width="1200" height="900" loading="lazy">
+          <img src="assets/img/photos/venue-gardens-1200.webp" srcset="assets/img/photos/venue-gardens-600.webp 600w, assets/img/photos/venue-gardens-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Wooden garden pergola draped with ivy and fairy lights, with white lanterns hanging against the sky and treetops" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Gardens and ceremonies</h3>
             <p>Landscaped gardens and a pergola make a ready-made backdrop for ceremonies and photos.</p>
@@ -360,7 +360,7 @@
           </div>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-catering" aria-labelledby="vt-catering" hidden>
-          <img src="assets/img/venue-catering.svg" alt="Illustration of a dinner table with plates, glasses and candles" width="1200" height="900" loading="lazy">
+          <img src="assets/img/photos/venue-catering-1200.webp" srcset="assets/img/photos/venue-catering-600.webp 600w, assets/img/photos/venue-catering-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Long rustic banqueting table laid with glassware, amber tumblers, folded napkins and cutlery in warm light" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Catering and tables</h3>
             <p>Tell us what you have in mind and we will help you shape the menu and table setting.</p>
@@ -433,7 +433,7 @@
     <section class="section promos" aria-label="Offers and enquiries">
       <div class="container promos__grid">
         <article class="promo" data-reveal="left">
-          <img src="assets/img/promo-early.svg" alt="" width="1200" height="800" loading="lazy">
+          <img src="assets/img/photos/promo-early-1200.webp" srcset="assets/img/photos/promo-early-600.webp 600w, assets/img/photos/promo-early-1200.webp 1200w" sizes="(min-width: 800px) 588px, calc(100vw - 32px)" alt="" width="1200" height="900" loading="lazy" decoding="async">
           <div class="promo__body">
             <span class="eyebrow">New academic year</span>
             <h3>Secure your room early</h3>
@@ -442,7 +442,7 @@
           </div>
         </article>
         <article class="promo" data-reveal="right">
-          <img src="assets/img/promo-wedding.svg" alt="" width="1200" height="800" loading="lazy">
+          <img src="assets/img/photos/promo-wedding-1200.webp" srcset="assets/img/photos/promo-wedding-600.webp 600w, assets/img/photos/promo-wedding-1200.webp 1200w" sizes="(min-width: 800px) 588px, calc(100vw - 32px)" alt="" width="1200" height="900" loading="lazy" decoding="async">
           <div class="promo__body">
             <span class="eyebrow">Weddings and events</span>
             <h3>Planning your big day?</h3>
@@ -461,11 +461,11 @@
           <p>Rooms, grounds and celebrations. A full gallery is coming soon.</p>
         </div>
         <div class="gallery">
-          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/gallery-village.svg" alt="The village's cottages at golden hour" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-room.svg" alt="A bright study room with a window" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-wedding.svg" alt="A wedding ceremony lawn with white chairs" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-hall.svg" alt="A reception hall lit by string lights" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-garden.svg" alt="The garden at dusk with lanterns" width="1200" height="900" loading="lazy"></figure>
+          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/photos/gallery-1-1200.webp" srcset="assets/img/photos/gallery-1-600.webp 600w, assets/img/photos/gallery-1-1200.webp 1200w" sizes="(min-width: 800px) 50vw, 100vw" alt="Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-2-1200.webp" srcset="assets/img/photos/gallery-2-600.webp 600w, assets/img/photos/gallery-2-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Bright lounge with a cream sofa, table lamp, built-in shelves and tall windows looking onto trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-3-1200.webp" srcset="assets/img/photos/gallery-3-600.webp 600w, assets/img/photos/gallery-3-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Long wooden banquet table with tall candles and flowers on a garden lawn under strings of lights at dusk" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-4-1200.webp" srcset="assets/img/photos/gallery-4-600.webp 600w, assets/img/photos/gallery-4-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Spacious reception hall with golden velvet chairs, round tables, a glowing wall ornament and a lit buffet counter" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-5-1200.webp" srcset="assets/img/photos/gallery-5-600.webp 600w, assets/img/photos/gallery-5-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Sandy garden path winding between lush leafy plants and orange flowers in dappled sunlight under overhanging trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
