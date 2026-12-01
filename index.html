@@ -100,7 +100,111 @@
   </div>
 
   <main id="main">
-    <!-- M2+: hero, booking bar and content sections are added here -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img class="hero__img" src="assets/img/hero.svg" alt="" width="1920" height="1080" fetchpriority="high">
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="hero__kicker"><span>Student living</span><span>Weddings</span><span>Events</span></p>
+        <h1 class="hero__title" id="hero-title">Abusekho Village</h1>
+        <p class="hero__tagline">A home for your studies. A setting for your story.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#rooms">Find a room <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline-light" href="#venue">Plan your wedding</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <div class="booking__card">
+          <h2 class="visually-hidden" id="booking-title">Check availability or request a quote</h2>
+
+          <div data-booking-flow>
+            <div class="tabs" role="tablist" aria-label="What are you looking for?">
+              <button class="tabs__tab" role="tab" type="button" id="tab-room" aria-controls="panel-room" aria-selected="true">Student room</button>
+              <button class="tabs__tab" role="tab" type="button" id="tab-venue" aria-controls="panel-venue" aria-selected="false" tabindex="-1">Venue hire</button>
+            </div>
+
+            <div role="tabpanel" id="panel-room" aria-labelledby="tab-room">
+              <form class="booking__form" data-kind="room" novalidate>
+                <div class="field">
+                  <label for="room-moveIn">Move-in date</label>
+                  <input type="date" id="room-moveIn" name="moveIn" required>
+                  <p class="field__error" id="room-moveIn-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="room-lease">Lease length</label>
+                  <select id="room-lease" name="lease" required>
+                    <option value="" selected disabled>Select</option>
+                    <option value="6">6 months</option>
+                    <option value="10">10 months</option>
+                    <option value="12">12 months</option>
+                  </select>
+                  <p class="field__error" id="room-lease-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="room-roomType">Room type</label>
+                  <select id="room-roomType" name="roomType" required>
+                    <option value="" selected disabled>Select</option>
+                    <option value="single">Single room</option>
+                    <option value="sharing">Sharing room</option>
+                    <option value="premium">Premium en-suite room</option>
+                  </select>
+                  <p class="field__error" id="room-roomType-error" hidden></p>
+                </div>
+                <div class="field field--action">
+                  <span class="field__spacer" aria-hidden="true">&nbsp;</span>
+                  <button class="btn btn--primary btn--block" type="submit">Check availability</button>
+                </div>
+              </form>
+            </div>
+
+            <div role="tabpanel" id="panel-venue" aria-labelledby="tab-venue" hidden>
+              <form class="booking__form" data-kind="venue" novalidate>
+                <div class="field">
+                  <label for="venue-eventDate">Event date</label>
+                  <input type="date" id="venue-eventDate" name="eventDate" required>
+                  <p class="field__error" id="venue-eventDate-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="venue-eventType">Event type</label>
+                  <select id="venue-eventType" name="eventType" required>
+                    <option value="" selected disabled>Select</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="function">Function or celebration</option>
+                    <option value="corporate">Corporate event</option>
+                    <option value="other">Other event</option>
+                  </select>
+                  <p class="field__error" id="venue-eventType-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="venue-guests">Guests</label>
+                  <input type="number" id="venue-guests" name="guests" inputmode="numeric" min="1" max="1000" step="1" placeholder="e.g. 120" required>
+                  <p class="field__error" id="venue-guests-error" hidden></p>
+                </div>
+                <div class="field field--action">
+                  <span class="field__spacer" aria-hidden="true">&nbsp;</span>
+                  <button class="btn btn--primary btn--block" type="submit">Request a quote</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="booking__summary" data-booking-summary hidden>
+            <h3 data-summary-title tabindex="-1">Almost there. Send your enquiry</h3>
+            <dl class="summary-list" data-summary-list></dl>
+            <div class="booking__summary-actions">
+              <a class="btn btn--primary" data-send-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send on WhatsApp</a>
+              <a class="btn btn--outline" data-send-email><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send by email</a>
+              <button class="link-btn" type="button" data-edit>Edit details</button>
+            </div>
+            <p class="booking__note">This opens WhatsApp or your email app with your message ready to send. We reply as soon as we can.</p>
+          </div>
+
+          <p class="visually-hidden" role="status" aria-live="polite" data-booking-live></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact">
@@ -150,7 +254,7 @@
   <button class="to-top" type="button" aria-label="Back to top" data-visible="false"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 
   <div class="action-bar">
-    <a class="btn btn--primary btn--sm" href="#booking">Book / Enquire</a>
+    <a class="btn btn--primary btn--sm" href="#booking">Book now</a>
     <a class="btn btn--outline btn--sm" href="https://wa.me/27000000000" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
   </div>
 </body>
