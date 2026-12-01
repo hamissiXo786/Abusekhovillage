@@ -11,7 +11,7 @@ All photographs are used under the Pexels License (free for commercial use, no a
 - Photographer: Natalie Chiasson Weyers
 - Source: https://www.pexels.com/photo/5280678/
 - Licence: Pexels License
-- Files: `hero-960.webp`, `hero-1920.webp`
+- Files: `hero-960.webp`, `hero-1920.webp`, `hero-portrait-720.webp`, `hero-portrait-1080.webp` (the portrait files are a 9:16 crop of the same photo, served to portrait screens)
 
 ## intro
 

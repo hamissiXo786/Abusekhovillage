@@ -16,7 +16,8 @@
   <meta property="og:image" content="assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preload" as="image" imagesrcset="assets/img/photos/hero-960.webp 960w, assets/img/photos/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-aspect-ratio: 1/1)" imagesrcset="assets/img/photos/hero-portrait-720.webp 720w, assets/img/photos/hero-portrait-1080.webp 1080w" imagesizes="max(100vw, 56.25vh)" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-aspect-ratio: 101/100)" imagesrcset="assets/img/photos/hero-960.webp 960w, assets/img/photos/hero-1920.webp 1920w" imagesizes="max(100vw, 177.8vh)" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -124,7 +125,10 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero__img" src="assets/img/photos/hero-1920.webp" srcset="assets/img/photos/hero-960.webp 960w, assets/img/photos/hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/photos/hero-portrait-720.webp 720w, assets/img/photos/hero-portrait-1080.webp 1080w" sizes="max(100vw, 56.25vh)">
+        <img class="hero__img" src="assets/img/photos/hero-1920.webp" srcset="assets/img/photos/hero-960.webp 960w, assets/img/photos/hero-1920.webp 1920w" sizes="max(100vw, 177.8vh)" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      </picture>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="container hero__content">
         <p class="hero__kicker"><span>Student living</span><span>Weddings</span><span>Events</span></p>
@@ -248,7 +252,7 @@
           </div>
         </div>
         <figure class="intro__media" data-reveal="right">
-          <img src="assets/img/photos/intro-1200.webp" srcset="assets/img/photos/intro-600.webp 600w, assets/img/photos/intro-1200.webp 1200w" sizes="(min-width: 900px) 46vw, calc(100vw - 32px)" alt="Traditional round thatched hut with decorated mud walls behind a low stone wall on a grassy hillside under a bright sky" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/intro-1200.webp" srcset="assets/img/photos/intro-600.webp 600w, assets/img/photos/intro-1200.webp 1200w" sizes="(min-width: 1240px) 525px, (min-width: 900px) calc(47.5vw - 76px), calc(100vw - 32px)" alt="Traditional round thatched hut with decorated mud walls behind a low stone wall on a grassy hillside under a bright sky" width="1200" height="900" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
@@ -280,7 +284,7 @@
       </div>
     </section>
 
-    <section class="section section--sand" id="rooms" aria-labelledby="rooms-title">
+    <section class="section section--alt" id="rooms" aria-labelledby="rooms-title">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Student accommodation</span>
@@ -333,7 +337,7 @@
           <button class="venue-tab" role="tab" type="button" id="vt-catering" aria-controls="vp-catering" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="venue-tab__label">Catering</span></button>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-wedding" aria-labelledby="vt-wedding">
-          <img src="assets/img/photos/venue-wedding-1200.webp" srcset="assets/img/photos/venue-wedding-600.webp 600w, assets/img/photos/venue-wedding-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/venue-wedding-1200.webp" srcset="assets/img/photos/venue-wedding-600.webp 600w, assets/img/photos/venue-wedding-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Weddings</h3>
             <p>Exchange vows outdoors and celebrate in the same place, so your guests never have far to go.</p>
@@ -342,7 +346,7 @@
           </div>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-events" aria-labelledby="vt-events" hidden>
-          <img src="assets/img/photos/venue-events-1200.webp" srcset="assets/img/photos/venue-events-600.webp 600w, assets/img/photos/venue-events-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/venue-events-1200.webp" srcset="assets/img/photos/venue-events-600.webp 600w, assets/img/photos/venue-events-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Events and functions</h3>
             <p>Birthdays, graduations, family gatherings and corporate days with flexible layouts.</p>
@@ -351,7 +355,7 @@
           </div>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-gardens" aria-labelledby="vt-gardens" hidden>
-          <img src="assets/img/photos/venue-gardens-1200.webp" srcset="assets/img/photos/venue-gardens-600.webp 600w, assets/img/photos/venue-gardens-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Wooden garden pergola draped with ivy and fairy lights, with white lanterns hanging against the sky and treetops" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/venue-gardens-1200.webp" srcset="assets/img/photos/venue-gardens-600.webp 600w, assets/img/photos/venue-gardens-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Wide garden venue in afternoon light, with a green aisle lined with white flowers leading to a leafy floral arch, wooden chairs either side and wooded hills beyond" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Gardens and ceremonies</h3>
             <p>Landscaped gardens and a pergola make a ready-made backdrop for ceremonies and photos.</p>
@@ -360,7 +364,7 @@
           </div>
         </div>
         <div class="venue-panel" role="tabpanel" id="vp-catering" aria-labelledby="vt-catering" hidden>
-          <img src="assets/img/photos/venue-catering-1200.webp" srcset="assets/img/photos/venue-catering-600.webp 600w, assets/img/photos/venue-catering-1200.webp 1200w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Long rustic banqueting table laid with glassware, amber tumblers, folded napkins and cutlery in warm light" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/venue-catering-1200.webp" srcset="assets/img/photos/venue-catering-600.webp 600w, assets/img/photos/venue-catering-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Long rustic banqueting table laid with glassware, amber tumblers, folded napkins and cutlery in warm light" width="1200" height="900" loading="lazy" decoding="async">
           <div class="venue-panel__body">
             <h3>Catering and tables</h3>
             <p>Tell us what you have in mind and we will help you shape the menu and table setting.</p>
@@ -391,7 +395,7 @@
       </div>
     </section>
 
-    <section class="section section--sand testimonials" aria-labelledby="testi-title">
+    <section class="section section--alt testimonials" aria-labelledby="testi-title">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Testimonials</span>
@@ -453,7 +457,7 @@
       </div>
     </section>
 
-    <section class="section section--sand" id="gallery" aria-labelledby="gallery-title">
+    <section class="section section--alt" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Gallery</span>
@@ -461,11 +465,11 @@
           <p>Rooms, grounds and celebrations. A full gallery is coming soon.</p>
         </div>
         <div class="gallery">
-          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/photos/gallery-1-1200.webp" srcset="assets/img/photos/gallery-1-600.webp 600w, assets/img/photos/gallery-1-1200.webp 1200w" sizes="(min-width: 800px) 50vw, 100vw" alt="Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky" width="1200" height="900" loading="lazy" decoding="async"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-2-1200.webp" srcset="assets/img/photos/gallery-2-600.webp 600w, assets/img/photos/gallery-2-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Bright lounge with a cream sofa, table lamp, built-in shelves and tall windows looking onto trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-3-1200.webp" srcset="assets/img/photos/gallery-3-600.webp 600w, assets/img/photos/gallery-3-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Long wooden banquet table with tall candles and flowers on a garden lawn under strings of lights at dusk" width="1200" height="900" loading="lazy" decoding="async"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-4-1200.webp" srcset="assets/img/photos/gallery-4-600.webp 600w, assets/img/photos/gallery-4-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Spacious reception hall with golden velvet chairs, round tables, a glowing wall ornament and a lit buffet counter" width="1200" height="900" loading="lazy" decoding="async"></figure>
-          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-5-1200.webp" srcset="assets/img/photos/gallery-5-600.webp 600w, assets/img/photos/gallery-5-1200.webp 1200w" sizes="(min-width: 800px) 25vw, 50vw" alt="Sandy garden path winding between lush leafy plants and orange flowers in dappled sunlight under overhanging trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/photos/gallery-1-1200.webp" srcset="assets/img/photos/gallery-1-600.webp 600w, assets/img/photos/gallery-1-1200.webp 1200w" sizes="(min-width: 800px) 66vw, 100vw" alt="Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-2-1200.webp" srcset="assets/img/photos/gallery-2-600.webp 600w, assets/img/photos/gallery-2-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Bright lounge with a cream sofa, table lamp, built-in shelves and tall windows looking onto trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-3-1200.webp" srcset="assets/img/photos/gallery-3-600.webp 600w, assets/img/photos/gallery-3-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Long wooden banquet table with tall candles and flowers on a garden lawn under strings of lights at dusk" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-4-1200.webp" srcset="assets/img/photos/gallery-4-600.webp 600w, assets/img/photos/gallery-4-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Candlelit long wooden banquet table at an evening reception, with blush napkins, glass candle holders, a pale table runner and rustic chairs on a timber floor" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-5-1200.webp" srcset="assets/img/photos/gallery-5-600.webp 600w, assets/img/photos/gallery-5-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Sandy garden path winding between lush leafy plants and orange flowers in dappled sunlight under overhanging trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>

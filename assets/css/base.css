@@ -36,7 +36,7 @@ main, .site-footer { overflow-x: clip; }
 
 .container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--section-y); }
-.section--sand, .section--alt { background: var(--surface-alt); }
+.section--alt { background: var(--surface-alt); }
 .section--dark { background: var(--dark); color: var(--on-dark); }
 
 .visually-hidden {
@@ -66,3 +66,11 @@ main, .site-footer { overflow-x: clip; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Browser defaults are blue: keep text selection, native pickers and controls on brand. */
+:root { accent-color: var(--black); }
+::selection { background: var(--black); color: var(--white); }
+.section--dark ::selection, .site-footer ::selection, .hero ::selection, .promo ::selection, .drawer ::selection { background: var(--white); color: var(--black); }
+input[type="date"]::-webkit-datetime-edit-month-field:focus,
+input[type="date"]::-webkit-datetime-edit-day-field:focus,
+input[type="date"]::-webkit-datetime-edit-year-field:focus { background: var(--black); color: var(--white); outline: none; }

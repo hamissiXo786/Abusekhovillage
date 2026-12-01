@@ -20,7 +20,8 @@ Then open <http://localhost:8080>.
 ```bash
 npm test          # unit tests: booking validation, message and URL building (Node's built-in runner, no install needed)
 npm install       # one-off, installs Playwright for the browser checks
-npm run e2e       # layout, accessibility, keyboard and interaction checks in real Chromium (100+ checks)
+npm run e2e       # layout, accessibility, keyboard, motion, brand-colour, photo and pixel-contrast checks in real Chromium (200+ checks)
+npm run e2e:selftest   # proves the brand guard can fail: plants off-brand colours in throwaway copies and requires them to be rejected (~2 min)
 ```
 
 ## What's where
@@ -77,7 +78,7 @@ Buttons elsewhere on the page ("Enquire", "Check your date") preselect the match
 Replace the placeholders. Search for `Your Street`, `27000000000`, `abusekhovillage.example` and `Sample testimonial`.
 
 - [ ] **Contact details**: `assets/js/config.js`, plus the phone, email, WhatsApp and address that are repeated in `index.html` (drawer, contact section, footer, no-JS note). The `+27` number is a placeholder, not an assumption about your country.
-- [ ] **Photos**: the 16 photos in `assets/img/photos/` are **stand-ins** from Pexels (free for commercial use) chosen to suggest a Southern African setting. They are not photographs of Abusekho Village, and a few interiors and halls look generic or non-regional. Replace them with real photos: drop in files with the same names and pixel sizes (hero 1920×1080 and 960×540; others 1200×900 and 600×450, WebP) and update that slot in `manifest.json` and `CREDITS.md`. Budgets: hero ≤ 170 KB, others ≤ 110 KB (`npm run e2e` enforces them). Re-generate `assets/img/og-image.jpg` from the new hero.
+- [ ] **Photos**: the 16 photos in `assets/img/photos/` are **stand-ins** from Pexels (free for commercial use) chosen to suggest a Southern African setting. They are not photographs of Abusekho Village, and a few interiors and halls look generic or non-regional. Replace them with real photos: drop in files with the same names and pixel sizes (hero 1920×1080 and 960×540; others 1200×900 and 600×450, WebP) and update that slot in `manifest.json` and `CREDITS.md`. Budgets: hero ≤ 170 KB, others ≤ 110 KB (`npm run e2e` enforces them). Then run `npm run og` to regenerate the share image (`assets/img/og-image.jpg`) from the new hero. The hero also has a 9:16 portrait crop (`hero-portrait-720/1080.webp`) for phones: re-crop it from your new photo too.
 - [ ] **Photo credits**: one photographer name (venue-wedding) was confirmed from a single source, so check it on the Pexels page. Credits are not legally required but are kept in `CREDITS.md`.
 - [ ] **Prices**: room cards say "Rates on request". Replace with real prices when you have them.
 - [ ] **Claims to confirm**: security, Wi-Fi, laundry, parking, backup power, "easy to reach", lease lengths (6/10/12 months), room features.
@@ -89,11 +90,11 @@ Replace the placeholders. Search for `Your Street`, `27000000000`, `abusekhovill
 ## Brand
 
 Primary and secondary brand colours are **black and white**. The interface uses only black, white and neutral greys, with every colour defined in `assets/css/tokens.css`. Only the error red and success green are coloured, and only for form states. Photos keep their natural colour.
-Primary buttons are black on light surfaces and white on dark ones, and the focus ring flips the same way. `e2e/brand.cjs` fails the build if any gold, green or other colour appears in the UI or CSS.
+Primary buttons are black on light surfaces and white on dark ones, and the focus ring flips the same way. `e2e/brand.cjs` fails if any colour appears in the UI or CSS (in any syntax: hex, rgb, hsl, oklch, named), including in hover/focus states, pseudo-elements and the map graphic. `e2e/contrast.cjs` measures the real contrast of white text over the photos at six screen sizes.
 
 ## Quality bar (checked on this build)
 
-- Lighthouse, mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Desktop: 92 / 100 / 100 / 100.
+- Lighthouse, mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Desktop: 89 / 100 / 100 / 100 (the real photos and a 6-file CSS load cost about 0.1 s of First Contentful Paint on the simulated desktop profile; mobile is unaffected).
 - axe-core: 0 violations across default, mobile, drawer-open, validation-error, summary and tab states.
 - WCAG: AA text contrast, 3:1 control boundaries, 44 px touch targets, visible focus, skip link, reduced-motion support, keyboard-operable tabs, drawer and carousel.
 - No third-party requests (fonts are self-hosted).

@@ -27,8 +27,6 @@
   /* Functional states: the ONLY coloured values in the interface (form validation) */
   --danger: #a3261d;        /* on white 7.4:1, on danger-tint 6.8:1 */
   --danger-tint: #fdf3f1;   /* background of aria-invalid fields */
-  --success: #1f6b45;       /* on white 6.5:1 */
-  --success-tint: #eef7f1;
 
   /* Translucent neutrals (all black or white with alpha: never tinted) */
   --glass-light: rgb(255 255 255 / 0.94);        /* scrolled header and mobile action bar over the page */
@@ -41,7 +39,7 @@
   /* Scrims over photos: white text must stay legible over BRIGHT photos (>= .45 black behind header and kicker,
      >= .7 behind promo text). Steps are deliberate, so the photo still shows through. */
   --scrim-header: linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
-  --scrim-hero: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.65) 100%);
+  --scrim-hero: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.68) 100%); /* measured: hero kicker >= 4.5:1 at 360-1440px (e2e/contrast.cjs) */
   --scrim-promo: linear-gradient(to top, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.78) 48%, rgb(0 0 0 / 0.2) 100%);
   --scrim-drawer: rgb(0 0 0 / 0.6);
 

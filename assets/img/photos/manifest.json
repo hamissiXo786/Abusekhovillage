@@ -16,6 +16,16 @@
           "file": "hero-1920.webp",
           "width": 1920
         }
+      ],
+      "portrait": [
+        {
+          "file": "hero-portrait-720.webp",
+          "width": 720
+        },
+        {
+          "file": "hero-portrait-1080.webp",
+          "width": 1080
+        }
       ]
     },
     "intro": {
