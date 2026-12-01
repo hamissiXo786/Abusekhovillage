@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
   <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
@@ -235,7 +236,7 @@
 
     <section class="section intro" id="village" aria-labelledby="intro-title">
       <div class="container intro__grid">
-        <div class="intro__text" data-reveal>
+        <div class="intro__text" data-reveal="left">
           <span class="eyebrow">Welcome to Abusekho Village</span>
           <h2 id="intro-title">Where student life and special occasions come together</h2>
           <p>Abusekho Village is a place to settle in, study well and feel at home. The same grounds host weddings and celebrations, so there is always something worth looking forward to.</p>
@@ -245,7 +246,7 @@
             <a class="link-arrow" href="#venue">See the venue <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-        <figure class="intro__media" data-reveal>
+        <figure class="intro__media" data-reveal="right">
           <img src="assets/img/gallery-village.svg" alt="Illustration of the village's cottages at golden hour" width="1200" height="900" loading="lazy">
         </figure>
       </div>
@@ -280,13 +281,13 @@
 
     <section class="section section--sand" id="rooms" aria-labelledby="rooms-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="eyebrow">Student accommodation</span>
           <h2 id="rooms-title">Room options</h2>
           <p>Pick the space that fits how you live and study. Every room includes a bed, desk, storage and Wi-Fi.</p>
         </div>
         <div class="cards">
-          <article class="card" data-reveal>
+          <article class="card" data-reveal="scale">
             <div class="card__media"><img src="assets/img/room-single.svg" alt="Illustration of a single room with a bed, lamp and window" width="1200" height="900" loading="lazy"></div>
             <div class="card__body">
               <h3>Single Room</h3>
@@ -295,7 +296,7 @@
             </div>
             <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:single">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>
-          <article class="card" data-reveal>
+          <article class="card" data-reveal="scale">
             <div class="card__media"><img src="assets/img/room-sharing.svg" alt="Illustration of a shared room with two beds" width="1200" height="900" loading="lazy"></div>
             <div class="card__body">
               <h3>Sharing Room</h3>
@@ -304,7 +305,7 @@
             </div>
             <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:sharing">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>
-          <article class="card" data-reveal>
+          <article class="card" data-reveal="scale">
             <div class="card__media"><img src="assets/img/room-premium.svg" alt="Illustration of a premium en-suite room with a large bed and armchair" width="1200" height="900" loading="lazy"></div>
             <div class="card__body">
               <h3>Premium En-suite</h3>
@@ -319,7 +320,7 @@
 
     <section class="section section--dark venue" id="venue" aria-labelledby="venue-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="eyebrow">Venue hire</span>
           <h2 id="venue-title">Make your day unforgettable</h2>
           <p>From intimate gatherings to full wedding celebrations, our grounds and halls give your event room to breathe.</p>
@@ -371,7 +372,7 @@
 
     <section class="section" id="amenities" aria-labelledby="amenities-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="eyebrow">Everyday comfort</span>
           <h2 id="amenities-title">Amenities that make life easier</h2>
           <p>The practical things, handled, so you can get on with your studies or your celebration.</p>
@@ -391,7 +392,7 @@
 
     <section class="section section--sand testimonials" aria-labelledby="testi-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="eyebrow">Testimonials</span>
           <h2 id="testi-title">What our guests say</h2>
         </div>
@@ -430,7 +431,7 @@
 
     <section class="section promos" aria-label="Offers and enquiries">
       <div class="container promos__grid">
-        <article class="promo" data-reveal>
+        <article class="promo" data-reveal="left">
           <img src="assets/img/promo-early.svg" alt="" width="1200" height="800" loading="lazy">
           <div class="promo__body">
             <span class="eyebrow">New academic year</span>
@@ -439,7 +440,7 @@
             <a class="btn btn--primary" href="#booking" data-prefill="room:single">Reserve a room <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
-        <article class="promo" data-reveal>
+        <article class="promo" data-reveal="right">
           <img src="assets/img/promo-wedding.svg" alt="" width="1200" height="800" loading="lazy">
           <div class="promo__body">
             <span class="eyebrow">Weddings and events</span>
@@ -453,24 +454,24 @@
 
     <section class="section section--sand" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <span class="eyebrow">Gallery</span>
           <h2 id="gallery-title">A look around</h2>
           <p>Rooms, grounds and celebrations. A full gallery is coming soon.</p>
         </div>
         <div class="gallery">
-          <figure class="gallery__item gallery__item--feature" data-reveal><img src="assets/img/gallery-village.svg" alt="The village's cottages at golden hour" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal><img src="assets/img/gallery-room.svg" alt="A bright study room with a window" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal><img src="assets/img/gallery-wedding.svg" alt="A wedding ceremony lawn with white chairs" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal><img src="assets/img/gallery-hall.svg" alt="A reception hall lit by string lights" width="1200" height="900" loading="lazy"></figure>
-          <figure class="gallery__item" data-reveal><img src="assets/img/gallery-garden.svg" alt="The garden at dusk with lanterns" width="1200" height="900" loading="lazy"></figure>
+          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/gallery-village.svg" alt="The village's cottages at golden hour" width="1200" height="900" loading="lazy"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-room.svg" alt="A bright study room with a window" width="1200" height="900" loading="lazy"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-wedding.svg" alt="A wedding ceremony lawn with white chairs" width="1200" height="900" loading="lazy"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-hall.svg" alt="A reception hall lit by string lights" width="1200" height="900" loading="lazy"></figure>
+          <figure class="gallery__item" data-reveal="scale"><img src="assets/img/gallery-garden.svg" alt="The garden at dusk with lanterns" width="1200" height="900" loading="lazy"></figure>
         </div>
       </div>
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
-        <div data-reveal>
+        <div data-reveal="left">
           <span class="eyebrow">Get in touch</span>
           <h2 id="contact-title">Visit or enquire</h2>
           <p class="contact__lead">Questions about a room or your event? Message us and we will reply as soon as we can.</p>
@@ -481,7 +482,7 @@
             <li><span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Email</strong><a href="mailto:hello@abusekhovillage.example">hello@abusekhovillage.example</a></div></li>
           </ul>
         </div>
-        <div class="map" data-reveal>
+        <div class="map" data-reveal="right">
           <img src="assets/img/map-placeholder.svg" alt="" width="1200" height="900" loading="lazy">
           <div class="map__card">
             <strong>Abusekho Village</strong>
@@ -496,7 +497,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
-        <div class="site-footer__brand">
+        <div class="site-footer__brand" data-reveal>
           <a class="brand" href="#top">
             <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c3a2c"/><circle cx="32" cy="22" r="8" fill="#e2ab4e"/><path d="M10 46L32 30l22 16" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 46v8h28v-8" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Stay &amp; Celebrate</span></span>
@@ -508,7 +509,7 @@
             <a href="https://wa.me/27000000000" aria-label="Chat with Abusekho Village on WhatsApp" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
           </div>
         </div>
-        <div class="site-footer__links">
+        <div class="site-footer__links" data-reveal>
           <h2>Explore</h2>
           <ul>
             <li><a href="#village">The Village</a></li>
@@ -517,11 +518,11 @@
             <li><a href="#gallery">Gallery</a></li>
           </ul>
         </div>
-        <div class="site-footer__contact">
+        <div class="site-footer__contact" data-reveal>
           <h2>Visit</h2>
           <address>Abusekho Village<br>Your Street, Your Town<br><span>(address to be confirmed)</span></address>
         </div>
-        <div class="site-footer__contact">
+        <div class="site-footer__contact" data-reveal>
           <h2>Enquiries</h2>
           <ul>
             <li><a href="tel:+27000000000">+27 00 000 0000</a></li>

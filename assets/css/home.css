@@ -21,11 +21,10 @@
 .hero__content > :nth-child(2) { animation-delay: 80ms; }
 .hero__content > :nth-child(3) { animation-delay: 160ms; }
 .hero__content > :nth-child(4) { animation-delay: 240ms; }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
 /* ---------- Booking bar (overlaps the hero) ---------- */
 .booking { position: relative; z-index: 2; margin-top: -4.5rem; padding-bottom: var(--s-8); }
-.booking__card { padding: var(--s-5); background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-3); }
+.booking__card { padding: var(--s-5); background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-3); overflow-x: clip; }
 .booking__form { display: grid; gap: var(--s-4); align-items: start; }
 .booking__form .field__spacer { display: none; }
 @media (min-width: 640px) { .booking__form { grid-template-columns: repeat(2, 1fr); } }
@@ -145,13 +144,6 @@
 .map__card span { color: var(--ink-muted); font-size: var(--step--1); margin-bottom: var(--s-2); }
 @media (min-width: 900px) { .contact__grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--s-9); } }
 
-/* ---------- Scroll reveals (only active when JS adds .js-reveal) ---------- */
-/* The hidden state is applied with no transition (so nothing flashes out on load);
-   .js-reveal-ready is added a frame later to switch the fade-in on. */
-.js-reveal [data-reveal] { opacity: 0; transform: translateY(28px); }
-.js-reveal-ready [data-reveal] { transition: opacity 800ms var(--ease) var(--reveal-delay, 0ms), transform 800ms var(--ease) var(--reveal-delay, 0ms); }
-.js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
-
 /* ---------- Venue hire ---------- */
 .venue { background: radial-gradient(60rem 30rem at 85% -10%, rgb(226 171 78 / 0.14), transparent 60%), radial-gradient(50rem 30rem at 0% 110%, rgb(42 83 64 / 0.6), transparent 60%), var(--forest-900); }
 .venue-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); max-width: 40rem; margin: 0 auto var(--s-7); }
@@ -164,9 +156,8 @@
 .venue-tab[aria-selected="true"] .venue-tab__icon { background: var(--gold-400); border-color: var(--gold-400); color: var(--forest-950); transform: scale(1.06); }
 @media (min-width: 700px) { .venue-tab { font-size: 0.8125rem; } .venue-tab__icon { width: 72px; height: 72px; } }
 
-.venue-panel { display: grid; overflow: hidden; background: var(--sand-50); color: var(--ink); border-radius: var(--r-lg); box-shadow: var(--shadow-3); animation: panel-in var(--t-med) var(--ease) both; }
+.venue-panel { display: grid; overflow: hidden; background: var(--sand-50); color: var(--ink); border-radius: var(--r-lg); box-shadow: var(--shadow-3); }
 .venue-panel[hidden] { display: none; }
-@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
 .venue-panel img { width: 100%; height: 100%; min-height: 15rem; aspect-ratio: 4 / 3; }
 .venue-panel__body { display: grid; gap: var(--s-4); align-content: center; justify-items: start; padding: var(--s-6); }
 .venue-panel__body h3 { font-size: var(--step-3); }

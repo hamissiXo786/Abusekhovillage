@@ -23,6 +23,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 address { font-style: normal; }
 figure { margin: 0; }
+/* Elements that slide in from the side must never widen the page (iOS Safari can pan a body that overflows). */
+main, .site-footer { overflow-x: clip; }
 
 :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 4px; }
 .on-dark :focus-visible, .site-header :focus-visible { outline-color: var(--gold-300); }

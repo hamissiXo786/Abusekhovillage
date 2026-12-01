@@ -32,6 +32,7 @@ assets/css/fonts.css        Self-hosted fonts (latin subset)
 assets/css/base.css         Reset, typography, focus styles, utilities
 assets/css/components.css   Buttons, header, drawer, footer, form fields, tabs
 assets/css/home.css         Section styles for the home page
+assets/css/motion.css       Every slide and fade animation, in one place
 assets/js/config.js         WhatsApp number, email, phone: edit here first
 assets/js/booking-logic.js  Pure, unit-tested logic (validation, messages, URLs)
 assets/js/booking.js        Booking bar behaviour
@@ -50,8 +51,18 @@ tests/  e2e/                Unit tests and browser checks
 node tools/build-artifact.mjs   # writes .artifact/ (publishable) and .artifact-test/ (local test copy)
 ```
 
-The artifact host wraps the page in its own skeleton, so the build strips the document tags, embeds the fonts as data URIs and turns scroll reveals off so everything is visible at rest.
+The artifact host wraps the page in its own skeleton, so the build strips the document tags and embeds the fonts as data URIs. Nothing else differs from the source site.
 To test the built copy under a strict content-security policy: `SITE_ROOT=.artifact-test CSP=1 node e2e/shell.cjs`. Re-run the build after any change, then republish `.artifact/index.html`.
+
+## Motion
+
+All animation lives in `assets/css/motion.css` and `assets/js/reveal.js`.
+
+- **Scroll reveals:** add `data-reveal` to any element. Variants: `data-reveal="left"`, `"right"`, `"scale"`, `"fade"` (default slides up). Siblings stagger automatically, and section headings reveal piece by piece.
+- **Load sequence:** header, hero image, hero text, booking card and the mobile action bar.
+- **Panels:** tab panels slide in the direction of travel. The drawer links, validation errors and the booking summary also slide and fade.
+- **Rules:** only `transform` and `opacity` animate, so nothing shifts the layout. Everything is skipped for visitors who prefer reduced motion. Content stays visible if scripts fail.
+- **Keep the headline sliding, not fading.** Browsers ignore an element that fades up from `opacity: 0` when picking the Largest Contentful Paint, which cost 1.3 s of LCP when tried. `e2e/motion.cjs` guards this.
 
 ## How the booking bar works
 

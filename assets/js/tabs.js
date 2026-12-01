@@ -7,14 +7,22 @@ export function initTabs(tablist) {
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   const panelFor = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
 
+  let current = -1; // index of the selected tab; -1 until the initial state is set
+
   const select = (tab, { focus = false } = {}) => {
+    const index = tabs.indexOf(tab);
+    // Direction of travel decides which way the incoming panel slides (not set for the initial state or a re-click).
+    const dir = current === -1 || index === current ? null : index > current ? 'forward' : 'back';
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
       const panel = panelFor(t);
-      if (panel) panel.hidden = !on;
+      if (!panel) return;
+      if (on && dir) panel.dataset.dir = dir;
+      panel.hidden = !on;
     });
+    current = index;
     if (focus) tab.focus();
     tablist.dispatchEvent(new CustomEvent('tabchange', { bubbles: true, detail: { tab, panel: panelFor(tab) } }));
   };

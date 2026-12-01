@@ -20,11 +20,13 @@ export function initCarousel(root) {
     return b;
   });
 
+  root.classList.add('is-ready'); // slides only dim once JS can also mark the active one
   let current = -1;
   const update = () => {
     const i = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
     if (i === current) return;
     current = i;
+    slides.forEach((sl, k) => sl.classList.toggle('is-active', k === i));
     dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     prev.disabled = i === 0;
     next.disabled = i === slides.length - 1;

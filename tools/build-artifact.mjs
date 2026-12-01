@@ -4,7 +4,6 @@
 // What changes versus the source site, and why:
 //  - The artifact host wraps the page in its own <html>/<head>/<body>, so those tags (and the charset and viewport meta) are removed.
 //  - Fonts are embedded as data: URIs (the one font source an artifact is always allowed to use).
-//  - Scroll reveals are switched off (data-reveal removed) so every section is visible without scrolling to trigger it.
 //  - The title becomes a plain name.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -24,8 +23,7 @@ html = html
   .replace(/<meta charset[^>]*>\s*/i, '')
   .replace(/<meta name="viewport"[^>]*>\s*/i, '')
   .replace(/<link rel="preload" as="font"[^>]*>\s*/g, '')
-  .replace(/<title>[\s\S]*?<\/title>/, '<title>Abusekho Village</title>')
-  .replace(/\sdata-reveal(="")?(?=[\s>])/g, '');
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Abusekho Village</title>');
 if (/<(html|head|body)\b/i.test(html)) throw new Error('document tags remain');
 
 // fonts -> data URIs

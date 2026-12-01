@@ -7,7 +7,7 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test \"tests/*.test.js\"",
-    "e2e": "node e2e/shell.cjs && node e2e/booking.cjs && node e2e/sections.cjs && node e2e/interactive.cjs && node e2e/edge.cjs",
+    "e2e": "node e2e/shell.cjs && node e2e/booking.cjs && node e2e/sections.cjs && node e2e/interactive.cjs && node e2e/edge.cjs && node e2e/motion.cjs",
     "placeholders": "node tools/make-placeholders.mjs"
   },
   "devDependencies": {

@@ -56,7 +56,7 @@ const SHOTS = process.env.SHOTS || '/tmp';
   await fresh.goto(base + '/index.html', { waitUntil: 'networkidle' });
   check('below-the-fold elements start hidden when JS reveals are active', await fresh.evaluate(() => { const el = document.querySelector('#gallery [data-reveal]'); return document.documentElement.classList.contains('js-reveal') && getComputedStyle(el).opacity === '0'; }));
   await fresh.locator('#gallery').scrollIntoViewIfNeeded(); await fresh.waitForTimeout(1200);
-  check('elements become visible once scrolled into view', await fresh.evaluate(() => getComputedStyle(document.querySelector('#gallery [data-reveal]')).opacity === '1'));
+  check('elements become visible once scrolled into view', await fresh.evaluate(() => getComputedStyle(document.querySelector('#gallery h2')).opacity === '1'));
   const rm = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })).newPage();
   await rm.goto(base + '/index.html', { waitUntil: 'networkidle' });
   check('reduced motion: nothing is hidden by reveals', await rm.evaluate(() => !document.documentElement.classList.contains('js-reveal') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));

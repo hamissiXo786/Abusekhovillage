@@ -66,6 +66,8 @@ export function initBooking() {
 
   const editDetails = () => {
     summary.hidden = true; flow.hidden = false; live.textContent = '';
+    flow.setAttribute('data-enter', '');
+    flow.addEventListener('animationend', () => flow.removeAttribute('data-enter'), { once: true });
     const form = root.querySelector(`form[data-kind="${summary.dataset.returnTo}"]`);
     form?.querySelector('input, select')?.focus();
   };

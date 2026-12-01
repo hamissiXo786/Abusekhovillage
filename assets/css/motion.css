@@ -1,0 +1,56 @@
+/* Motion system: every slide and fade lives here.
+   Rules: only transform and opacity animate (no layout shift); durations 300-800ms with one easing curve;
+   everything is skipped or made instant for visitors who prefer reduced motion (base.css + reveal.js). */
+
+@keyframes rise        { from { opacity: 0; transform: translateY(18px); } }
+@keyframes rise-small  { from { opacity: 0; transform: translateY(10px); } }
+@keyframes error-in    { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes header-in   { from { transform: translateY(-100%); } }
+@keyframes slide-up    { from { transform: translateY(18px); } }
+@keyframes bar-in      { from { transform: translateY(100%); } }
+@keyframes hero-zoom   { from { transform: scale(1.1); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes panel-in-forward { from { opacity: 0; transform: translateX(36px); } }
+@keyframes panel-in-back    { from { opacity: 0; transform: translateX(-36px); } }
+
+/* ---------- Page load sequence: header, hero image, hero text, booking card, mobile bar ----------
+   The header and the hero headline slide WITHOUT fading: browsers do not treat an element that fades up from
+   opacity 0 as the Largest Contentful Paint, which pushed LCP from 1.4s to 2.7s. Everything else may fade. */
+.site-header { animation: header-in 700ms var(--ease) both; }
+.hero__img { animation: hero-zoom 1800ms var(--ease) both; }
+.hero__title { animation-name: slide-up; } /* overrides the fade-and-rise inherited from .hero__content > * (see note above) */
+.booking__card { animation: rise 800ms var(--ease) 450ms both; }
+.action-bar { animation: bar-in 600ms var(--ease) 700ms both; }
+
+/* ---------- Scroll reveals (active only once JS adds .js-reveal) ---------- */
+.js-reveal [data-reveal] { opacity: 0; transform: translate3d(var(--rx, 0px), var(--ry, 28px), 0) scale(var(--rs, 1)); }
+.js-reveal [data-reveal="left"]  { --rx: -56px; --ry: 0px; }
+.js-reveal [data-reveal="right"] { --rx: 56px;  --ry: 0px; }
+.js-reveal [data-reveal="fade"]  { --ry: 0px; }
+.js-reveal [data-reveal="scale"] { --ry: 18px; --rs: 0.94; }
+/* The hidden state above is applied with no transition; this class (added a frame later) switches the animation on. */
+.js-reveal-ready [data-reveal] { transition: opacity 800ms var(--ease) var(--reveal-delay, 0ms), transform 800ms var(--ease) var(--reveal-delay, 0ms); }
+.js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Tab panels slide in the direction of travel (booking tabs and venue tabs) ---------- */
+[role="tabpanel"][data-dir="forward"]:not([hidden]) { animation: panel-in-forward 460ms var(--ease) both; }
+[role="tabpanel"][data-dir="back"]:not([hidden])    { animation: panel-in-back 460ms var(--ease) both; }
+.venue-panel[data-dir]:not([hidden]) .venue-panel__body > * { animation: rise-small 520ms var(--ease) both; }
+.venue-panel[data-dir]:not([hidden]) .venue-panel__body > :nth-child(2) { animation-delay: 70ms; }
+.venue-panel[data-dir]:not([hidden]) .venue-panel__body > :nth-child(3) { animation-delay: 140ms; }
+.venue-panel[data-dir]:not([hidden]) .venue-panel__body > :nth-child(4) { animation-delay: 210ms; }
+
+/* ---------- Booking feedback ---------- */
+.field__error:not([hidden]) { animation: error-in 280ms var(--ease) both; }
+.booking__summary:not([hidden]) { animation: rise-small 480ms var(--ease) both; }
+[data-booking-flow][data-enter] { animation: rise-small 480ms var(--ease) both; }
+
+/* ---------- Mobile drawer: links slide in one after another ---------- */
+.drawer__nav a:nth-child(1) { --n: 0; } .drawer__nav a:nth-child(2) { --n: 1; } .drawer__nav a:nth-child(3) { --n: 2; }
+.drawer__nav a:nth-child(4) { --n: 3; } .drawer__nav a:nth-child(5) { --n: 4; }
+.drawer[data-open="true"] .drawer__nav a { animation: slide-in-right 520ms var(--ease) both; animation-delay: calc(140ms + var(--n, 0) * 60ms); }
+.drawer[data-open="true"] .drawer__contact { animation: rise-small 480ms var(--ease) 380ms both; }
+
+/* ---------- Testimonials: the slide in focus is bright, its neighbours recede ---------- */
+[data-carousel].is-ready .slide { opacity: 0.7; transform: scale(0.96); /* 0.7 keeps the dimmed text above AA contrast */ transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+[data-carousel].is-ready .slide.is-active { opacity: 1; transform: none; }
