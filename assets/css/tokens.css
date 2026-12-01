@@ -1,33 +1,54 @@
 /* Design tokens: the single place to re-brand the site. */
 :root {
-  /* Surfaces */
-  --sand-50: #fbf7f0;
-  --sand-100: #f4ede0;
-  --sand-200: #e8dcc6;
+  /* Brand: black and white. Photos carry the colour; the interface stays neutral.
+     The contrast ratios below were computed with the WCAG 2.x relative-luminance formula. */
+  --black: #000000;
   --white: #ffffff;
 
-  /* Dark sections */
-  --forest-950: #0f1f17;
-  --forest-900: #14281f;
-  --forest-800: #1c3a2c;
-  --forest-700: #2a5340;
+  /* Surfaces (light) */
+  --surface: #ffffff;       /* page and cards */
+  --surface-alt: #f5f5f5;   /* alternate sections, tab rail, summary list: ink 18.2:1, ink-muted 6.4:1 on it */
+  --border: #e5e5e5;        /* decorative hairlines (not relied on to identify a control) */
+
+  /* Dark sections, footer, drawer */
+  --dark: #000000;          /* on-dark 19.3:1, on-dark-muted 11.2:1 */
+  --dark-raised: #141414;   /* raised dark surface: on-dark 16.9:1, on-dark-muted 9.8:1 */
+  --dark-raised-2: #262626; /* hover for black fills: white text 15.1:1 */
 
   /* Text */
-  --ink: #1d2822;          /* on sand-50: ~14:1 */
-  --ink-muted: #58635c;    /* on sand-50: ~5.9:1 */
-  --on-dark: #f5efe3;      /* on forest-900: ~13:1 */
-  --on-dark-muted: #b9c4bc;/* on forest-900: ~8:1 */
+  --ink: #0a0a0a;           /* on white 19.8:1, on surface-alt 18.2:1 */
+  --ink-muted: #595959;     /* on white 7.0:1, on surface-alt 6.4:1 */
+  --on-dark: #f5f5f5;       /* on black 19.3:1 */
+  --on-dark-muted: #bdbdbd; /* on black 11.2:1, on dark-raised 9.8:1 */
 
-  /* Accent: gold fills carry dark text; gold-700 is the AA-safe text color on light */
-  --gold-300: #efc77d;
-  --gold-400: #e2ab4e;
-  --gold-500: #c98f2e;
-  --gold-700: #8a5a10;     /* on sand-50: ~5.4:1 */
-  --terracotta: #b4532f;
+  /* Form controls */
+  --field-border: #767676;  /* UI component boundary: 4.5:1 on white (WCAG 1.4.11 needs 3:1) */
 
-  --field-border: #858f88;  /* UI component boundary: ~3.4:1 on white (WCAG 1.4.11) */
-  --danger: #a3261d;       /* on sand-50: ~7:1 */
-  --success: #1f6b45;
+  /* Functional states: the ONLY coloured values in the interface (form validation) */
+  --danger: #a3261d;        /* on white 7.4:1, on danger-tint 6.8:1 */
+  --danger-tint: #fdf3f1;   /* background of aria-invalid fields */
+  --success: #1f6b45;       /* on white 6.5:1 */
+  --success-tint: #eef7f1;
+
+  /* Translucent neutrals (all black or white with alpha: never tinted) */
+  --glass-light: rgb(255 255 255 / 0.94);        /* scrolled header and mobile action bar over the page */
+  --line-on-dark: rgb(255 255 255 / 0.14);       /* hairlines on black */
+  --line-on-dark-strong: rgb(255 255 255 / 0.3); /* social buttons, drawer edge */
+  --outline-on-dark: rgb(255 255 255 / 0.75);    /* ghost-button and venue-tab rings on black or photos */
+  --glow-on-dark: rgb(255 255 255 / 0.07);       /* soft light pools behind the venue section */
+  --hairline: rgb(0 0 0 / 0.08);                 /* header shadow edge, action bar edge */
+
+  /* Scrims over photos: white text must stay legible over BRIGHT photos (>= .45 black behind header and kicker,
+     >= .7 behind promo text). Steps are deliberate, so the photo still shows through. */
+  --scrim-header: linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
+  --scrim-hero: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.65) 100%);
+  --scrim-promo: linear-gradient(to top, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.78) 48%, rgb(0 0 0 / 0.2) 100%);
+  --scrim-drawer: rgb(0 0 0 / 0.6);
+
+  /* Text shadows used on text over photos */
+  --text-shadow-lg: 0 6px 40px rgb(0 0 0 / 0.45);
+  --text-shadow-md: 0 2px 16px rgb(0 0 0 / 0.5);
+  --text-shadow-sm: 0 1px 12px rgb(0 0 0 / 0.45);
 
   /* Type */
   --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -54,9 +75,10 @@
 
   /* Shape + depth */
   --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
-  --shadow-1: 0 1px 2px rgb(20 40 31 / 0.08), 0 4px 14px rgb(20 40 31 / 0.06);
-  --shadow-2: 0 10px 30px rgb(20 40 31 / 0.14);
-  --shadow-3: 0 24px 60px rgb(20 40 31 / 0.22);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 14px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 10px 30px rgb(0 0 0 / 0.14);
+  --shadow-3: 0 24px 60px rgb(0 0 0 / 0.22);
+  --shadow-btn: 0 6px 18px rgb(0 0 0 / 0.25);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
