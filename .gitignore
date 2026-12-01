@@ -4,3 +4,4 @@ node_modules/
 .artifact/
 .artifact-test/
 .artifact-files.json
+_site/

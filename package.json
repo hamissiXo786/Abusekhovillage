@@ -7,12 +7,17 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test \"tests/*.test.js\"",
-    "e2e": "node e2e/shell.cjs && node e2e/booking.cjs && node e2e/sections.cjs && node e2e/interactive.cjs && node e2e/edge.cjs && node e2e/motion.cjs && node e2e/brand.cjs && node e2e/photos.cjs && node e2e/contrast.cjs",
+    "e2e": "node e2e/shell.cjs && node e2e/booking.cjs && node e2e/sections.cjs && node e2e/interactive.cjs && node e2e/edge.cjs && node e2e/motion.cjs && node e2e/brand.cjs && node e2e/photos.cjs && node e2e/contrast.cjs && node e2e/pages.cjs",
     "placeholders": "node tools/make-placeholders.mjs",
     "og": "node tools/make-og-image.cjs",
-    "e2e:selftest": "node e2e/brand-selftest.cjs"
+    "e2e:selftest": "node e2e/brand-selftest.cjs",
+    "build:pages": "node tools/build-pages.mjs",
+    "preview:pages": "node tools/build-pages.mjs && node tools/preview-pages.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.63.0"
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

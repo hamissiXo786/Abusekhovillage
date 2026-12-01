@@ -20,7 +20,7 @@ Then open <http://localhost:8080>.
 ```bash
 npm test          # unit tests: booking validation, message and URL building (Node's built-in runner, no install needed)
 npm install       # one-off, installs Playwright for the browser checks
-npm run e2e       # layout, accessibility, keyboard, motion, brand-colour, photo and pixel-contrast checks in real Chromium (200+ checks)
+npm run e2e       # layout, accessibility, keyboard, motion, brand-colour, photo, pixel-contrast and GitHub Pages build checks in real Chromium (220+ checks)
 npm run e2e:selftest   # proves the brand guard can fail: plants off-brand colours in throwaway copies and requires them to be rejected (~2 min)
 ```
 
@@ -45,6 +45,10 @@ assets/img/photos/          Stand-in photographs (WebP, two sizes each) + manife
 assets/img/CREDITS.md       Photographer, source and licence for every photo
 assets/img/                 Favicon, map graphic, share image
 tools/make-placeholders.mjs Generates the favicon and the greyscale map graphic
+tools/build-pages.mjs       Builds the clean _site/ that GitHub Pages publishes
+tools/preview-pages.mjs     Serves _site/ under /Abusekhovillage/ for a local preview
+tools/make-og-image.cjs     Regenerates the share image from the hero photo
+.github/workflows/          pages.yml (deploy) and ci.yml (tests)
 tests/  e2e/                Unit tests and browser checks
 ```
 
@@ -66,6 +70,21 @@ All animation lives in `assets/css/motion.css` and `assets/js/reveal.js`.
 - **Panels:** tab panels slide in the direction of travel. The drawer links, validation errors and the booking summary also slide and fade.
 - **Rules:** only `transform` and `opacity` animate, so nothing shifts the layout. Everything is skipped for visitors who prefer reduced motion. Content stays visible if scripts fail.
 - **Keep the headline sliding, not fading.** Browsers ignore an element that fades up from `opacity: 0` when picking the Largest Contentful Paint, which cost 1.3 s of LCP when tried. `e2e/motion.cjs` guards this.
+
+## Hosting on GitHub Pages
+
+The site is published by GitHub Actions to **https://hamissixo786.github.io/Abusekhovillage/**.
+
+**One-time setup (about 30 seconds):** in the repository go to **Settings > Pages > Build and deployment > Source** and choose **GitHub Actions**. Then open the **Actions** tab, pick **Deploy to GitHub Pages** and click **Run workflow** (it also runs on every push to `main`).
+
+How it works:
+- `tools/build-pages.mjs` copies only the website files into `_site/` (no tests, tools, README or credits), makes the share-image and canonical URLs absolute, adds `404.html`, `robots.txt` and `.nojekyll`.
+- `.github/workflows/pages.yml` runs the unit tests, builds, and deploys `_site/`. `.github/workflows/ci.yml` runs every browser check on pull requests and on `main`.
+- Preview locally exactly as Pages will serve it: `npm run preview:pages`, then open <http://localhost:8081/Abusekhovillage/>.
+
+**The site is hidden from search engines for now** (a `noindex` tag and `robots.txt` that blocks crawling), because it still has placeholder content. Anyone with the link can still open it. When the content is real, go to **Settings > Secrets and variables > Actions > Variables**, add `SITE_INDEXABLE` = `true`, and re-run the workflow. That switches on indexing and publishes a `sitemap.xml`.
+
+**Custom domain:** add a file named `CNAME` containing the domain (for example `www.abusekhovillage.co.za`) to the repository root, set the same domain under **Settings > Pages**, and point your DNS at GitHub Pages. The build copies `CNAME` into the site. Set `SITE_URL` to the new address in `pages.yml` so canonical and share URLs use it.
 
 ## How the booking bar works
 

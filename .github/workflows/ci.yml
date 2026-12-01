@@ -1,0 +1,36 @@
+# Runs the unit tests and the browser checks (layout, accessibility, motion, brand colours, photos, pixel contrast, Pages build).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      selftest:
+        description: "Also run the brand-guard self-test (about 2 extra minutes)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Unit tests
+        run: npm test
+      - name: Browser checks
+        run: npm run e2e
+      - name: Brand guard self-test
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.selftest }}
+        run: npm run e2e:selftest
