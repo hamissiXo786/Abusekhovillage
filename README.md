@@ -94,7 +94,7 @@ Primary buttons are black on light surfaces and white on dark ones, and the focu
 
 ## Quality bar (checked on this build)
 
-- Lighthouse, mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Desktop: 89 / 100 / 100 / 100 (the real photos and a 6-file CSS load cost about 0.1 s of First Contentful Paint on the simulated desktop profile; mobile is unaffected).
+- Lighthouse with compression on (as any real host serves it): mobile 100 / 100 / 100 / 100, desktop 98 / 100 / 100 / 100, First Contentful Paint 0.9 s. Against the plain uncompressed dev server the simulated scores read lower (mobile 99, desktop 86) because the CSS is sent raw; that is a property of the server, not the site. Re-measure with `GZIP=1` in the test server (`e2e/lib.cjs`).
 - axe-core: 0 violations across default, mobile, drawer-open, validation-error, summary and tab states.
 - WCAG: AA text contrast, 3:1 control boundaries, 44 px touch targets, visible focus, skip link, reduced-motion support, keyboard-operable tabs, drawer and carousel.
 - No third-party requests (fonts are self-hosted).

@@ -11,7 +11,11 @@ async function start() {
     let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
     const file = path.join(ROOT, p);
     if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('nf'); }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'content-length': fs.statSync(file).size, ...(process.env.CSP ? { 'content-security-policy': CSP } : {}) });
+    const type = TYPES[path.extname(file)] || 'application/octet-stream';
+    const extra = process.env.CSP ? { 'content-security-policy': CSP } : {};
+    // GZIP=1 serves text assets compressed, like any real host (Lighthouse on an uncompressed dev server over-penalises CSS bytes).
+    if (process.env.GZIP && /^(text\/|image\/svg|application\/json)/.test(type)) { const body = require('zlib').gzipSync(fs.readFileSync(file)); res.writeHead(200, { 'content-type': type, 'content-encoding': 'gzip', 'content-length': body.length, ...extra }); return res.end(body); }
+    res.writeHead(200, { 'content-type': type, 'content-length': fs.statSync(file).size, ...extra });
     fs.createReadStream(file).pipe(res);
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
