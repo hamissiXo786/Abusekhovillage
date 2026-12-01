@@ -10,7 +10,7 @@ export function initHeader() {
     header.dataset.scrolled = String(window.scrollY > 24);
     ticking = false;
   };
-  update();
+  requestAnimationFrame(update); // first read waits for the first frame instead of forcing layout during script evaluation
   window.addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
@@ -62,7 +62,7 @@ export function initToTop() {
   const btn = document.querySelector('.to-top');
   if (!btn) return;
   const onScroll = () => { btn.dataset.visible = String(window.scrollY > window.innerHeight * 0.8); };
-  onScroll();
+  requestAnimationFrame(onScroll);
   window.addEventListener('scroll', onScroll, { passive: true });
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 }

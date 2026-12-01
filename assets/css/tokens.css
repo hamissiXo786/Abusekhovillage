@@ -25,6 +25,7 @@
   --gold-700: #8a5a10;     /* on sand-50: ~5.4:1 */
   --terracotta: #b4532f;
 
+  --field-border: #858f88;  /* UI component boundary: ~3.4:1 on white (WCAG 1.4.11) */
   --danger: #a3261d;       /* on sand-50: ~7:1 */
   --success: #1f6b45;
 

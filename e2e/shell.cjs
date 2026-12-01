@@ -9,6 +9,10 @@ const { start, check, done } = require('./lib.cjs');
   await page.goto(base + '/index.html', { waitUntil: 'networkidle' });
   await page.evaluate(() => { document.querySelector('main').style.minHeight = '2400px'; });
 
+  const fonts = await page.evaluate(async () => { await document.fonts.ready; return ['400 1em "Caveat Brush"', '400 1em "DM Sans"', '600 1em "Fraunces"'].map((f) => [f, document.fonts.check(f)]).concat([['loaded faces', [...document.fonts].filter((f) => f.status === 'loaded').length]]); });
+  check('self-hosted fonts actually load (Caveat Brush, DM Sans, Fraunces)', fonts.slice(0, 3).every(([, ok]) => ok) && fonts[3][1] >= 3, JSON.stringify(fonts));
+  check('no requests to third-party hosts', await page.evaluate(() => performance.getEntriesByType('resource').every((r) => new URL(r.name).host === location.host)));
+  check('main is programmatically focusable (skip link target)', await page.evaluate(() => document.getElementById('main').tabIndex === -1));
   check('no horizontal scroll at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   check('desktop nav hidden on mobile', await page.locator('.primary-nav').isHidden());
   check('hamburger visible on mobile', await page.locator('.menu-toggle').first().isVisible());

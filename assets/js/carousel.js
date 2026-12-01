@@ -35,5 +35,5 @@ export function initCarousel(root) {
   prev.addEventListener('click', () => goTo(Math.max(0, current - 1)));
   next.addEventListener('click', () => goTo(Math.min(slides.length - 1, current + 1)));
   window.addEventListener('resize', () => { track.scrollTo({ left: track.clientWidth * Math.max(current, 0), behavior: 'auto' }); });
-  update();
+  requestAnimationFrame(update);
 }

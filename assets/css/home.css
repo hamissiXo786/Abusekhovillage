@@ -128,6 +128,8 @@
 
 /* ---------- Contact ---------- */
 .contact__grid { display: grid; gap: var(--s-8); align-items: center; }
+.contact__grid > *, .contact__list li > div { min-width: 0; } /* let long emails shrink instead of widening the page (320px reflow) */
+.contact__list a, .contact__list address { overflow-wrap: anywhere; }
 .contact h2 { font-size: var(--step-3); margin-bottom: var(--s-4); }
 .contact__lead { max-width: 32rem; color: var(--ink-muted); margin-bottom: var(--s-6); }
 .contact__list { display: grid; gap: var(--s-4); }
@@ -153,7 +155,7 @@
 .venue { background: radial-gradient(60rem 30rem at 85% -10%, rgb(226 171 78 / 0.14), transparent 60%), radial-gradient(50rem 30rem at 0% 110%, rgb(42 83 64 / 0.6), transparent 60%), var(--forest-900); }
 .venue-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); max-width: 40rem; margin: 0 auto var(--s-7); }
 .venue-tab { display: grid; justify-items: center; gap: var(--s-2); min-height: 44px; padding: var(--s-2) 0; background: none; border: 0; color: var(--on-dark-muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: color var(--t-fast) var(--ease); }
-.venue-tab__icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.3); transition: background-color var(--t-med) var(--ease), border-color var(--t-med) var(--ease), color var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
+.venue-tab__icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.55); transition: background-color var(--t-med) var(--ease), border-color var(--t-med) var(--ease), color var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
 .venue-tab__icon .icon { width: 1.7rem; height: 1.7rem; }
 .venue-tab:hover { color: #fff; }
 .venue-tab:hover .venue-tab__icon { border-color: var(--gold-300); }
@@ -179,24 +181,24 @@
 
 /* ---------- Testimonials carousel ---------- */
 .testimonials { position: relative; overflow: hidden; }
-.testimonials__mark { position: absolute; top: clamp(1rem, 3vw, 3rem); left: 50%; transform: translateX(-50%); font-family: var(--font-brush); font-size: clamp(5rem, 17vw, 13rem); line-height: 1; white-space: nowrap; color: var(--sand-200); opacity: 0.7; pointer-events: none; user-select: none; }
+.testimonials::before { content: "Kind words"; position: absolute; top: clamp(1rem, 3vw, 3rem); left: 50%; transform: translateX(-50%); font-family: var(--font-brush); font-size: clamp(5rem, 17vw, 13rem); line-height: 1; white-space: nowrap; color: var(--sand-200); opacity: 0.7; pointer-events: none; user-select: none; } /* decorative: CSS content keeps it out of the DOM and the accessibility tree */
 .testimonials .container { position: relative; }
 .carousel { max-width: 50rem; margin-inline: auto; }
 .carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: var(--r-md); }
 .carousel__track::-webkit-scrollbar { display: none; }
 .carousel__track:focus-visible { outline-offset: 6px; }
 .slide { flex: 0 0 100%; scroll-snap-align: center; display: grid; justify-items: center; gap: var(--s-5); padding: var(--s-2) var(--s-4) var(--s-4); text-align: center; }
-.stars { color: var(--gold-500); font-size: 1.4rem; letter-spacing: 0.2em; }
+.stars { color: var(--gold-700); font-size: 1.4rem; letter-spacing: 0.2em; }
 .slide blockquote { margin: 0; }
 .slide blockquote p { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--step-2); line-height: 1.4; }
-.slide figcaption { display: grid; gap: 2px; }
-.slide figcaption strong { font-size: 1rem; }
-.slide figcaption span { color: var(--ink-muted); font-size: var(--step--1); }
+.slide__author { display: grid; gap: 2px; }
+.slide__author strong { font-size: 1rem; }
+.slide__author span { color: var(--ink-muted); font-size: var(--step--1); }
 .carousel__controls { display: flex; align-items: center; justify-content: center; gap: var(--s-4); margin-top: var(--s-6); }
 .carousel__btn { display: grid; place-items: center; width: 48px; height: 48px; border: 1.5px solid var(--forest-900); border-radius: 50%; background: transparent; color: var(--forest-900); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
 .carousel__btn:hover:not(:disabled) { background: var(--forest-900); color: var(--on-dark); }
 .carousel__btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .carousel__dots { display: flex; gap: 2px; }
 .carousel__dot { position: relative; width: 24px; height: 24px; padding: 0; background: none; border: 0; }
-.carousel__dot::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--sand-200); box-shadow: inset 0 0 0 1px rgb(20 40 31 / 0.35); transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.carousel__dot::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--sand-200); box-shadow: inset 0 0 0 1.5px var(--ink-muted); transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
 .carousel__dot[aria-current="true"]::before { background: var(--forest-900); transform: scale(1.35); }

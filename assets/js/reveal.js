@@ -19,7 +19,7 @@ export function initReveal() {
 
   const root = document.documentElement;
   root.classList.add('js-reveal');
-  void root.offsetWidth; // commit the hidden state before transitions are enabled
+  // Transitions are only switched on a frame later, so applying the hidden state above cannot animate.
   requestAnimationFrame(() => root.classList.add('js-reveal-ready'));
   items.forEach((el) => io.observe(el));
 }

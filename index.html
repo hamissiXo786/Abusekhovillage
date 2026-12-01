@@ -8,9 +8,30 @@
   <meta name="theme-color" content="#14281f">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <!-- Sharing. NOTE: og:image must be an absolute URL once the domain is known (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abusekho Village">
+  <meta property="og:title" content="Abusekho Village | Student Accommodation &amp; Wedding Venue">
+  <meta property="og:description" content="Safe, comfortable student rooms and a beautiful venue for weddings and events.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" as="image" href="assets/img/hero.svg" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LodgingBusiness", "EventVenue"],
+    "name": "Abusekho Village",
+    "description": "Student accommodation with rooms to book, and a venue for weddings and events.",
+    "image": "assets/img/og-image.jpg"
+  }
+  </script>
+
+  <!-- Self-hosted fonts (no third-party requests). The three faces used above the fold are preloaded. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/caveat-brush-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fraunces-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/dm-sans-latin.woff2">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -53,7 +74,7 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="#top" aria-label="Abusekho Village, home">
+      <a class="brand" href="#top">
         <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14281f"/><circle cx="32" cy="22" r="8" fill="#e2ab4e"/><path d="M10 46L32 30l22 16" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 46v8h28v-8" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Stay &amp; Celebrate</span></span>
       </a>
@@ -99,7 +120,7 @@
     </div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <img class="hero__img" src="assets/img/hero.svg" alt="" width="1920" height="1080" fetchpriority="high">
       <div class="hero__scrim" aria-hidden="true"></div>
@@ -194,13 +215,14 @@
             <h3 data-summary-title tabindex="-1">Almost there. Send your enquiry</h3>
             <dl class="summary-list" data-summary-list></dl>
             <div class="booking__summary-actions">
-              <a class="btn btn--primary" data-send-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send on WhatsApp</a>
-              <a class="btn btn--outline" data-send-email><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send by email</a>
+              <a class="btn btn--primary" data-send-whatsapp href="#booking" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send on WhatsApp</a>
+              <a class="btn btn--outline" data-send-email href="#booking"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send by email</a>
               <button class="link-btn" type="button" data-edit>Edit details</button>
             </div>
             <p class="booking__note">This opens WhatsApp or your email app with your message ready to send. We reply as soon as we can.</p>
           </div>
 
+          <noscript><p class="booking__note">The enquiry form needs JavaScript. Message us on <a href="https://wa.me/27000000000">WhatsApp</a> or email <a href="mailto:hello@abusekhovillage.example">hello@abusekhovillage.example</a> instead.</p></noscript>
           <p class="visually-hidden" role="status" aria-live="polite" data-booking-live></p>
         </div>
       </div>
@@ -363,7 +385,6 @@
     </section>
 
     <section class="section section--sand testimonials" aria-labelledby="testi-title">
-      <span class="testimonials__mark" aria-hidden="true">Kind words</span>
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Testimonials</span>
@@ -371,30 +392,30 @@
         </div>
         <!-- Sample copy: replace with real, permissioned guest reviews before launch. -->
         <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Guest testimonials" data-reveal>
-          <div class="carousel__track" data-track tabindex="0" aria-label="Testimonials, scroll horizontally">
-            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <div class="carousel__track" data-track role="group" tabindex="0" aria-label="Testimonials, scroll horizontally">
+            <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <blockquote><p>&ldquo;Safe, clean and quiet enough to study. It felt like a proper home from the first week.&rdquo;</p></blockquote>
-              <figcaption><strong>Student resident</strong><span>Sample testimonial</span></figcaption>
-            </figure>
-            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
+              <div class="slide__author"><strong>Student resident</strong><span>Sample testimonial</span></div>
+            </div>
+            <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <blockquote><p>&ldquo;Our ceremony and reception in one beautiful place. The team made everything easy for us and our guests.&rdquo;</p></blockquote>
-              <figcaption><strong>Newlywed couple</strong><span>Sample testimonial</span></figcaption>
-            </figure>
-            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
+              <div class="slide__author"><strong>Newlywed couple</strong><span>Sample testimonial</span></div>
+            </div>
+            <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <blockquote><p>&ldquo;As a parent, knowing there is security and a responsive team gave me real peace of mind.&rdquo;</p></blockquote>
-              <figcaption><strong>Parent of a resident</strong><span>Sample testimonial</span></figcaption>
-            </figure>
-            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
+              <div class="slide__author"><strong>Parent of a resident</strong><span>Sample testimonial</span></div>
+            </div>
+            <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <blockquote><p>&ldquo;We hosted a family celebration here and the gardens were perfect. Everyone asked when we would do it again.&rdquo;</p></blockquote>
-              <figcaption><strong>Event host</strong><span>Sample testimonial</span></figcaption>
-            </figure>
+              <div class="slide__author"><strong>Event host</strong><span>Sample testimonial</span></div>
+            </div>
           </div>
           <div class="carousel__controls">
-            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous testimonial"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous testimonial" disabled><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
             <div class="carousel__dots" data-dots></div>
             <button class="carousel__btn" type="button" data-carousel-next aria-label="Next testimonial"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
           </div>
@@ -471,7 +492,7 @@
     <div class="container">
       <div class="site-footer__grid">
         <div class="site-footer__brand">
-          <a class="brand" href="#top" aria-label="Abusekho Village, back to top">
+          <a class="brand" href="#top">
             <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c3a2c"/><circle cx="32" cy="22" r="8" fill="#e2ab4e"/><path d="M10 46L32 30l22 16" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 46v8h28v-8" fill="none" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Stay &amp; Celebrate</span></span>
           </a>
@@ -513,7 +534,7 @@
 
   <button class="to-top" type="button" aria-label="Back to top" data-visible="false"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 
-  <div class="action-bar">
+  <div class="action-bar" role="region" aria-label="Quick actions">
     <a class="btn btn--primary btn--sm" href="#booking">Book now</a>
     <a class="btn btn--outline btn--sm" href="https://wa.me/27000000000" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
   </div>
