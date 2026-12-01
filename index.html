@@ -290,7 +290,57 @@
       </div>
     </section>
 
-    <!-- M4:venue -->
+    <section class="section section--dark venue" id="venue" aria-labelledby="venue-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Venue hire</span>
+          <h2 id="venue-title">Make your day unforgettable</h2>
+          <p>From intimate gatherings to full wedding celebrations, our grounds and halls give your event room to breathe.</p>
+        </div>
+        <div class="venue-tabs" role="tablist" aria-label="Venue options">
+          <button class="venue-tab" role="tab" type="button" id="vt-wedding" aria-controls="vp-wedding" aria-selected="true"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="venue-tab__label">Weddings</span></button>
+          <button class="venue-tab" role="tab" type="button" id="vt-events" aria-controls="vp-events" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="venue-tab__label">Events</span></button>
+          <button class="venue-tab" role="tab" type="button" id="vt-gardens" aria-controls="vp-gardens" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="venue-tab__label">Gardens</span></button>
+          <button class="venue-tab" role="tab" type="button" id="vt-catering" aria-controls="vp-catering" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="venue-tab__label">Catering</span></button>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-wedding" aria-labelledby="vt-wedding">
+          <img src="assets/img/venue-wedding.svg" alt="Illustration of an outdoor wedding ceremony with a floral arch" width="1200" height="900" loading="lazy">
+          <div class="venue-panel__body">
+            <h3>Weddings</h3>
+            <p>Exchange vows outdoors and celebrate in the same place, so your guests never have far to go.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ceremony lawn and reception space</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Set-up support from our team</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Photo-friendly grounds</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="venue:wedding">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-events" aria-labelledby="vt-events" hidden>
+          <img src="assets/img/venue-events.svg" alt="Illustration of a banquet hall with long tables and string lights" width="1200" height="900" loading="lazy">
+          <div class="venue-panel__body">
+            <h3>Events and functions</h3>
+            <p>Birthdays, graduations, family gatherings and corporate days with flexible layouts.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Flexible seating layouts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Indoor and outdoor options</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sound and lighting on request</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="venue:function">Request a quote <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-gardens" aria-labelledby="vt-gardens" hidden>
+          <img src="assets/img/venue-gardens.svg" alt="Illustration of a garden with a pergola and lanterns" width="1200" height="900" loading="lazy">
+          <div class="venue-panel__body">
+            <h3>Gardens and ceremonies</h3>
+            <p>Landscaped gardens and a pergola make a ready-made backdrop for ceremonies and photos.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Pergola and garden paths</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Evening lantern lighting</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Space for guests to mingle</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="venue:wedding">Plan your ceremony <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-catering" aria-labelledby="vt-catering" hidden>
+          <img src="assets/img/venue-catering.svg" alt="Illustration of a dinner table with plates, glasses and candles" width="1200" height="900" loading="lazy">
+          <div class="venue-panel__body">
+            <h3>Catering and tables</h3>
+            <p>Tell us what you have in mind and we will help you shape the menu and table setting.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Menus shaped around your event</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tables, linen and setting options</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dietary needs welcomed</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="venue:function">Talk to us <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="amenities" aria-labelledby="amenities-title">
       <div class="container">
@@ -312,7 +362,45 @@
       </div>
     </section>
 
-    <!-- M4:testimonials -->
+    <section class="section section--sand testimonials" aria-labelledby="testi-title">
+      <span class="testimonials__mark" aria-hidden="true">Kind words</span>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Testimonials</span>
+          <h2 id="testi-title">What our guests say</h2>
+        </div>
+        <!-- Sample copy: replace with real, permissioned guest reviews before launch. -->
+        <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Guest testimonials" data-reveal>
+          <div class="carousel__track" data-track tabindex="0" aria-label="Testimonials, scroll horizontally">
+            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote><p>&ldquo;Safe, clean and quiet enough to study. It felt like a proper home from the first week.&rdquo;</p></blockquote>
+              <figcaption><strong>Student resident</strong><span>Sample testimonial</span></figcaption>
+            </figure>
+            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
+              <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote><p>&ldquo;Our ceremony and reception in one beautiful place. The team made everything easy for us and our guests.&rdquo;</p></blockquote>
+              <figcaption><strong>Newlywed couple</strong><span>Sample testimonial</span></figcaption>
+            </figure>
+            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
+              <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote><p>&ldquo;As a parent, knowing there is security and a responsive team gave me real peace of mind.&rdquo;</p></blockquote>
+              <figcaption><strong>Parent of a resident</strong><span>Sample testimonial</span></figcaption>
+            </figure>
+            <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
+              <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote><p>&ldquo;We hosted a family celebration here and the gardens were perfect. Everyone asked when we would do it again.&rdquo;</p></blockquote>
+              <figcaption><strong>Event host</strong><span>Sample testimonial</span></figcaption>
+            </figure>
+          </div>
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous testimonial"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <div class="carousel__dots" data-dots></div>
+            <button class="carousel__btn" type="button" data-carousel-next aria-label="Next testimonial"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section promos" aria-label="Offers and enquiries">
       <div class="container promos__grid">
