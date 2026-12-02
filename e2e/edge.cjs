@@ -14,7 +14,7 @@ const { start, check, done } = require('./lib.cjs');
   check("today's local date is accepted in a real browser", await page.locator('[data-booking-summary]').isVisible(), today);
 
   // 2. prefill while the summary is open returns to the form with the new choice
-  await page.locator('[data-prefill="wedding:ceremony-reception"]').first().click(); await page.waitForTimeout(900);
+  await page.locator('.hero [data-prefill="wedding:ceremony-reception"]').click(); await page.waitForTimeout(900);
   check('prefill while summary is open restores the form', await page.locator('[data-booking-flow]').isVisible() && await page.locator('[data-booking-summary]').isHidden());
   check('prefill replaced the service with the new choice', (await page.inputValue('#wedding-service')) === 'ceremony-reception');
   check('previously entered date is kept', (await page.inputValue('#wedding-date')) === today);

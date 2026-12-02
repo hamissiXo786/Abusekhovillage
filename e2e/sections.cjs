@@ -32,7 +32,7 @@ const SHOTS = process.env.SHOTS || '/tmp';
   await page.waitForTimeout(800);
   check('Enquire (Bridal Suite) selects the stay tab + the suite', (await page.locator('#tab-stay').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#stay-roomType')) === 'suite');
   check('prefill focuses the first empty field (check-in date)', await page.evaluate(() => document.activeElement.id === 'stay-checkIn'));
-  await page.locator('[data-prefill="wedding:ceremony-reception"]').first().click();
+  await page.locator('.hero [data-prefill="wedding:ceremony-reception"]').click();
   await page.waitForTimeout(800);
   check('Plan your wedding selects the wedding tab + ceremony and reception', (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#wedding-service')) === 'ceremony-reception' && await page.locator('#panel-wedding').isVisible());
   check('prefill works again after switching tabs (stay:double)', await (async () => { await page.locator('[data-prefill="stay:double"]').first().click(); await page.waitForTimeout(500); return (await page.inputValue('#stay-roomType')) === 'double' && await page.locator('#panel-stay').isVisible(); })());
