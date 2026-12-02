@@ -90,7 +90,7 @@ fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html>
   <main class="nf">
     <span class="eyebrow">Error 404</span>
     <h1>That page isn't here</h1>
-    <p>The address may have changed or the page may never have existed. The home page has rooms, venue hire and how to get in touch.</p>
+    <p>The address may have changed or the page may never have existed. The home page has weddings, the guesthouse and how to get in touch.</p>
     <a class="btn btn--primary" href="${SITE}">Back to the home page</a>
   </main>
 </body>

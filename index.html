@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abusekho Village | Student Accommodation &amp; Wedding Venue</title>
-  <meta name="description" content="Safe, comfortable student rooms and a beautiful venue for weddings and events at Abusekho Village. Check availability and enquire in minutes.">
+  <title>Abusekho Village | Wedding Venue &amp; Guesthouse</title>
+  <meta name="description" content="Say your vows at Abusekho Village, a wedding venue with a guesthouse for the wedding party and your guests. Check your date and enquire in minutes.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
   <!-- Sharing. NOTE: og:image must be an absolute URL once the domain is known (see README). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Abusekho Village">
-  <meta property="og:title" content="Abusekho Village | Student Accommodation &amp; Wedding Venue">
-  <meta property="og:description" content="Safe, comfortable student rooms and a beautiful venue for weddings and events.">
+  <meta property="og:title" content="Abusekho Village | Wedding Venue &amp; Guesthouse">
+  <meta property="og:description" content="A wedding venue with a guesthouse. Say your vows here, then stay the weekend.">
   <meta property="og:image" content="assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -23,7 +23,7 @@
     "@context": "https://schema.org",
     "@type": ["LodgingBusiness", "EventVenue"],
     "name": "Abusekho Village",
-    "description": "Student accommodation with rooms to book, and a venue for weddings and events.",
+    "description": "Wedding venue with a guesthouse for the wedding party and guests: ceremony, reception and rooms to book, all in one place.",
     "image": "assets/img/og-image.jpg"
   }
   </script>
@@ -84,16 +84,15 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <ul class="primary-nav__list">
-          <li><a href="#village">The Village</a></li>
-          <li><a href="#rooms">Student Rooms</a></li>
-          <li><a href="#venue">Venue Hire</a></li>
+          <li><a href="#weddings">Weddings</a></li>
+          <li><a href="#stay">The Guesthouse</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--primary btn--sm" href="#booking">Book now <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary btn--sm" href="#booking">Plan your wedding <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -109,16 +108,15 @@
         <button class="menu-toggle" type="button" data-drawer-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <nav class="drawer__nav" aria-label="Mobile">
-        <a href="#village">The Village <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#rooms">Student Rooms <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#venue">Venue Hire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#weddings">Weddings <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#stay">The Guesthouse <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#gallery">Gallery <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
       <div class="drawer__contact">
         <a href="tel:+27000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> +27 00 000 0000</a>
         <a href="mailto:hello@abusekhovillage.example"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> hello@abusekhovillage.example</a>
-        <a class="btn btn--primary" href="#booking">Book now</a>
+        <a class="btn btn--primary" href="#booking">Plan your wedding</a>
       </div>
     </div>
   </div>
@@ -131,12 +129,12 @@
       </picture>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="container hero__content">
-        <p class="hero__kicker"><span>Student living</span><span>Weddings</span><span>Events</span></p>
+        <p class="hero__kicker"><span>Weddings</span><span>Guesthouse</span><span>Celebrations</span></p>
         <h1 class="hero__title" id="hero-title">Abusekho Village</h1>
-        <p class="hero__tagline">A home for your studies. A setting for your story.</p>
+        <p class="hero__tagline">Say your vows here. Stay the weekend with everyone you love.</p>
         <div class="hero__cta">
-          <a class="btn btn--primary" href="#rooms">Find a room <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--outline-light" href="#venue">Plan your wedding</a>
+          <a class="btn btn--primary" href="#booking" data-prefill="wedding:ceremony-reception">Plan your wedding <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline-light" href="#stay">See the guesthouse</a>
         </div>
       </div>
     </section>
@@ -144,74 +142,77 @@
     <section class="booking" id="booking" aria-labelledby="booking-title">
       <div class="container">
         <div class="booking__card">
-          <h2 class="visually-hidden" id="booking-title">Check availability or request a quote</h2>
+          <h2 class="visually-hidden" id="booking-title">Check your wedding date or book a stay</h2>
 
           <div data-booking-flow>
             <div class="tabs" role="tablist" aria-label="What are you looking for?">
-              <button class="tabs__tab" role="tab" type="button" id="tab-room" aria-controls="panel-room" aria-selected="true">Student room</button>
-              <button class="tabs__tab" role="tab" type="button" id="tab-venue" aria-controls="panel-venue" aria-selected="false" tabindex="-1">Venue hire</button>
+              <button class="tabs__tab" role="tab" type="button" id="tab-wedding" aria-controls="panel-wedding" aria-selected="true">Wedding enquiry</button>
+              <button class="tabs__tab" role="tab" type="button" id="tab-stay" aria-controls="panel-stay" aria-selected="false" tabindex="-1">Book a stay</button>
             </div>
 
-            <div role="tabpanel" id="panel-room" aria-labelledby="tab-room">
-              <form class="booking__form" data-kind="room" novalidate>
+            <div role="tabpanel" id="panel-wedding" aria-labelledby="tab-wedding">
+              <form class="booking__form" data-kind="wedding" novalidate>
                 <div class="field">
-                  <label for="room-moveIn">Move-in date</label>
-                  <input type="date" id="room-moveIn" name="moveIn" required>
-                  <p class="field__error" id="room-moveIn-error" hidden></p>
+                  <label for="wedding-date">Wedding date</label>
+                  <input type="date" id="wedding-date" name="date" required>
+                  <p class="field__error" id="wedding-date-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="room-lease">Lease length</label>
-                  <select id="room-lease" name="lease" required>
-                    <option value="" selected disabled>Select</option>
-                    <option value="6">6 months</option>
-                    <option value="10">10 months</option>
-                    <option value="12">12 months</option>
-                  </select>
-                  <p class="field__error" id="room-lease-error" hidden></p>
+                  <label for="wedding-guests">Guests</label>
+                  <input type="number" id="wedding-guests" name="guests" inputmode="numeric" min="1" max="1000" step="1" placeholder="e.g. 120" required>
+                  <p class="field__error" id="wedding-guests-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="room-roomType">Room type</label>
-                  <select id="room-roomType" name="roomType" required>
+                  <label for="wedding-service">What are you looking for?</label>
+                  <select id="wedding-service" name="service" required>
                     <option value="" selected disabled>Select</option>
-                    <option value="single">Single room</option>
-                    <option value="sharing">Sharing room</option>
-                    <option value="premium">Premium en-suite room</option>
+                    <option value="ceremony-reception">Ceremony and reception</option>
+                    <option value="ceremony">Ceremony only</option>
+                    <option value="reception">Reception only</option>
+                    <option value="celebration">Another celebration</option>
                   </select>
-                  <p class="field__error" id="room-roomType-error" hidden></p>
+                  <p class="field__error" id="wedding-service-error" hidden></p>
                 </div>
                 <div class="field field--action">
                   <span class="field__spacer" aria-hidden="true">&nbsp;</span>
-                  <button class="btn btn--primary btn--block" type="submit">Check availability</button>
+                  <button class="btn btn--primary btn--block" type="submit">Check my date</button>
                 </div>
               </form>
             </div>
 
-            <div role="tabpanel" id="panel-venue" aria-labelledby="tab-venue" hidden>
-              <form class="booking__form" data-kind="venue" novalidate>
+            <div role="tabpanel" id="panel-stay" aria-labelledby="tab-stay" hidden>
+              <form class="booking__form" data-kind="stay" novalidate>
                 <div class="field">
-                  <label for="venue-eventDate">Event date</label>
-                  <input type="date" id="venue-eventDate" name="eventDate" required>
-                  <p class="field__error" id="venue-eventDate-error" hidden></p>
+                  <label for="stay-checkIn">Check-in date</label>
+                  <input type="date" id="stay-checkIn" name="checkIn" required>
+                  <p class="field__error" id="stay-checkIn-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="venue-eventType">Event type</label>
-                  <select id="venue-eventType" name="eventType" required>
+                  <label for="stay-nights">Nights</label>
+                  <select id="stay-nights" name="nights" required>
                     <option value="" selected disabled>Select</option>
-                    <option value="wedding">Wedding</option>
-                    <option value="function">Function or celebration</option>
-                    <option value="corporate">Corporate event</option>
-                    <option value="other">Other event</option>
+                    <option value="1">1 night</option>
+                    <option value="2">2 nights</option>
+                    <option value="3">3 nights</option>
+                    <option value="4">4 nights</option>
+                    <option value="5">5 nights</option>
+                    <option value="7">7 nights</option>
                   </select>
-                  <p class="field__error" id="venue-eventType-error" hidden></p>
+                  <p class="field__error" id="stay-nights-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="venue-guests">Guests</label>
-                  <input type="number" id="venue-guests" name="guests" inputmode="numeric" min="1" max="1000" step="1" placeholder="e.g. 120" required>
-                  <p class="field__error" id="venue-guests-error" hidden></p>
+                  <label for="stay-roomType">Room</label>
+                  <select id="stay-roomType" name="roomType" required>
+                    <option value="" selected disabled>Select</option>
+                    <option value="suite">Bridal Suite</option>
+                    <option value="double">Double Room</option>
+                    <option value="twin">Twin Room</option>
+                  </select>
+                  <p class="field__error" id="stay-roomType-error" hidden></p>
                 </div>
                 <div class="field field--action">
                   <span class="field__spacer" aria-hidden="true">&nbsp;</span>
-                  <button class="btn btn--primary btn--block" type="submit">Request a quote</button>
+                  <button class="btn btn--primary btn--block" type="submit">Check availability</button>
                 </div>
               </form>
             </div>
@@ -239,16 +240,16 @@
       </div>
     </section>
 
-    <section class="section intro" id="village" aria-labelledby="intro-title">
+    <section class="section intro" id="welcome" aria-labelledby="intro-title">
       <div class="container intro__grid">
         <div class="intro__text" data-reveal="left">
           <span class="eyebrow">Welcome to Abusekho Village</span>
-          <h2 id="intro-title">Where student life and special occasions come together</h2>
-          <p>Abusekho Village is a place to settle in, study well and feel at home. The same grounds host weddings and celebrations, so there is always something worth looking forward to.</p>
-          <p>Choose a comfortable, secure room for the academic year, or reserve our venue for the day you have been planning.</p>
+          <h2 id="intro-title">A guesthouse made for your wedding day</h2>
+          <p>Abusekho Village is a wedding venue and guesthouse in one place. Hold your ceremony and your reception on the same grounds, so your guests never have far to go.</p>
+          <p>The guesthouse has rooms for the wedding party, and ordinary guests are just as welcome to come for a quiet stay.</p>
           <div class="intro__cta">
-            <a class="btn btn--primary" href="#rooms">Explore rooms <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="link-arrow" href="#venue">See the venue <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--primary" href="#weddings">Explore weddings <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="#stay">See the guesthouse <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
         <figure class="intro__media" data-reveal="right">
@@ -261,116 +262,116 @@
       <div class="container">
         <ul class="trust__list">
           <li class="trust__item" data-reveal>
-            <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <h3>Safe and secure</h3>
-            <p>Controlled access and round-the-clock security for peace of mind.</p>
+            <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3>One place for the day</h3>
+            <p>Ceremony and reception on the same grounds.</p>
           </li>
           <li class="trust__item" data-reveal>
-            <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
-            <h3>Fast Wi-Fi</h3>
-            <p>Reliable connectivity for lectures, research and downtime.</p>
+            <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg></span>
+            <h3>Stay close by</h3>
+            <p>Guesthouse rooms for your wedding party.</p>
           </li>
           <li class="trust__item" data-reveal>
             <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-            <h3>Flexible leases</h3>
-            <p>Choose 6, 10 or 12 months to suit your academic calendar.</p>
+            <h3>Help with the planning</h3>
+            <p>A friendly team to talk through the set-up with you.</p>
           </li>
           <li class="trust__item" data-reveal>
-            <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
-            <h3>Easy to reach</h3>
-            <p>Well placed for campus, transport and everyday essentials.</p>
+            <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg></span>
+            <h3>Easy for guests</h3>
+            <p>Parking and clear directions for everyone arriving.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section section--alt" id="rooms" aria-labelledby="rooms-title">
+    <section class="section section--dark venue" id="weddings" aria-labelledby="weddings-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Student accommodation</span>
-          <h2 id="rooms-title">Room options</h2>
-          <p>Pick the space that fits how you live and study. Every room includes a bed, desk, storage and Wi-Fi.</p>
+          <span class="eyebrow">Weddings</span>
+          <h2 id="weddings-title">Where your wedding day happens</h2>
+          <p>Say your vows, raise a glass and dance, all on the same grounds. Here is how your day can come together.</p>
         </div>
-        <div class="cards">
-          <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/photos/room-single-1200.webp" srcset="assets/img/photos/room-single-600.webp 600w, assets/img/photos/room-single-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Tidy single bedroom with a white bed, a small desk and office chair, and wooden flooring in bright natural light" width="1200" height="900" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3>Single Room</h3>
-              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> 1 bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Study desk</li></ul>
-              <p>Your own private space to focus, rest and recharge between classes.</p>
-            </div>
-            <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:single">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-          </article>
-          <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/photos/room-sharing-1200.webp" srcset="assets/img/photos/room-sharing-600.webp 600w, assets/img/photos/room-sharing-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Sunlit room with two single beds made up with rose-coloured bedspreads and padded headboards" width="1200" height="900" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3>Sharing Room</h3>
-              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> 2 beds</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Shared with 1</li></ul>
-              <p>A friendly, budget-smart option with a built-in study partner.</p>
-            </div>
-            <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:sharing">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-          </article>
-          <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/photos/room-premium-1200.webp" srcset="assets/img/photos/room-premium-600.webp 600w, assets/img/photos/room-premium-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Spacious warm-toned bedroom with a large white king bed, writing desk, fireplace and arched windows" width="1200" height="900" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3>Premium En-suite</h3>
-              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Large bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Private bathroom</li></ul>
-              <p>Extra room, extra comfort, and a bathroom that is all yours.</p>
-            </div>
-            <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="room:premium">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-          </article>
+        <div class="venue-tabs" role="tablist" aria-label="Wedding options">
+          <button class="venue-tab" role="tab" type="button" id="vt-ceremony" aria-controls="vp-ceremony" aria-selected="true"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="venue-tab__label">Ceremony</span></button>
+          <button class="venue-tab" role="tab" type="button" id="vt-reception" aria-controls="vp-reception" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="venue-tab__label">Reception</span></button>
+          <button class="venue-tab" role="tab" type="button" id="vt-gardens" aria-controls="vp-gardens" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="venue-tab__label">Gardens</span></button>
+          <button class="venue-tab" role="tab" type="button" id="vt-catering" aria-controls="vp-catering" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="venue-tab__label">Catering</span></button>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-ceremony" aria-labelledby="vt-ceremony">
+          <img src="assets/img/photos/venue-ceremony-1200.webp" srcset="assets/img/photos/venue-ceremony-600.webp 600w, assets/img/photos/venue-ceremony-1200.webp 1200w" sizes="(min-width: 1240px) 700px, (min-width: 860px) 57vw, calc(100vw - 32px)" alt="Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch" width="1200" height="900" loading="lazy" decoding="async">
+          <div class="venue-panel__body">
+            <h3>The ceremony</h3>
+            <p>Exchange your vows outdoors, with family and friends gathered close around you.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open-air ceremony space</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Seating set out for your guests</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A beautiful backdrop for the moment</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="wedding:ceremony">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-reception" aria-labelledby="vt-reception" hidden>
+          <img src="assets/img/photos/venue-reception-1200.webp" srcset="assets/img/photos/venue-reception-600.webp 600w, assets/img/photos/venue-reception-1200.webp 1200w" sizes="(min-width: 1240px) 700px, (min-width: 860px) 57vw, calc(100vw - 32px)" alt="Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains" width="1200" height="900" loading="lazy" decoding="async">
+          <div class="venue-panel__body">
+            <h3>The reception</h3>
+            <p>Move from the ceremony to the celebration without leaving the grounds.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A hall for dinner and dancing</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Flexible table layouts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sound and lighting on request</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="wedding:reception">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-gardens" aria-labelledby="vt-gardens" hidden>
+          <img src="assets/img/photos/venue-gardens-1200.webp" srcset="assets/img/photos/venue-gardens-600.webp 600w, assets/img/photos/venue-gardens-1200.webp 1200w" sizes="(min-width: 1240px) 700px, (min-width: 860px) 57vw, calc(100vw - 32px)" alt="Wide garden venue in afternoon light, with a green aisle lined with white flowers leading to a leafy floral arch, wooden chairs either side and wooded hills beyond" width="1200" height="900" loading="lazy" decoding="async">
+          <div class="venue-panel__body">
+            <h3>Gardens and photographs</h3>
+            <p>Landscaped gardens and paths make a ready-made backdrop for your wedding photographs.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Garden paths and shady corners</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Evening lantern lighting</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Space for guests to mingle</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="wedding:ceremony-reception">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="venue-panel" role="tabpanel" id="vp-catering" aria-labelledby="vt-catering" hidden>
+          <img src="assets/img/photos/venue-catering-1200.webp" srcset="assets/img/photos/venue-catering-600.webp 600w, assets/img/photos/venue-catering-1200.webp 1200w" sizes="(min-width: 1240px) 700px, (min-width: 860px) 57vw, calc(100vw - 32px)" alt="Long rustic banqueting table laid with glassware, amber tumblers, folded napkins and cutlery in warm light" width="1200" height="900" loading="lazy" decoding="async">
+          <div class="venue-panel__body">
+            <h3>Food and drink</h3>
+            <p>Tell us what you have in mind and we will help you shape the menu and the table setting.</p>
+            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Menus shaped around your wedding</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tables, linen and setting options</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dietary needs welcomed</li></ul>
+            <a class="btn btn--dark" href="#booking" data-prefill="wedding:ceremony-reception">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--dark venue" id="venue" aria-labelledby="venue-title">
+    <section class="section section--alt" id="stay" aria-labelledby="stay-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Venue hire</span>
-          <h2 id="venue-title">Make your day unforgettable</h2>
-          <p>From intimate gatherings to full wedding celebrations, our grounds and halls give your event room to breathe.</p>
+          <span class="eyebrow">The guesthouse</span>
+          <h2 id="stay-title">Stay the weekend</h2>
+          <p>Rooms for the wedding party, and for any guest who would like a quiet place to stay.</p>
         </div>
-        <div class="venue-tabs" role="tablist" aria-label="Venue options">
-          <button class="venue-tab" role="tab" type="button" id="vt-wedding" aria-controls="vp-wedding" aria-selected="true"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="venue-tab__label">Weddings</span></button>
-          <button class="venue-tab" role="tab" type="button" id="vt-events" aria-controls="vp-events" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="venue-tab__label">Events</span></button>
-          <button class="venue-tab" role="tab" type="button" id="vt-gardens" aria-controls="vp-gardens" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="venue-tab__label">Gardens</span></button>
-          <button class="venue-tab" role="tab" type="button" id="vt-catering" aria-controls="vp-catering" aria-selected="false" tabindex="-1"><span class="venue-tab__icon"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="venue-tab__label">Catering</span></button>
-        </div>
-        <div class="venue-panel" role="tabpanel" id="vp-wedding" aria-labelledby="vt-wedding">
-          <img src="assets/img/photos/venue-wedding-1200.webp" srcset="assets/img/photos/venue-wedding-600.webp 600w, assets/img/photos/venue-wedding-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch" width="1200" height="900" loading="lazy" decoding="async">
-          <div class="venue-panel__body">
-            <h3>Weddings</h3>
-            <p>Exchange vows outdoors and celebrate in the same place, so your guests never have far to go.</p>
-            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ceremony lawn and reception space</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Set-up support from our team</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Photo-friendly grounds</li></ul>
-            <a class="btn btn--dark" href="#booking" data-prefill="venue:wedding">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="venue-panel" role="tabpanel" id="vp-events" aria-labelledby="vt-events" hidden>
-          <img src="assets/img/photos/venue-events-1200.webp" srcset="assets/img/photos/venue-events-600.webp 600w, assets/img/photos/venue-events-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains" width="1200" height="900" loading="lazy" decoding="async">
-          <div class="venue-panel__body">
-            <h3>Events and functions</h3>
-            <p>Birthdays, graduations, family gatherings and corporate days with flexible layouts.</p>
-            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Flexible seating layouts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Indoor and outdoor options</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sound and lighting on request</li></ul>
-            <a class="btn btn--dark" href="#booking" data-prefill="venue:function">Request a quote <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="venue-panel" role="tabpanel" id="vp-gardens" aria-labelledby="vt-gardens" hidden>
-          <img src="assets/img/photos/venue-gardens-1200.webp" srcset="assets/img/photos/venue-gardens-600.webp 600w, assets/img/photos/venue-gardens-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Wide garden venue in afternoon light, with a green aisle lined with white flowers leading to a leafy floral arch, wooden chairs either side and wooded hills beyond" width="1200" height="900" loading="lazy" decoding="async">
-          <div class="venue-panel__body">
-            <h3>Gardens and ceremonies</h3>
-            <p>Landscaped gardens and a pergola make a ready-made backdrop for ceremonies and photos.</p>
-            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Pergola and garden paths</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Evening lantern lighting</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Space for guests to mingle</li></ul>
-            <a class="btn btn--dark" href="#booking" data-prefill="venue:wedding">Plan your ceremony <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="venue-panel" role="tabpanel" id="vp-catering" aria-labelledby="vt-catering" hidden>
-          <img src="assets/img/photos/venue-catering-1200.webp" srcset="assets/img/photos/venue-catering-600.webp 600w, assets/img/photos/venue-catering-1200.webp 1200w" sizes="(min-width: 860px) 700px, calc(100vw - 32px)" alt="Long rustic banqueting table laid with glassware, amber tumblers, folded napkins and cutlery in warm light" width="1200" height="900" loading="lazy" decoding="async">
-          <div class="venue-panel__body">
-            <h3>Catering and tables</h3>
-            <p>Tell us what you have in mind and we will help you shape the menu and table setting.</p>
-            <ul class="venue-panel__list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Menus shaped around your event</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tables, linen and setting options</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dietary needs welcomed</li></ul>
-            <a class="btn btn--dark" href="#booking" data-prefill="venue:function">Talk to us <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
+        <div class="cards">
+          <article class="card" data-reveal="scale">
+            <div class="card__media"><img src="assets/img/photos/room-suite-1200.webp" srcset="assets/img/photos/room-suite-600.webp 600w, assets/img/photos/room-suite-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Spacious warm-toned bedroom with a large white king bed, writing desk, fireplace and arched windows" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <h3>Bridal Suite</h3>
+              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Large bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Private bathroom</li></ul>
+              <p>A generous space for the couple to get ready in and to rest after the celebration.</p>
+            </div>
+            <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="stay:suite">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="card" data-reveal="scale">
+            <div class="card__media"><img src="assets/img/photos/room-double-1200.webp" srcset="assets/img/photos/room-double-600.webp 600w, assets/img/photos/room-double-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Tidy bedroom with a white double bed, a small desk and chair, and wooden flooring in bright natural light" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <h3>Double Room</h3>
+              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Double bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Quiet and comfortable</li></ul>
+              <p>A calm, comfortable place for a guest or a couple staying the weekend.</p>
+            </div>
+            <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="stay:double">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="card" data-reveal="scale">
+            <div class="card__media"><img src="assets/img/photos/room-twin-1200.webp" srcset="assets/img/photos/room-twin-600.webp 600w, assets/img/photos/room-twin-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Sunlit room with two single beds made up with rose-coloured bedspreads and padded headboards" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <h3>Twin Room</h3>
+              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> 2 beds</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Good for friends or family</li></ul>
+              <p>Two beds, ideal for friends or family travelling to the wedding together.</p>
+            </div>
+            <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="stay:twin">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -378,19 +379,19 @@
     <section class="section" id="amenities" aria-labelledby="amenities-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Everyday comfort</span>
-          <h2 id="amenities-title">Amenities that make life easier</h2>
-          <p>The practical things, handled, so you can get on with your studies or your celebration.</p>
+          <span class="eyebrow">Amenities</span>
+          <h2 id="amenities-title">Everything for the day, and the night after</h2>
+          <p>The practical things, handled, so you can enjoy the celebration.</p>
         </div>
         <ul class="amenities">
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-wash"/></svg><div><h3>Laundry</h3><p>On-site machines, ready when you are.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><div><h3>Study spaces</h3><p>Quiet corners for focused work.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg><div><h3>Kitchens</h3><p>Shared kitchens for everyday meals.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Security</h3><p>Monitored access, day and night.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><div><h3>Parking</h3><p>Space for residents and event guests.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><div><h3>Reliable power</h3><p>Backup so you stay connected.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><div><h3>Common lounge</h3><p>A relaxed place to meet and unwind.</p></div></li>
-          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><div><h3>Regular cleaning</h3><p>Shared areas kept fresh and tidy.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><div><h3>Ceremony space</h3><p>An open-air spot for your vows.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><div><h3>Reception hall</h3><p>Space for dinner, speeches and dancing.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><div><h3>Gardens and photo spots</h3><p>Paths and corners for your photographs.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg><div><h3>Catering</h3><p>Help shaping the menu and the table setting.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><div><h3>Parking</h3><p>Space for the wedding party and guests.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><div><h3>Reliable power</h3><p>Backup so the music keeps playing.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><div><h3>Wi-Fi</h3><p>Connected for guests and suppliers.</p></div></li>
+          <li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Secure grounds</h3><p>Controlled access, so everyone can relax.</p></div></li>
         </ul>
       </div>
     </section>
@@ -406,23 +407,23 @@
           <div class="carousel__track" data-track role="group" tabindex="0" aria-label="Testimonials, scroll horizontally">
             <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <blockquote><p>&ldquo;Safe, clean and quiet enough to study. It felt like a proper home from the first week.&rdquo;</p></blockquote>
-              <div class="slide__author"><strong>Student resident</strong><span>Sample testimonial</span></div>
+              <blockquote><p>&ldquo;We said our vows and danced the night away without anyone needing to go anywhere else. It made the whole day easy.&rdquo;</p></blockquote>
+              <div class="slide__author"><strong>Newlywed couple</strong><span>Sample testimonial</span></div>
             </div>
             <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <blockquote><p>&ldquo;Our ceremony and reception in one beautiful place. The team made everything easy for us and our guests.&rdquo;</p></blockquote>
-              <div class="slide__author"><strong>Newlywed couple</strong><span>Sample testimonial</span></div>
+              <blockquote><p>&ldquo;We stayed in the guesthouse for the weekend and it felt like part of the celebration. Quiet, comfortable and so close to everything.&rdquo;</p></blockquote>
+              <div class="slide__author"><strong>Wedding guest</strong><span>Sample testimonial</span></div>
             </div>
             <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <blockquote><p>&ldquo;As a parent, knowing there is security and a responsive team gave me real peace of mind.&rdquo;</p></blockquote>
-              <div class="slide__author"><strong>Parent of a resident</strong><span>Sample testimonial</span></div>
+              <blockquote><p>&ldquo;The team helped us with every detail, and having the family under one roof made the whole weekend calm.&rdquo;</p></blockquote>
+              <div class="slide__author"><strong>Mother of the bride</strong><span>Sample testimonial</span></div>
             </div>
             <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
               <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <blockquote><p>&ldquo;We hosted a family celebration here and the gardens were perfect. Everyone asked when we would do it again.&rdquo;</p></blockquote>
-              <div class="slide__author"><strong>Event host</strong><span>Sample testimonial</span></div>
+              <blockquote><p>&ldquo;Getting ready with the bridal party at the guesthouse was one of my favourite parts of the wedding.&rdquo;</p></blockquote>
+              <div class="slide__author"><strong>Bridal party member</strong><span>Sample testimonial</span></div>
             </div>
           </div>
           <div class="carousel__controls">
@@ -437,21 +438,21 @@
     <section class="section promos" aria-label="Offers and enquiries">
       <div class="container promos__grid">
         <article class="promo" data-reveal="left">
-          <img src="assets/img/photos/promo-early-1200.webp" srcset="assets/img/photos/promo-early-600.webp 600w, assets/img/photos/promo-early-1200.webp 1200w" sizes="(min-width: 800px) 588px, calc(100vw - 32px)" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/promo-wedding-1200.webp" srcset="assets/img/photos/promo-wedding-600.webp 600w, assets/img/photos/promo-wedding-1200.webp 1200w" sizes="(min-width: 800px) 588px, calc(100vw - 32px)" alt="" width="1200" height="900" loading="lazy" decoding="async">
           <div class="promo__body">
-            <span class="eyebrow">New academic year</span>
-            <h3>Secure your room early</h3>
-            <p>Rooms fill quickly. Send an enquiry now and we will confirm availability.</p>
-            <a class="btn btn--primary" href="#booking" data-prefill="room:single">Reserve a room <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="eyebrow">Weddings</span>
+            <h3>Planning your big day?</h3>
+            <p>Tell us your date and how many guests you expect, and we will get back with availability.</p>
+            <a class="btn btn--primary" href="#booking" data-prefill="wedding:ceremony-reception">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="promo" data-reveal="right">
-          <img src="assets/img/photos/promo-wedding-1200.webp" srcset="assets/img/photos/promo-wedding-600.webp 600w, assets/img/photos/promo-wedding-1200.webp 1200w" sizes="(min-width: 800px) 588px, calc(100vw - 32px)" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="assets/img/photos/promo-stay-1200.webp" srcset="assets/img/photos/promo-stay-600.webp 600w, assets/img/photos/promo-stay-1200.webp 1200w" sizes="(min-width: 800px) 588px, calc(100vw - 32px)" alt="" width="1200" height="900" loading="lazy" decoding="async">
           <div class="promo__body">
-            <span class="eyebrow">Weddings and events</span>
-            <h3>Planning your big day?</h3>
-            <p>Tell us your date and guest count and we will get back with availability.</p>
-            <a class="btn btn--primary" href="#booking" data-prefill="venue:wedding">Check your date <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="eyebrow">The guesthouse</span>
+            <h3>Stay the weekend</h3>
+            <p>Keep the celebration going, with rooms for the wedding party and your guests.</p>
+            <a class="btn btn--primary" href="#booking" data-prefill="stay:double">Book a stay <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
       </div>
@@ -462,7 +463,7 @@
         <div class="section-head">
           <span class="eyebrow">Gallery</span>
           <h2 id="gallery-title">A look around</h2>
-          <p>Rooms, grounds and celebrations. A full gallery is coming soon.</p>
+          <p>Weddings, grounds and the guesthouse. A full gallery is coming soon.</p>
         </div>
         <div class="gallery">
           <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/photos/gallery-1-1200.webp" srcset="assets/img/photos/gallery-1-600.webp 600w, assets/img/photos/gallery-1-1200.webp 1200w" sizes="(min-width: 800px) 66vw, 100vw" alt="Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky" width="1200" height="900" loading="lazy" decoding="async"></figure>
@@ -479,7 +480,7 @@
         <div data-reveal="left">
           <span class="eyebrow">Get in touch</span>
           <h2 id="contact-title">Visit or enquire</h2>
-          <p class="contact__lead">Questions about a room or your event? Message us and we will reply as soon as we can.</p>
+          <p class="contact__lead">Planning a wedding or a stay? Message us and we will reply as soon as we can.</p>
           <ul class="contact__list">
             <li><span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Address</strong><address>Abusekho Village, Your Street, Your Town</address></div></li>
             <li><span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><div><strong>Phone</strong><a href="tel:+27000000000">+27 00 000 0000</a></div></li>
@@ -507,7 +508,7 @@
             <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
             <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Stay &amp; Celebrate</span></span>
           </a>
-          <p>Safe, comfortable student living and a beautiful setting for weddings and events.</p>
+          <p>A wedding venue and guesthouse. Say your vows here, then stay the weekend.</p>
           <div class="social">
             <a href="https://facebook.com" aria-label="Abusekho Village on Facebook" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
             <a href="https://instagram.com" aria-label="Abusekho Village on Instagram" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
@@ -517,9 +518,8 @@
         <div class="site-footer__links" data-reveal>
           <h2>Explore</h2>
           <ul>
-            <li><a href="#village">The Village</a></li>
-            <li><a href="#rooms">Student Rooms</a></li>
-            <li><a href="#venue">Venue Hire</a></li>
+            <li><a href="#weddings">Weddings</a></li>
+            <li><a href="#stay">The Guesthouse</a></li>
             <li><a href="#gallery">Gallery</a></li>
           </ul>
         </div>
@@ -546,7 +546,7 @@
   <button class="to-top" type="button" aria-label="Back to top" data-visible="false"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 
   <div class="action-bar" role="region" aria-label="Quick actions">
-    <a class="btn btn--primary btn--sm" href="#booking">Book now</a>
+    <a class="btn btn--primary btn--sm" href="#booking">Enquire now</a>
     <a class="btn btn--outline btn--sm" href="https://wa.me/27000000000" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
   </div>
 </body>

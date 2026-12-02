@@ -1,6 +1,6 @@
 # Abusekho Village website
 
-Static marketing site for **Abusekho Village**: student accommodation (room enquiries) and venue hire for weddings and events.
+Static marketing site for **Abusekho Village**, a wedding venue and guesthouse. Weddings lead: couples can enquire about a date for the ceremony and reception, and the guesthouse offers rooms for the wedding party and for any guest who would like a quiet stay.
 Plain HTML, CSS and JavaScript. There is no framework and no build step.
 
 > **Status:** Home page complete, in the place's black-and-white branding with real photography. Copy, prices, contact details and testimonials are **placeholders**, and the photos are **stand-ins** (see [Before launch](#before-launch)).
@@ -24,6 +24,14 @@ npm run e2e       # layout, accessibility, keyboard, motion, brand-colour, photo
 npm run e2e:selftest   # proves the brand guard can fail: plants off-brand colours in throwaway copies and requires them to be rejected (~2 min)
 ```
 
+## What the site does
+
+- **Wedding enquiry first:** the booking bar opens on "Wedding enquiry" (date, guests, ceremony and/or reception), with "Book a stay" (check-in, nights, room) as the second tab.
+- **Weddings section:** Ceremony, Reception, Gardens and Catering tabs, each with a photo and a "Check your date" button that pre-fills the form.
+- **The Guesthouse section:** Bridal Suite, Double Room and Twin Room cards, rates on request.
+- **Also on the page:** welcome, a four-point trust strip, amenities, sample testimonials, two promo banners, a gallery and contact details.
+- **No backend:** enquiries open in WhatsApp or email with the message already written.
+
 ## What's where
 
 ```
@@ -37,7 +45,7 @@ assets/css/motion.css       Every slide and fade animation, in one place
 assets/js/config.js         WhatsApp number, email, phone: edit here first
 assets/js/booking-logic.js  Pure, unit-tested logic (validation, messages, URLs)
 assets/js/booking.js        Booking bar behaviour
-assets/js/tabs.js           Accessible tabs (used by the booking bar and the venue section)
+assets/js/tabs.js           Accessible tabs (used by the booking bar and the weddings section)
 assets/js/carousel.js       Testimonials carousel (no autoplay)
 assets/js/nav.js            Header, mobile drawer, back-to-top
 assets/js/reveal.js         Scroll reveals (skipped when the visitor prefers reduced motion)
@@ -93,9 +101,9 @@ How it works:
 
 ## How the booking bar works
 
-There is no backend. The visitor picks **Student room** or **Venue hire**, fills three fields, and the form validates inline.
+There is no backend. The visitor picks **Wedding enquiry** or **Book a stay**, fills three fields, and the form validates inline.
 A summary step shows the exact message and offers **Send on WhatsApp**, **Send by email** (both open with the message already written) and **Copy message** for devices where neither opens.
-Buttons elsewhere on the page ("Enquire", "Check your date") preselect the matching option in the bar.
+Buttons elsewhere on the page ("Plan your wedding", "Check your date", "Enquire") preselect the matching option in the bar.
 
 ## Before launch
 
@@ -103,9 +111,19 @@ Replace the placeholders. Search for `Your Street`, `27000000000`, `abusekhovill
 
 - [ ] **Contact details**: `assets/js/config.js`, plus the phone, email, WhatsApp and address that are repeated in `index.html` (drawer, contact section, footer, no-JS note). The `+27` number is a placeholder, not an assumption about your country.
 - [ ] **Photos**: the 16 photos in `assets/img/photos/` are **stand-ins** from Pexels (free for commercial use) chosen to suggest a Southern African setting. They are not photographs of Abusekho Village, and a few interiors and halls look generic or non-regional. Replace them with real photos: drop in files with the same names and pixel sizes (hero 1920×1080 and 960×540; others 1200×900 and 600×450, WebP) and update that slot in `manifest.json` and `CREDITS.md`. Budgets: hero ≤ 170 KB, others ≤ 110 KB (`npm run e2e` enforces them). Then run `npm run og` to regenerate the share image (`assets/img/og-image.jpg`) from the new hero. The hero also has a 9:16 portrait crop (`hero-portrait-720/1080.webp`) for phones: re-crop it from your new photo too.
-- [ ] **Photo credits**: one photographer name (venue-wedding) was confirmed from a single source, so check it on the Pexels page. Credits are not legally required but are kept in `CREDITS.md`.
+- [ ] **Photo credits**: one photographer name (venue-ceremony) was confirmed from a single source, so check it on the Pexels page. Credits are not legally required but are kept in `CREDITS.md`.
 - [ ] **Prices**: room cards say "Rates on request". Replace with real prices when you have them.
-- [ ] **Claims to confirm**: security, Wi-Fi, laundry, parking, backup power, "easy to reach", lease lengths (6/10/12 months), room features.
+- [ ] **Claims to confirm**: every statement about the place in `index.html` is a placeholder until the owner checks it. Confirm or remove each of these:
+  - Ceremony and reception are on the same grounds.
+  - The guesthouse has rooms for the wedding party and welcomes ordinary guests for a quiet stay.
+  - Help with planning and set-up from the team.
+  - Parking for the wedding party and guests, and clear directions for arrivals.
+  - Backup power ("Reliable power").
+  - Wi-Fi for guests and suppliers.
+  - Secure grounds with controlled access.
+  - Ceremony space, reception hall, gardens and photo spots, catering and menu help, sound and lighting on request, dietary needs welcomed, evening lantern lighting.
+  - Room features: Bridal Suite (large bed, private bathroom), Double Room (double bed, quiet and comfortable), Twin Room (2 beds, good for friends or family).
+  - The nights offered in the "Book a stay" form (1 to 5 and 7).
 - [ ] **Testimonials**: sample text. Use real, permissioned reviews.
 - [ ] **Footer**: remove the "Placeholder content" line. Add real social links (currently generic `facebook.com` / `instagram.com`).
 - [ ] **Share image**: `og:image` and the JSON-LD `image` must be **absolute URLs** once the domain is known. Add `og:url`, a canonical link, and your address and phone to the JSON-LD.
@@ -125,4 +143,4 @@ Primary buttons are black on light surfaces and white on dark ones, and the focu
 
 ## Next phases
 
-Student Rooms listing and detail pages, Venue Hire page (packages, capacity, enquiry form), The Village (about), Gallery with lightbox, Blog, Contact page. They will reuse the same header, footer, tokens and components.
+A Weddings page (packages and an enquiry form), a Guesthouse page with a detail page for each room, a Gallery with a lightbox and a Contact page. They will reuse the same header, footer, tokens and components.

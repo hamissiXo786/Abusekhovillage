@@ -121,6 +121,7 @@ body[data-drawer-open="true"] { overflow: hidden; }
   box-shadow: 0 -1px 0 var(--hairline), 0 -8px 24px var(--hairline);
 }
 @media (min-width: 768px) { .action-bar { display: none; } }
+@media (max-width: 359px) { .action-bar { grid-template-columns: 1fr 1.1fr; gap: var(--s-2); } .action-bar .btn { padding-inline: 0.7rem; letter-spacing: 0.04em; white-space: nowrap; } } /* "Enquire now" stays on one line at 320px */
 @media (max-width: 767px) { body { padding-bottom: 76px; } }
 
 /* ---------- Footer ---------- */
@@ -193,6 +194,7 @@ body[data-drawer-open="true"] { overflow: hidden; }
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .tabs__tab:hover { color: var(--ink); }
+@media (max-width: 639px) { .tabs__tab { padding: 0 0.4rem; font-size: 0.72rem; letter-spacing: 0.04em; line-height: 1.2; } } /* "Wedding enquiry" stays on one line on a phone */
 .tabs__tab[aria-selected="true"] { background: var(--black); color: var(--white); }
 
 @media (min-width: 640px) {
