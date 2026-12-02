@@ -70,12 +70,32 @@ export function validateStayEnquiry(values, today) {
   ]);
 }
 
+const guestsText = (n) => `${Number(n)} ${Number(n) === 1 ? 'guest' : 'guests'}`;
+const isCelebration = (v) => v.service === 'celebration';
+
+/** Email subject for an enquiry; a non-wedding celebration is not called a wedding. */
+export function subjectFor(kind, v) {
+  if (kind === 'wedding') return isCelebration(v) ? 'Celebration enquiry' : 'Wedding enquiry';
+  return 'Guesthouse stay enquiry';
+}
+
+/** [label, value] rows for the summary step. */
+export function summaryRows(kind, v) {
+  if (kind === 'wedding') {
+    return [[isCelebration(v) ? 'Date' : 'Wedding date', formatDate(v.date)], ['Guests', String(Number(v.guests))], ['Looking for', SERVICES[v.service]]];
+  }
+  return [['Room', ROOM_TYPES[v.roomType]], ['Check-in date', formatDate(v.checkIn)], ['Nights', NIGHTS[v.nights]]];
+}
+
 export function buildMessage(kind, v) {
   if (kind === 'wedding') {
+    const celebration = isCelebration(v);
     return [
-      "Hi Abusekho Village, I'd like to enquire about holding our wedding at the venue.",
-      `Wedding date: ${formatDate(v.date)}`,
-      `Guests: ${Number(v.guests)} guests`,
+      celebration
+        ? "Hi Abusekho Village, I'd like to enquire about holding a celebration at the venue."
+        : "Hi Abusekho Village, I'd like to enquire about holding our wedding at the venue.",
+      `${celebration ? 'Date' : 'Wedding date'}: ${formatDate(v.date)}`,
+      `Guests: ${guestsText(v.guests)}`,
       `We're interested in: ${SERVICES[v.service]}`,
       'Please let me know about availability and what you offer. Thank you!',
     ].join('\n');

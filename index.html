@@ -61,15 +61,10 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2 .8 3.5 2.8 3.5 5.7"/></symbol>
     <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
-    <symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13.5" r="4.2"/><path d="M7.5 6.5h.01M10.5 6.5h.01"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><circle cx="7.5" cy="16.5" r=".9"/><circle cx="16.5" cy="16.5" r=".9"/></symbol>
     <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.6-3 4.2-3 7v3h3"/></symbol>
-    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M7 20v-2.5M17 20v-2.5"/><circle cx="8" cy="14.2" r=".8"/><circle cx="16" cy="14.2" r=".8"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></symbol>
   </svg>
 
@@ -79,7 +74,7 @@
     <div class="container site-header__inner">
       <a class="brand" href="#top">
         <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Stay &amp; Celebrate</span></span>
+        <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Weddings &amp; Stays</span></span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
@@ -92,7 +87,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--primary btn--sm" href="#booking">Plan your wedding <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary btn--sm" href="#booking" data-prefill="wedding:ceremony-reception">Plan your wedding <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -116,7 +111,7 @@
       <div class="drawer__contact">
         <a href="tel:+27000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> +27 00 000 0000</a>
         <a href="mailto:hello@abusekhovillage.example"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> hello@abusekhovillage.example</a>
-        <a class="btn btn--primary" href="#booking">Plan your wedding</a>
+        <a class="btn btn--primary" href="#booking" data-prefill="wedding:ceremony-reception">Plan your wedding</a>
       </div>
     </div>
   </div>
@@ -246,7 +241,7 @@
           <span class="eyebrow">Welcome to Abusekho Village</span>
           <h2 id="intro-title">A guesthouse made for your wedding day</h2>
           <p>Abusekho Village is a wedding venue and guesthouse in one place. Hold your ceremony and your reception on the same grounds, so your guests never have far to go.</p>
-          <p>The guesthouse has rooms for the wedding party, and ordinary guests are just as welcome to come for a quiet stay.</p>
+          <p>The guesthouse has rooms for the wedding party, and other guests are just as welcome to come for a quiet stay.</p>
           <div class="intro__cta">
             <a class="btn btn--primary" href="#weddings">Explore weddings <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="link-arrow" href="#stay">See the guesthouse <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -346,7 +341,7 @@
         </div>
         <div class="cards">
           <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/photos/room-suite-1200.webp" srcset="assets/img/photos/room-suite-600.webp 600w, assets/img/photos/room-suite-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Spacious warm-toned bridal suite with a large white king bed, a fireplace and arched windows, ready for a wedding party" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="card__media"><img src="assets/img/photos/room-suite-1200.webp" srcset="assets/img/photos/room-suite-600.webp 600w, assets/img/photos/room-suite-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Spacious warm-toned bridal suite with a large white king bed, a fireplace and arched windows" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="card__body">
               <h3>Bridal Suite</h3>
               <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Large bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Private bathroom</li></ul>
@@ -355,7 +350,7 @@
             <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="stay:suite">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>
           <article class="card" data-reveal="scale">
-            <div class="card__media"><img src="assets/img/photos/room-double-1200.webp" srcset="assets/img/photos/room-double-600.webp 600w, assets/img/photos/room-double-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Warm, simple double room with a made double bed in crisp white linen, a grey padded headboard, a softly lit timber wall panel and beige curtains" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="card__media"><img src="assets/img/photos/room-double-1200.webp" srcset="assets/img/photos/room-double-600.webp 600w, assets/img/photos/room-double-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Warm double room with a made double bed in crisp white linen, a grey padded headboard, a softly lit timber wall panel and beige curtains" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="card__body">
               <h3>Double Room</h3>
               <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Double bed</li><li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Quiet and comfortable</li></ul>
@@ -367,7 +362,7 @@
             <div class="card__media"><img src="assets/img/photos/room-twin-1200.webp" srcset="assets/img/photos/room-twin-600.webp 600w, assets/img/photos/room-twin-1200.webp 1200w" sizes="(min-width: 1100px) 384px, (min-width: 700px) 368px, calc(100vw - 32px)" alt="Sunlit twin room with two single beds made up with rose-coloured bedspreads and padded headboards" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="card__body">
               <h3>Twin Room</h3>
-              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> 2 beds</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Good for friends or family</li></ul>
+              <ul class="card__meta"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Twin beds</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Good for friends or family</li></ul>
               <p>Two beds, ideal for friends or family travelling to the wedding together.</p>
             </div>
             <div class="card__foot"><span class="card__price">Rates on request</span><a class="link-arrow" href="#booking" data-prefill="stay:twin">Enquire <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -466,7 +461,7 @@
           <p>Weddings, grounds and the guesthouse. A full gallery is coming soon.</p>
         </div>
         <div class="gallery">
-          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/photos/gallery-1-1200.webp" srcset="assets/img/photos/gallery-1-600.webp 600w, assets/img/photos/gallery-1-1200.webp 1200w" sizes="(min-width: 800px) 66vw, 100vw" alt="Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="gallery__item gallery__item--feature" data-reveal="scale"><img src="assets/img/photos/gallery-1-1200.webp" srcset="assets/img/photos/gallery-1-600.webp 600w, assets/img/photos/gallery-1-1200.webp 1200w" sizes="(min-width: 800px) 66vw, 100vw" alt="Green grassy slopes rising to a flat-topped sandstone cliff under a cloudy sky" width="1200" height="900" loading="lazy" decoding="async"></figure>
           <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-2-1200.webp" srcset="assets/img/photos/gallery-2-600.webp 600w, assets/img/photos/gallery-2-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Bright lounge with a cream sofa, table lamp, built-in shelves and tall windows looking onto trees" width="1200" height="900" loading="lazy" decoding="async"></figure>
           <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-3-1200.webp" srcset="assets/img/photos/gallery-3-600.webp 600w, assets/img/photos/gallery-3-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Long wooden banquet table with tall candles and flowers on a garden lawn under strings of lights at dusk" width="1200" height="900" loading="lazy" decoding="async"></figure>
           <figure class="gallery__item" data-reveal="scale"><img src="assets/img/photos/gallery-4-1200.webp" srcset="assets/img/photos/gallery-4-600.webp 600w, assets/img/photos/gallery-4-1200.webp 1200w" sizes="(min-width: 800px) 33vw, 67vw" alt="Candlelit long wooden banquet table at an evening reception, with blush napkins, glass candle holders, a pale table runner and rustic chairs on a timber floor" width="1200" height="900" loading="lazy" decoding="async"></figure>
@@ -506,7 +501,7 @@
         <div class="site-footer__brand" data-reveal>
           <a class="brand" href="#top">
             <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-            <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Stay &amp; Celebrate</span></span>
+            <span class="brand__text"><span class="brand__name">Abusekho</span><span class="brand__tag">Village · Weddings &amp; Stays</span></span>
           </a>
           <p>A wedding venue and guesthouse. Say your vows here, then stay the weekend.</p>
           <div class="social">

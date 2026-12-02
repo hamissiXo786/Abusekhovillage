@@ -2,21 +2,25 @@
 // and the copy states no invented facts (prices, capacities, years, distances).
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const { start, check, done } = require('./lib.cjs');
-const REPO = path.resolve(__dirname, '..');
-const BANNED = /\b(students?|study|studying|academic|leases?|campus|dorm\w*|residences?|residents?|tenants?|move-in|semesters?|undergrad\w*|universit\w+)\b/i;
-const read = (f) => fs.readFileSync(path.join(REPO, f), 'utf8');
-const listJs = fs.readdirSync(path.join(REPO, 'assets/js')).map((f) => 'assets/js/' + f);
+const REPO = process.env.COPY_ROOT || path.resolve(__dirname, '..');
+const BANNED = /\b(stud(?:y|ies|ying|ents?)|academic|leas(?:e|es|ed|ing)|learners?|hostels?|varsity|colleges?|campus(?:es)?|dorm\w*|residences?|residents?|tenants?|move[\s\u2010-\u2015-]+in|semesters?|undergrad\w*|universit\w+)\b/i;
+const clean = (t) => t.replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, '');   // soft hyphens and zero-width characters cannot hide a word
+const read = (f) => clean(fs.readFileSync(path.join(REPO, f), 'utf8'));
+const list = (dir, re) => fs.readdirSync(path.join(REPO, dir)).filter((f) => re.test(f)).map((f) => dir + '/' + f);
+const listJs = list('assets/js', /\.js$/), listCss = list('assets/css', /\.css$/), listSvg = list('assets/img', /\.svg$/), listTools = list('tools', /\.(mjs|cjs|js)$/);
 
 (async () => {
   // ---------- 1. no student framing in any shipped or published text ----------
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'copy-404-'));
   spawnSync('node', [path.join(REPO, 'tools/build-pages.mjs')], { env: { ...process.env, OUT_DIR: out, SITE_URL: 'https://example.github.io/Abusekhovillage/' } });
-  const files = ['index.html', 'README.md', 'assets/img/CREDITS.md', 'assets/img/photos/manifest.json', 'tools/make-og-image.cjs', ...listJs];
+  const files = ['index.html', 'README.md', 'package.json', 'assets/img/CREDITS.md', 'assets/img/photos/manifest.json', ...listTools, ...listJs, ...listCss, ...listSvg];
   const hits = [];
   for (const f of files) { const m = read(f).match(new RegExp(BANNED.source, 'gi')); if (m) hits.push(`${f}: ${[...new Set(m.map((x) => x.toLowerCase()))].join(', ')}`); }
-  const nf = fs.existsSync(path.join(out, '404.html')) ? fs.readFileSync(path.join(out, '404.html'), 'utf8') : '';
+  const nf = fs.existsSync(path.join(out, '404.html')) ? clean(fs.readFileSync(path.join(out, '404.html'), 'utf8')) : '';
   if (BANNED.test(nf)) hits.push('404.html: ' + nf.match(BANNED)[0]);
-  check('no student framing (student, study, academic, lease, campus, residence, move-in...) in the page, scripts, photo alts, credits, README or 404', hits.length === 0, hits.join(' | '));
+  check('no student framing (student, study, academic, lease, campus, residence, move-in...) in the page, scripts, styles (incl. generated content), SVGs, package.json, photo alts, credits, README, tools or 404', hits.length === 0, hits.join(' | '));
+  const og = read('tools/make-og-image.cjs');
+  check('the share-image tool declares UTF-8 (otherwise its middle dots render as "Â·")', /<meta\s+charset=["']?utf-?8/i.test(og) && !/\u00c2/.test(og));
   check('the built 404 page exists and talks about weddings and the guesthouse', /wedding/i.test(nf) && /guesthouse/i.test(nf));
 
   // ---------- 2. search and sharing metadata ----------
@@ -49,6 +53,9 @@ const listJs = fs.readdirSync(path.join(REPO, 'assets/js')).map((f) => 'assets/j
   check('no stale section ids (#village, #rooms, #venue) remain', order.stale.length === 0, order.stale.join(','));
 
   const text = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,svg').forEach((n) => n.remove()); return c.textContent.replace(/\s+/g, ' '); });
+  const attrText = await page.evaluate(() => [...document.querySelectorAll('[alt],[aria-label],[title],[placeholder]')].flatMap((e) => ['alt', 'aria-label', 'title', 'placeholder'].map((a) => e.getAttribute(a)).filter(Boolean)).concat([...document.querySelectorAll('svg [aria-label], svg title, svg desc')].map((e) => e.textContent || e.getAttribute('aria-label'))).join(' | '));
+  const seen = BANNED.exec(clean(text + ' | ' + attrText));
+  check('the rendered text, alt text, labels, titles and placeholders contain no student framing', !seen, seen ? seen[0] : '');
   const count = (re) => (text.match(re) || []).length;
   const wed = count(/wedding/gi), room = count(/\brooms?\b/gi);
   check(`weddings are the central theme: "wedding" appears at least 12 times and more often than "room" (${wed} vs ${room})`, wed >= 12 && wed > room, `${wed} vs ${room}`);
@@ -66,10 +73,23 @@ const listJs = fs.readdirSync(path.join(REPO, 'assets/js')).map((f) => 'assets/j
   check('every testimonial is still labelled "Sample testimonial", and at least one comes from a couple', authors.length >= 3 && authors.every((a) => /sample testimonial/i.test(a)) && authors.some((a) => /couple|bride|groom/i.test(a)), JSON.stringify(authors));
 
   // ---------- 4. no invented facts: prices, capacities, years, distances ----------
-  const INVENTED = /(?:[R$€£]\s?\d)|\b(?:19|20)\d{2}\b|\b\d+\s*(?:guests?|people|rooms?|km|kilomet\w+|minutes?|mins?|years?|acres?|hectares?|seats?|capacity)\b/i;
-  const claims = await page.evaluate(() => ['#welcome', '.trust', '#weddings', '#stay', '#amenities', '.promos', '.hero'].map((s) => [s, (document.querySelector(s)?.textContent || '').replace(/\s+/g, ' ')]));
+  const INVENTED = /(?:[R$€£]\s?\d)|\b(?:19|20)\d{2}\b|\b\d+\s*(?:guests?|people|persons?|rooms?|beds?|km|kilomet\w+|minutes?|mins?|years?|acres?|hectares?|seats?|capacity)\b|\b(?:sleeps?|accommodates?|seats|capacity of|up to \d+)\b/i;
+  // every content section, plus the footer text with its copyright line removed (the year there is not a claim about the venue)
+  const claims = await page.evaluate(() => ['#welcome', '.trust', '#weddings', '#stay', '#amenities', '.testimonials', '.promos', '.hero', '#contact', '#booking', '.site-footer'].map((s) => [s, (document.querySelector(s)?.textContent || '').replace(/©[^|]*?reserved\./i, '').replace(/\s+/g, ' ')]));
   const bad = claims.filter(([, t]) => INVENTED.test(t)).map(([s, t]) => `${s}: "${t.match(INVENTED)[0]}"`);
-  check('copy states no invented facts (no prices, years, guest or room counts, distances) in the welcome, trust, weddings, guesthouse, amenities, promo or hero text', claims.every(([, t]) => t.length > 40) && bad.length === 0, bad.join(' | ') || 'a section is empty or missing');
+  check('copy states no invented facts (no prices, years, guest/room/seat counts, capacities, distances) in any content section, testimonial, contact, footer or booking text', claims.every(([, t]) => t.length > 20) && bad.length === 0, bad.join(' | ') || 'a section is empty or missing');
+
+  // ---------- 5. calls to action and small details ----------
+  const cta = await page.evaluate(() => ({ header: document.querySelector('.site-header .btn--primary')?.getAttribute('data-prefill'), drawer: [...document.querySelectorAll('.drawer .btn--primary, .mobile-drawer .btn--primary, #drawer .btn--primary')].map((a) => a.getAttribute('data-prefill')), tag: [...document.querySelectorAll('.brand__tag')].map((t) => t.textContent.trim()) }));
+  check('every "Plan your wedding" button (header, drawer, hero) prefills the wedding form', cta.header === 'wedding:ceremony-reception' && cta.drawer.length >= 1 && cta.drawer.every((d) => d === 'wedding:ceremony-reception'), JSON.stringify(cta));
+  check('the brand tagline leads with weddings ("Village · Weddings & Stays")', cta.tag.length >= 2 && cta.tag.every((t) => t === 'Village · Weddings & Stays'), JSON.stringify(cta.tag));
+  const unused = await page.evaluate(() => [...document.querySelectorAll('symbol[id]')].map((s) => s.id).filter((id) => !document.querySelector(`use[href="#${id}"]`)));
+  check('the SVG sprite holds no unused symbols', unused.length === 0, unused.join(', '));
+  const alts = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('img[alt]')].map((i) => [i.getAttribute('src'), i.alt])));
+  const altText = Object.values(alts).join(' | ') + ' ' + read('assets/img/photos/manifest.json') + ' ' + read('assets/img/CREDITS.md');
+  check('photo alt text and credits are neutral: no place name or invented claim ("Drakensberg", "ready for a wedding party", "simple")', !/drakensberg|ready for a wedding party|\bsimple\b/i.test(altText), (altText.match(/drakensberg|ready for a wedding party|\bsimple\b/i) || [''])[0]);
+  const readmeAll = read('README.md');
+  check('README "Claims to confirm" lists the venue claims on the page (seating, open-air ceremony, table layouts, gardens, shade, linen)', /claims to confirm/i.test(readmeAll) && ['seating', 'open-air', 'layout', 'garden', 'shad', 'linen', 'mingle', 'generous'].every((w) => new RegExp(w, 'i').test((readmeAll.split(/claims to confirm/i)[1] || '').split('**Testimonials**')[0])), 'missing claims');
   check('no JS errors', errors.length === 0, errors.join(' | '));
   await close(); done();
 })().catch((e) => { console.error(e.message.split('\n')[0]); process.exit(1); });

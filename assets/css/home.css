@@ -145,7 +145,7 @@
 .map__card span { color: var(--ink-muted); font-size: var(--step--1); margin-bottom: var(--s-2); }
 @media (min-width: 900px) { .contact__grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--s-9); } }
 
-/* ---------- Venue hire ---------- */
+/* ---------- Weddings (venue tabs) ---------- */
 .venue { background: radial-gradient(60rem 30rem at 85% -10%, var(--glow-on-dark), transparent 60%), radial-gradient(50rem 30rem at 0% 110%, var(--glow-on-dark), transparent 60%), var(--dark); }
 .venue-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); max-width: 40rem; margin: 0 auto var(--s-7); }
 .venue-tab { display: grid; justify-items: center; gap: var(--s-2); min-height: 44px; padding: var(--s-2) 0; background: none; border: 0; color: var(--on-dark-muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: color var(--t-fast) var(--ease); }

@@ -1,18 +1,11 @@
 // Booking bar controller: tabs, inline validation, summary step, WhatsApp / email hand-off.
 import {
-  SERVICES, ROOM_TYPES, NIGHTS,
-  validateWeddingEnquiry, validateStayEnquiry, buildMessage, buildWhatsAppUrl, buildMailtoUrl, formatDate, todayISO,
+  validateWeddingEnquiry, validateStayEnquiry, buildMessage, subjectFor, summaryRows, buildWhatsAppUrl, buildMailtoUrl, todayISO,
 } from './booking-logic.js';
 import { SITE } from './config.js';
 import { initTabs } from './tabs.js';
 
 const VALIDATORS = { wedding: validateWeddingEnquiry, stay: validateStayEnquiry };
-const SUBJECTS = { wedding: 'Wedding enquiry', stay: 'Guesthouse stay enquiry' };
-
-const SUMMARY_ROWS = {
-  wedding: (v) => [['Wedding date', formatDate(v.date)], ['Guests', String(Number(v.guests))], ['Looking for', SERVICES[v.service]]],
-  stay: (v) => [['Room', ROOM_TYPES[v.roomType]], ['Check-in date', formatDate(v.checkIn)], ['Nights', NIGHTS[v.nights]]],
-};
 
 export function initBooking() {
   const root = document.getElementById('booking');
@@ -46,7 +39,7 @@ export function initBooking() {
     const kind = form.dataset.kind;
     const message = buildMessage(kind, values);
     const list = summary.querySelector('[data-summary-list]');
-    list.replaceChildren(...SUMMARY_ROWS[kind](values).flatMap(([k, v]) => {
+    list.replaceChildren(...summaryRows(kind, values).flatMap(([k, v]) => {
       const dt = document.createElement('dt'); dt.textContent = k;
       const dd = document.createElement('dd'); dd.textContent = v;
       return [dt, dd];
@@ -54,7 +47,7 @@ export function initBooking() {
     const wa = summary.querySelector('[data-send-whatsapp]');
     const mail = summary.querySelector('[data-send-email]');
     try { wa.href = buildWhatsAppUrl(SITE.whatsapp, message); wa.hidden = false; } catch { wa.hidden = true; }
-    mail.href = buildMailtoUrl(SITE.email, `${SUBJECTS[kind]}: ${SITE.name}`, message);
+    mail.href = buildMailtoUrl(SITE.email, `${subjectFor(kind, values)}: ${SITE.name}`, message);
     const box = summary.querySelector('#booking-message');
     box.value = message;
     copyLabel.textContent = COPY_IDLE;
@@ -108,7 +101,7 @@ export function initBooking() {
     form.addEventListener('change', (e) => { if (e.target.name) setError(form, e.target.name, null); });
   });
 
-  // "Enquire" / "Reserve" buttons elsewhere on the page preselect the booking bar: data-prefill="stay:suite" or "wedding:ceremony".
+  // "Enquire" / "Plan your wedding" buttons elsewhere on the page preselect the booking bar: data-prefill="stay:suite" or "wedding:ceremony".
   const PREFILL_FIELD = { wedding: 'service', stay: 'roomType' };
   document.querySelectorAll('[data-prefill]').forEach((el) => {
     el.addEventListener('click', () => {

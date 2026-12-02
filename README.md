@@ -20,8 +20,8 @@ Then open <http://localhost:8080>.
 ```bash
 npm test          # unit tests: booking validation, message and URL building (Node's built-in runner, no install needed)
 npm install       # one-off, installs Playwright for the browser checks
-npm run e2e       # layout, accessibility, keyboard, motion, brand-colour, photo, pixel-contrast and GitHub Pages build checks in real Chromium (220+ checks)
-npm run e2e:selftest   # proves the brand guard can fail: plants off-brand colours in throwaway copies and requires them to be rejected (~2 min)
+npm run e2e       # layout, accessibility, keyboard, motion, brand-colour, photo, pixel-contrast, positioning/copy (wedding venue first, guesthouse, off-theme wording and invented facts) and GitHub Pages build checks in real Chromium (220+ checks)
+npm run e2e:selftest   # proves the brand guard and the copy guard can fail: plants off-brand colours and off-theme words in throwaway copies and requires them to be rejected (~3 min)
 ```
 
 ## What the site does
@@ -122,6 +122,8 @@ Replace the placeholders. Search for `Your Street`, `27000000000`, `abusekhovill
   - Wi-Fi for guests and suppliers.
   - Secure grounds with controlled access.
   - Ceremony space, reception hall, gardens and photo spots, catering and menu help, sound and lighting on request, dietary needs welcomed, evening lantern lighting.
+  - Venue details: seating is set out for the ceremony, the ceremony space is open-air, table layouts are flexible, the gardens are landscaped with paths and shady corners, there is space for guests to mingle, tables, linen and place settings are available, and the venue also hosts other celebrations.
+  - The Bridal Suite has "generous space".
   - Room features: Bridal Suite (large bed, private bathroom), Double Room (double bed, quiet and comfortable), Twin Room (2 beds, good for friends or family).
   - The nights offered in the "Book a stay" form (1 to 5 and 7).
 - [ ] **Testimonials**: sample text. Use real, permissioned reviews.

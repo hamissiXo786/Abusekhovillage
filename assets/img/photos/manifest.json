@@ -47,7 +47,7 @@
       ]
     },
     "room-suite": {
-      "alt": "Spacious warm-toned bridal suite with a large white king bed, a fireplace and arched windows, ready for a wedding party",
+      "alt": "Spacious warm-toned bridal suite with a large white king bed, a fireplace and arched windows",
       "photographer": "Moussa Idrissi",
       "source": "https://www.pexels.com/photo/34672503/",
       "license": "Pexels License",
@@ -65,7 +65,7 @@
       ]
     },
     "room-double": {
-      "alt": "Warm, simple double room with a made double bed in crisp white linen, a grey padded headboard, a softly lit timber wall panel and beige curtains",
+      "alt": "Warm double room with a made double bed in crisp white linen, a grey padded headboard, a softly lit timber wall panel and beige curtains",
       "photographer": "Max Vakhtbovych",
       "source": "https://www.pexels.com/photo/6186819/",
       "license": "Pexels License",
@@ -209,7 +209,7 @@
       ]
     },
     "gallery-1": {
-      "alt": "Green grassy Drakensberg slopes rising to a flat-topped sandstone cliff under a cloudy sky",
+      "alt": "Green grassy slopes rising to a flat-topped sandstone cliff under a cloudy sky",
       "photographer": "Zak H",
       "source": "https://www.pexels.com/photo/33399776/",
       "license": "Pexels License",

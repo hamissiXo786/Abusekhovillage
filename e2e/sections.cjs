@@ -37,6 +37,11 @@ const SHOTS = process.env.SHOTS || '/tmp';
   check('Plan your wedding selects the wedding tab + ceremony and reception', (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#wedding-service')) === 'ceremony-reception' && await page.locator('#panel-wedding').isVisible());
   check('prefill works again after switching tabs (stay:double)', await (async () => { await page.locator('[data-prefill="stay:double"]').first().click(); await page.waitForTimeout(500); return (await page.inputValue('#stay-roomType')) === 'double' && await page.locator('#panel-stay').isVisible(); })());
 
+  // header call to action must switch from the stay tab back to the wedding tab
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+  await page.locator('.site-header .btn--primary').click(); await page.waitForTimeout(800);
+  check('header "Plan your wedding" from the stay tab selects the wedding tab', (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true' && await page.locator('#panel-wedding').isVisible());
+
   // responsive + shots
   for (const [w, hh] of [[375, 812], [768, 1024], [1024, 800], [1440, 900]]) {
     await page.setViewportSize({ width: w, height: hh }); await page.waitForTimeout(300);

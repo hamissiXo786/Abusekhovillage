@@ -69,6 +69,14 @@ const SHOTS = process.env.SHOTS || '/tmp';
   check('Edit details restores the form with values kept', await page.locator('[data-booking-flow]').isVisible() && (await page.inputValue('#wedding-date')) === '2030-06-15');
   check('focus returns to first field', await page.evaluate(() => document.activeElement.id === 'wedding-date'));
 
+  // --- celebration: not worded as a wedding ---
+  await page.selectOption('#wedding-service', 'celebration');
+  await wedding.locator('button[type="submit"]').click();
+  const celeb = decodeURIComponent((await page.locator('[data-send-whatsapp]').getAttribute('href')).split('?text=')[1]);
+  check('a celebration enquiry message is not worded as a wedding and says "Date:"', !/wedding/i.test(celeb) && /celebration/i.test(celeb) && /^Date: Saturday, 15 June 2030$/m.test(celeb), celeb);
+  check('a celebration enquiry has a neutral email subject and summary label', (await page.locator('[data-send-email]').getAttribute('href')).includes('subject=Celebration%20enquiry') && /^Date$/.test((await page.locator('[data-summary-list] dt').first().innerText()).trim()));
+  await page.locator('[data-edit]').click(); await page.selectOption('#wedding-service', 'ceremony-reception');
+
   // --- tabs keyboard ---
   await page.locator('#tab-wedding').focus();
   await page.keyboard.press('ArrowRight');

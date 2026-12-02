@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   validateWeddingEnquiry, validateStayEnquiry, formatDate,
   buildMessage, buildWhatsAppUrl, buildMailtoUrl, todayISO,
-  SERVICES, ROOM_TYPES, NIGHTS,
+  SERVICES, ROOM_TYPES, NIGHTS, subjectFor, summaryRows,
 } from '../assets/js/booking-logic.js';
 
 const TODAY = '2026-12-01';
@@ -123,6 +123,42 @@ test('buildMessage (stay) says "1 night", not "1 nights"', () => {
 
 test('messages never use the old student wording', () => {
   for (const m of [buildMessage('wedding', goodWedding), buildMessage('stay', goodStay)]) assert.doesNotMatch(m, /student|\blease\b|academic|move-in|study/i);
+});
+
+test('buildMessage (wedding) says "1 guest", not "1 guests"', () => {
+  const m = buildMessage('wedding', { ...goodWedding, guests: '1' });
+  assert.match(m, /Guests: 1 guest\b/);
+  assert.doesNotMatch(m, /1 guests/);
+});
+
+const goodCelebration = { ...goodWedding, service: 'celebration' };
+
+test('a celebration enquiry is not worded as a wedding (first line, date label)', () => {
+  const m = buildMessage('wedding', goodCelebration);
+  assert.doesNotMatch(m, /wedding/i);
+  assert.match(m, /celebration/i);
+  assert.match(m, /^Date: Saturday, 12 June 2027$/m);
+  assert.match(m, /Another celebration/);
+});
+
+test('wedding services keep the wedding wording', () => {
+  for (const service of ['ceremony-reception', 'ceremony', 'reception']) {
+    const m = buildMessage('wedding', { ...goodWedding, service });
+    assert.match(m, /holding our wedding/);
+    assert.match(m, /^Wedding date: /m);
+  }
+});
+
+test('subjectFor picks Wedding / Celebration / Guesthouse stay enquiry', () => {
+  assert.equal(subjectFor('wedding', goodWedding), 'Wedding enquiry');
+  assert.equal(subjectFor('wedding', goodCelebration), 'Celebration enquiry');
+  assert.equal(subjectFor('stay', goodStay), 'Guesthouse stay enquiry');
+});
+
+test('summaryRows labels the first row "Wedding date" or "Date" and singularises one guest', () => {
+  assert.deepEqual(summaryRows('wedding', goodWedding), [['Wedding date', 'Saturday, 12 June 2027'], ['Guests', '120'], ['Looking for', 'Ceremony and reception']]);
+  assert.equal(summaryRows('wedding', goodCelebration)[0][0], 'Date');
+  assert.deepEqual(summaryRows('stay', goodStay), [['Room', 'Bridal Suite'], ['Check-in date', 'Monday, 1 February 2027'], ['Nights', '2 nights']]);
 });
 
 // ---------- URL builders ----------
