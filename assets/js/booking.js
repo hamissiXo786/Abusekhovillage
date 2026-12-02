@@ -1,17 +1,17 @@
 // Booking bar controller: tabs, inline validation, summary step, WhatsApp / email hand-off.
 import {
-  ROOM_TYPES, LEASES, EVENT_TYPES,
-  validateRoomEnquiry, validateVenueEnquiry, buildMessage, buildWhatsAppUrl, buildMailtoUrl, formatDate, todayISO,
+  SERVICES, ROOM_TYPES, NIGHTS,
+  validateWeddingEnquiry, validateStayEnquiry, buildMessage, buildWhatsAppUrl, buildMailtoUrl, formatDate, todayISO,
 } from './booking-logic.js';
 import { SITE } from './config.js';
 import { initTabs } from './tabs.js';
 
-const VALIDATORS = { room: validateRoomEnquiry, venue: validateVenueEnquiry };
-const SUBJECTS = { room: 'Student room enquiry', venue: 'Venue hire enquiry' };
+const VALIDATORS = { wedding: validateWeddingEnquiry, stay: validateStayEnquiry };
+const SUBJECTS = { wedding: 'Wedding enquiry', stay: 'Guesthouse stay enquiry' };
 
 const SUMMARY_ROWS = {
-  room: (v) => [['Room type', ROOM_TYPES[v.roomType]], ['Move-in date', formatDate(v.moveIn)], ['Lease length', LEASES[v.lease]]],
-  venue: (v) => [['Event type', EVENT_TYPES[v.eventType]], ['Event date', formatDate(v.eventDate)], ['Guests', String(Number(v.guests))]],
+  wedding: (v) => [['Wedding date', formatDate(v.date)], ['Guests', String(Number(v.guests))], ['Looking for', SERVICES[v.service]]],
+  stay: (v) => [['Room', ROOM_TYPES[v.roomType]], ['Check-in date', formatDate(v.checkIn)], ['Nights', NIGHTS[v.nights]]],
 };
 
 export function initBooking() {
@@ -108,8 +108,8 @@ export function initBooking() {
     form.addEventListener('change', (e) => { if (e.target.name) setError(form, e.target.name, null); });
   });
 
-  // "Enquire" / "Reserve" buttons elsewhere on the page preselect the booking bar: data-prefill="room:single" or "venue:wedding".
-  const PREFILL_FIELD = { room: 'roomType', venue: 'eventType' };
+  // "Enquire" / "Reserve" buttons elsewhere on the page preselect the booking bar: data-prefill="stay:suite" or "wedding:ceremony".
+  const PREFILL_FIELD = { wedding: 'service', stay: 'roomType' };
   document.querySelectorAll('[data-prefill]').forEach((el) => {
     el.addEventListener('click', () => {
       const [kind, value] = el.dataset.prefill.split(':');

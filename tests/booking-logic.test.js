@@ -122,7 +122,7 @@ test('buildMessage (stay) says "1 night", not "1 nights"', () => {
 });
 
 test('messages never use the old student wording', () => {
-  for (const m of [buildMessage('wedding', goodWedding), buildMessage('stay', goodStay)]) assert.doesNotMatch(m, /student|lease|academic|move-in|study/i);
+  for (const m of [buildMessage('wedding', goodWedding), buildMessage('stay', goodStay)]) assert.doesNotMatch(m, /student|\blease\b|academic|move-in|study/i);
 });
 
 // ---------- URL builders ----------

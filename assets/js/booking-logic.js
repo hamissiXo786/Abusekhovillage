@@ -1,17 +1,13 @@
 // Pure booking logic: no DOM, no globals, so it is unit-tested with `npm test`.
 
-export const ROOM_TYPES = Object.freeze({
-  single: 'Single room',
-  sharing: 'Sharing room',
-  premium: 'Premium en-suite room',
+export const SERVICES = Object.freeze({
+  'ceremony-reception': 'Ceremony and reception',
+  ceremony: 'Ceremony only',
+  reception: 'Reception only',
+  celebration: 'Another celebration',
 });
-export const LEASES = Object.freeze({ 6: '6 months', 10: '10 months', 12: '12 months' });
-export const EVENT_TYPES = Object.freeze({
-  wedding: 'Wedding',
-  function: 'Function or celebration',
-  corporate: 'Corporate event',
-  other: 'Other event',
-});
+export const ROOM_TYPES = Object.freeze({ suite: 'Bridal Suite', double: 'Double Room', twin: 'Twin Room' });
+export const NIGHTS = Object.freeze({ 1: '1 night', 2: '2 nights', 3: '3 nights', 4: '4 nights', 5: '5 nights', 7: '7 nights' });
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -43,47 +39,53 @@ function checkDate(value, today, label) {
 
 const result = (errors) => ({ valid: Object.keys(errors).length === 0, errors });
 
-export function validateRoomEnquiry(values, today) {
+/** Error for a required select whose value must be one of `options`' keys. */
+function checkChoice(value, options, missing, unknown) {
+  if (!value) return missing;
+  return Object.hasOwn(options, value) ? null : unknown;
+}
+
+function collect(checks) {
   const errors = {};
-  const dateError = checkDate(values.moveIn, today, 'move-in date');
-  if (dateError) errors.moveIn = dateError;
-  if (!values.lease) errors.lease = 'Choose a lease length.';
-  else if (!(values.lease in LEASES)) errors.lease = 'Choose one of the lease lengths listed.';
-  if (!values.roomType) errors.roomType = 'Choose a room type.';
-  else if (!(values.roomType in ROOM_TYPES)) errors.roomType = 'Choose one of the room types listed.';
+  for (const [name, error] of checks) if (error) errors[name] = error;
   return result(errors);
 }
 
-export function validateVenueEnquiry(values, today) {
-  const errors = {};
-  const dateError = checkDate(values.eventDate, today, 'event date');
-  if (dateError) errors.eventDate = dateError;
-  if (!values.eventType) errors.eventType = 'Choose an event type.';
-  else if (!(values.eventType in EVENT_TYPES)) errors.eventType = 'Choose one of the event types listed.';
+export function validateWeddingEnquiry(values, today) {
   const raw = String(values.guests ?? '').trim();
   const guests = Number(raw);
-  if (!/^\d+$/.test(raw) || !Number.isInteger(guests) || guests < 1 || guests > 1000) {
-    errors.guests = 'Enter the number of guests (1 to 1000).';
-  }
-  return result(errors);
+  const guestsOk = /^\d+$/.test(raw) && guests >= 1 && guests <= 1000;
+  return collect([
+    ['date', checkDate(values.date, today, 'wedding date')],
+    ['guests', guestsOk ? null : 'Enter the number of guests (1 to 1000).'],
+    ['service', checkChoice(values.service, SERVICES, 'Choose what you are looking for.', 'Choose one of the options listed.')],
+  ]);
+}
+
+export function validateStayEnquiry(values, today) {
+  return collect([
+    ['checkIn', checkDate(values.checkIn, today, 'check-in date')],
+    ['nights', checkChoice(values.nights, NIGHTS, 'Choose how many nights.', 'Choose one of the stay lengths listed.')],
+    ['roomType', checkChoice(values.roomType, ROOM_TYPES, 'Choose a room type.', 'Choose one of the room types listed.')],
+  ]);
 }
 
 export function buildMessage(kind, v) {
-  if (kind === 'room') {
+  if (kind === 'wedding') {
     return [
-      "Hi Abusekho Village, I'd like to enquire about a student room.",
-      `Room type: ${ROOM_TYPES[v.roomType]}`,
-      `Move-in date: ${formatDate(v.moveIn)}`,
-      `Lease length: ${LEASES[v.lease]}`,
-      'Please let me know about availability and the next steps. Thank you!',
+      "Hi Abusekho Village, I'd like to enquire about holding our wedding at the venue.",
+      `Wedding date: ${formatDate(v.date)}`,
+      `Guests: ${Number(v.guests)} guests`,
+      `We're interested in: ${SERVICES[v.service]}`,
+      'Please let me know about availability and what you offer. Thank you!',
     ].join('\n');
   }
   return [
-    "Hi Abusekho Village, I'd like a quote for venue hire.",
-    `Event type: ${EVENT_TYPES[v.eventType]}`,
-    `Event date: ${formatDate(v.eventDate)}`,
-    `Guests: ${Number(v.guests)} guests`,
-    'Please let me know about availability and pricing. Thank you!',
+    "Hi Abusekho Village, I'd like to book a stay at the guesthouse.",
+    `Room: ${ROOM_TYPES[v.roomType]}`,
+    `Check-in date: ${formatDate(v.checkIn)}`,
+    `Nights: ${NIGHTS[v.nights]}`,
+    'Please let me know about availability and rates. Thank you!',
   ].join('\n');
 }
 
