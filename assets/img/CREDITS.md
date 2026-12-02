@@ -1,59 +1,61 @@
 # Photo credits
 
-These photographs are **stand-ins (placeholders)**. They were chosen to suggest the setting and mood of Abusekho Village, but they are **not photographs of Abusekho Village**. They should be **replaced** with real photos of the village before launch.
+These photographs are **stand-ins (placeholders)**. They were chosen to suggest the setting and mood of Abusekho Village as a wedding venue and guesthouse, but they are **not photographs of Abusekho Village**. They should be **replaced** with real photos of the venue and guesthouse before launch.
 
-To replace one: drop a new file with the same name and the same pixel size into `assets/img/photos/` (hero: 1920x1080 and 960x540; every other slot: 1200x900 and 600x450, WebP), then update that slot's entry in `assets/img/photos/manifest.json` (alt, photographer, source, licence).
+To replace one: drop a new file with the same name and the same pixel size into `assets/img/photos/` (hero: 1920x1080 and 960x540, plus the portrait crops hero-portrait-1080.webp at 1080x1920 and hero-portrait-720.webp at 720x1280; every other slot: 1200x900 and 600x450; all WebP), then update that slot's entry in `assets/img/photos/manifest.json` (alt, photographer, source, licence).
 
 All photographs are used under the Pexels License (free for commercial use, no attribution required; credited here as a courtesy).
 
+Photographer names were taken from search-result summaries of each photo's Pexels page rather than from the pages themselves, so they may contain slips. Only one name, Lukas Blazek for the ceremony photo, was confirmed from a single source. Check each name against its source page before relying on it.
+
 ## hero
 
-- Photographer: Natalie Chiasson Weyers
-- Source: https://www.pexels.com/photo/5280678/
+- Photographer: Agung Pandit Wiguna
+- Source: https://www.pexels.com/photo/2788494/
 - Licence: Pexels License
 - Files: `hero-960.webp`, `hero-1920.webp`, `hero-portrait-720.webp`, `hero-portrait-1080.webp` (the portrait files are a 9:16 crop of the same photo, served to portrait screens)
 
 ## intro
 
-- Photographer: Elina Emeleeva
-- Source: https://www.pexels.com/photo/20427056/
+- Photographer: Quang Nguyen Vinh
+- Source: https://www.pexels.com/photo/2174992/
 - Licence: Pexels License
 - Files: `intro-600.webp`, `intro-1200.webp`
 
-## room-single
-
-- Photographer: Mateusz Pielech
-- Source: https://www.pexels.com/photo/39338470/
-- Licence: Pexels License
-- Files: `room-single-600.webp`, `room-single-1200.webp`
-
-## room-sharing
-
-- Photographer: Ahmet ÇÖTÜR
-- Source: https://www.pexels.com/photo/28054887/
-- Licence: Pexels License
-- Files: `room-sharing-600.webp`, `room-sharing-1200.webp`
-
-## room-premium
+## room-suite
 
 - Photographer: Moussa Idrissi
 - Source: https://www.pexels.com/photo/34672503/
 - Licence: Pexels License
-- Files: `room-premium-600.webp`, `room-premium-1200.webp`
+- Files: `room-suite-600.webp`, `room-suite-1200.webp`
 
-## venue-wedding
+## room-double
+
+- Photographer: Max Vakhtbovych
+- Source: https://www.pexels.com/photo/6186819/
+- Licence: Pexels License
+- Files: `room-double-600.webp`, `room-double-1200.webp`
+
+## room-twin
+
+- Photographer: Ahmet ÇÖTÜR
+- Source: https://www.pexels.com/photo/28054887/
+- Licence: Pexels License
+- Files: `room-twin-600.webp`, `room-twin-1200.webp`
+
+## venue-ceremony
 
 - Photographer: Lukas Blazek
 - Source: https://www.pexels.com/photo/574011/
 - Licence: Pexels License
-- Files: `venue-wedding-600.webp`, `venue-wedding-1200.webp`
+- Files: `venue-ceremony-600.webp`, `venue-ceremony-1200.webp`
 
-## venue-events
+## venue-reception
 
 - Photographer: Mehmed Lukavackic
 - Source: https://www.pexels.com/photo/36028895/
 - Licence: Pexels License
-- Files: `venue-events-600.webp`, `venue-events-1200.webp`
+- Files: `venue-reception-600.webp`, `venue-reception-1200.webp`
 
 ## venue-gardens
 
@@ -69,19 +71,19 @@ All photographs are used under the Pexels License (free for commercial use, no a
 - Licence: Pexels License
 - Files: `venue-catering-600.webp`, `venue-catering-1200.webp`
 
-## promo-early
-
-- Photographer: Nishino Minase
-- Source: https://www.pexels.com/photo/33936499/
-- Licence: Pexels License
-- Files: `promo-early-600.webp`, `promo-early-1200.webp`
-
 ## promo-wedding
 
 - Photographer: Mochammad Algi
 - Source: https://www.pexels.com/photo/9967319/
 - Licence: Pexels License
 - Files: `promo-wedding-600.webp`, `promo-wedding-1200.webp`
+
+## promo-stay
+
+- Photographer: Prateek Lall
+- Source: https://www.pexels.com/photo/38539256/
+- Licence: Pexels License
+- Files: `promo-stay-600.webp`, `promo-stay-1200.webp`
 
 ## gallery-1
 

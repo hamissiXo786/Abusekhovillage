@@ -1,9 +1,9 @@
 {
   "slots": {
     "hero": {
-      "alt": "Dusty gravel road through acacia bushveld at golden-hour sunset, with a lone wildebeest crossing in the distance",
-      "photographer": "Natalie Chiasson Weyers",
-      "source": "https://www.pexels.com/photo/5280678/",
+      "alt": "White-draped chairs lining a timber aisle towards a circular arch of roses and greenery, with pampas grass and the open sea behind under a pale sky",
+      "photographer": "Agung Pandit Wiguna",
+      "source": "https://www.pexels.com/photo/2788494/",
       "license": "Pexels License",
       "width": 1920,
       "height": 1080,
@@ -29,9 +29,9 @@
       ]
     },
     "intro": {
-      "alt": "Traditional round thatched hut with decorated mud walls behind a low stone wall on a grassy hillside under a bright sky",
-      "photographer": "Elina Emeleeva",
-      "source": "https://www.pexels.com/photo/20427056/",
+      "alt": "Blue-walled cottage with a thick thatched roof beside a wooden garden gate on a green lawn above the sea, in warm morning light",
+      "photographer": "Quang Nguyen Vinh",
+      "source": "https://www.pexels.com/photo/2174992/",
       "license": "Pexels License",
       "width": 1200,
       "height": 900,
@@ -46,44 +46,8 @@
         }
       ]
     },
-    "room-single": {
-      "alt": "Tidy single bedroom with a white bed, a small desk and office chair, and wooden flooring in bright natural light",
-      "photographer": "Mateusz Pielech",
-      "source": "https://www.pexels.com/photo/39338470/",
-      "license": "Pexels License",
-      "width": 1200,
-      "height": 900,
-      "files": [
-        {
-          "file": "room-single-600.webp",
-          "width": 600
-        },
-        {
-          "file": "room-single-1200.webp",
-          "width": 1200
-        }
-      ]
-    },
-    "room-sharing": {
-      "alt": "Sunlit room with two single beds made up with rose-coloured bedspreads and padded headboards",
-      "photographer": "Ahmet ÇÖTÜR",
-      "source": "https://www.pexels.com/photo/28054887/",
-      "license": "Pexels License",
-      "width": 1200,
-      "height": 900,
-      "files": [
-        {
-          "file": "room-sharing-600.webp",
-          "width": 600
-        },
-        {
-          "file": "room-sharing-1200.webp",
-          "width": 1200
-        }
-      ]
-    },
-    "room-premium": {
-      "alt": "Spacious warm-toned bedroom with a large white king bed, writing desk, fireplace and arched windows",
+    "room-suite": {
+      "alt": "Spacious warm-toned bridal suite with a large white king bed, a fireplace and arched windows, ready for a wedding party",
       "photographer": "Moussa Idrissi",
       "source": "https://www.pexels.com/photo/34672503/",
       "license": "Pexels License",
@@ -91,17 +55,53 @@
       "height": 900,
       "files": [
         {
-          "file": "room-premium-600.webp",
+          "file": "room-suite-600.webp",
           "width": 600
         },
         {
-          "file": "room-premium-1200.webp",
+          "file": "room-suite-1200.webp",
           "width": 1200
         }
       ]
     },
-    "venue-wedding": {
-      "alt": "Outdoor wedding ceremony on a grassy hilltop with white folding chairs along a pale aisle towards a draped wooden arch",
+    "room-double": {
+      "alt": "Warm, simple double room with a made double bed in crisp white linen, a grey padded headboard, a softly lit timber wall panel and beige curtains",
+      "photographer": "Max Vakhtbovych",
+      "source": "https://www.pexels.com/photo/6186819/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "room-double-600.webp",
+          "width": 600
+        },
+        {
+          "file": "room-double-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "room-twin": {
+      "alt": "Sunlit twin room with two single beds made up with rose-coloured bedspreads and padded headboards",
+      "photographer": "Ahmet ÇÖTÜR",
+      "source": "https://www.pexels.com/photo/28054887/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "room-twin-600.webp",
+          "width": 600
+        },
+        {
+          "file": "room-twin-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "venue-ceremony": {
+      "alt": "Outdoor wedding ceremony set-up on a grassy hilltop, with white folding chairs along a pale aisle towards a draped wooden arch",
       "photographer": "Lukas Blazek",
       "source": "https://www.pexels.com/photo/574011/",
       "license": "Pexels License",
@@ -109,17 +109,17 @@
       "height": 900,
       "files": [
         {
-          "file": "venue-wedding-600.webp",
+          "file": "venue-ceremony-600.webp",
           "width": 600
         },
         {
-          "file": "venue-wedding-1200.webp",
+          "file": "venue-ceremony-1200.webp",
           "width": 1200
         }
       ]
     },
-    "venue-events": {
-      "alt": "Large empty banquet hall with round tables dressed in white linen, chandeliers and tall cream curtains",
+    "venue-reception": {
+      "alt": "Wedding reception hall laid with round tables dressed in white linen, under chandeliers and tall cream curtains",
       "photographer": "Mehmed Lukavackic",
       "source": "https://www.pexels.com/photo/36028895/",
       "license": "Pexels License",
@@ -127,11 +127,11 @@
       "height": 900,
       "files": [
         {
-          "file": "venue-events-600.webp",
+          "file": "venue-reception-600.webp",
           "width": 600
         },
         {
-          "file": "venue-events-1200.webp",
+          "file": "venue-reception-1200.webp",
           "width": 1200
         }
       ]
@@ -172,24 +172,6 @@
         }
       ]
     },
-    "promo-early": {
-      "alt": "Study desk with an open textbook and pens in front of a laptop and keyboard, with a small slice of cake",
-      "photographer": "Nishino Minase",
-      "source": "https://www.pexels.com/photo/33936499/",
-      "license": "Pexels License",
-      "width": 1200,
-      "height": 900,
-      "files": [
-        {
-          "file": "promo-early-600.webp",
-          "width": 600
-        },
-        {
-          "file": "promo-early-1200.webp",
-          "width": 1200
-        }
-      ]
-    },
     "promo-wedding": {
       "alt": "Close-up of two gold wedding rings resting on white satin roses and floral decorations",
       "photographer": "Mochammad Algi",
@@ -204,6 +186,24 @@
         },
         {
           "file": "promo-wedding-1200.webp",
+          "width": 1200
+        }
+      ]
+    },
+    "promo-stay": {
+      "alt": "Sunlit wooden terrace table set for a leisurely brunch with a latte, a berry smoothie, a skillet of baked eggs with toast, a grain plate and a salad bowl",
+      "photographer": "Prateek Lall",
+      "source": "https://www.pexels.com/photo/38539256/",
+      "license": "Pexels License",
+      "width": 1200,
+      "height": 900,
+      "files": [
+        {
+          "file": "promo-stay-600.webp",
+          "width": 600
+        },
+        {
+          "file": "promo-stay-1200.webp",
           "width": 1200
         }
       ]
