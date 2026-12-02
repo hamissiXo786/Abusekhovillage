@@ -1,88 +1,128 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  validateRoomEnquiry, validateVenueEnquiry, formatDate,
+  validateWeddingEnquiry, validateStayEnquiry, formatDate,
   buildMessage, buildWhatsAppUrl, buildMailtoUrl, todayISO,
+  SERVICES, ROOM_TYPES, NIGHTS,
 } from '../assets/js/booking-logic.js';
 
 const TODAY = '2026-12-01';
+const goodWedding = { date: '2027-06-12', guests: '120', service: 'ceremony-reception' };
+const goodStay = { checkIn: '2027-02-01', nights: '2', roomType: 'suite' };
 
-// ---------- room enquiry validation ----------
-test('room: empty form reports each required field', () => {
-  const r = validateRoomEnquiry({}, TODAY);
-  assert.equal(r.valid, false);
-  assert.deepEqual(Object.keys(r.errors).sort(), ['lease', 'moveIn', 'roomType']);
+// ---------- vocabulary ----------
+test('the wedding services, room types and stay lengths are the agreed lists', () => {
+  assert.deepEqual(Object.keys(SERVICES), ['ceremony-reception', 'ceremony', 'reception', 'celebration']);
+  assert.equal(SERVICES['ceremony-reception'], 'Ceremony and reception');
+  assert.deepEqual(Object.keys(ROOM_TYPES), ['suite', 'double', 'twin']);
+  assert.equal(ROOM_TYPES.suite, 'Bridal Suite');
+  assert.deepEqual(Object.keys(NIGHTS), ['1', '2', '3', '4', '5', '7']);
 });
 
-test('room: valid input passes with no errors', () => {
-  const r = validateRoomEnquiry({ moveIn: '2027-02-01', lease: '10', roomType: 'single' }, TODAY);
+// ---------- wedding enquiry validation ----------
+test('wedding: empty form reports each required field', () => {
+  const r = validateWeddingEnquiry({}, TODAY);
+  assert.equal(r.valid, false);
+  assert.deepEqual(Object.keys(r.errors).sort(), ['date', 'guests', 'service']);
+});
+
+test('wedding: valid input passes, guests may arrive as a string', () => {
+  const r = validateWeddingEnquiry(goodWedding, TODAY);
   assert.equal(r.valid, true);
   assert.deepEqual(r.errors, {});
 });
 
-test('room: move-in date in the past is rejected with a specific message', () => {
-  const r = validateRoomEnquiry({ moveIn: '2026-11-30', lease: '10', roomType: 'single' }, TODAY);
+test('wedding: a past wedding date is rejected with a specific message', () => {
+  const r = validateWeddingEnquiry({ ...goodWedding, date: '2026-11-30' }, TODAY);
   assert.equal(r.valid, false);
-  assert.match(r.errors.moveIn, /today or later/i);
+  assert.match(r.errors.date, /wedding date/i);
+  assert.match(r.errors.date, /today or later/i);
 });
 
-test('room: move-in today is accepted', () => {
-  assert.equal(validateRoomEnquiry({ moveIn: TODAY, lease: '12', roomType: 'sharing' }, TODAY).valid, true);
+test('wedding: a wedding today is accepted', () => {
+  assert.equal(validateWeddingEnquiry({ ...goodWedding, date: TODAY }, TODAY).valid, true);
 });
 
-test('room: impossible calendar date is rejected', () => {
-  const r = validateRoomEnquiry({ moveIn: '2027-02-31', lease: '10', roomType: 'single' }, TODAY);
+test('wedding: an impossible calendar date is rejected', () => {
+  const r = validateWeddingEnquiry({ ...goodWedding, date: '2027-02-31' }, TODAY);
   assert.equal(r.valid, false);
-  assert.match(r.errors.moveIn, /valid date/i);
+  assert.match(r.errors.date, /valid date/i);
 });
 
-test('room: unknown lease length and room type are rejected', () => {
-  const r = validateRoomEnquiry({ moveIn: '2027-02-01', lease: '3', roomType: 'penthouse' }, TODAY);
-  assert.deepEqual(Object.keys(r.errors).sort(), ['lease', 'roomType']);
+test('wedding: an unknown service is rejected', () => {
+  const r = validateWeddingEnquiry({ ...goodWedding, service: 'helicopter' }, TODAY);
+  assert.deepEqual(Object.keys(r.errors), ['service']);
 });
 
-// ---------- venue enquiry validation ----------
-test('venue: empty form reports each required field', () => {
-  const r = validateVenueEnquiry({}, TODAY);
-  assert.deepEqual(Object.keys(r.errors).sort(), ['eventDate', 'eventType', 'guests']);
-});
-
-test('venue: valid input passes, guests may arrive as a string', () => {
-  const r = validateVenueEnquiry({ eventDate: '2027-06-12', eventType: 'wedding', guests: '120' }, TODAY);
-  assert.equal(r.valid, true);
-});
-
-test('venue: guest count must be a whole number from 1 to 1000', () => {
-  for (const bad of ['0', '1001', '12.5', 'abc', '-4', '']) {
-    const r = validateVenueEnquiry({ eventDate: '2027-06-12', eventType: 'wedding', guests: bad }, TODAY);
+test('wedding: guest count must be a whole number from 1 to 1000', () => {
+  for (const bad of ['0', '1001', '12.5', 'abc', '-4', '', '1e3']) {
+    const r = validateWeddingEnquiry({ ...goodWedding, guests: bad }, TODAY);
     assert.ok(r.errors.guests, `expected guests error for "${bad}"`);
   }
-  assert.equal(validateVenueEnquiry({ eventDate: '2027-06-12', eventType: 'wedding', guests: '1000' }, TODAY).valid, true);
+  assert.match(validateWeddingEnquiry({ ...goodWedding, guests: '0' }, TODAY).errors.guests, /1 to 1000/);
+  assert.equal(validateWeddingEnquiry({ ...goodWedding, guests: '1000' }, TODAY).valid, true);
+  assert.equal(validateWeddingEnquiry({ ...goodWedding, guests: '1' }, TODAY).valid, true);
 });
 
-test('venue: past event date is rejected', () => {
-  const r = validateVenueEnquiry({ eventDate: '2026-01-01', eventType: 'wedding', guests: '50' }, TODAY);
-  assert.match(r.errors.eventDate, /today or later/i);
+// ---------- guesthouse stay validation ----------
+test('stay: empty form reports each required field', () => {
+  const r = validateStayEnquiry({}, TODAY);
+  assert.equal(r.valid, false);
+  assert.deepEqual(Object.keys(r.errors).sort(), ['checkIn', 'nights', 'roomType']);
 });
 
-// ---------- formatting + message ----------
+test('stay: valid input passes', () => {
+  const r = validateStayEnquiry(goodStay, TODAY);
+  assert.equal(r.valid, true);
+  assert.deepEqual(r.errors, {});
+});
+
+test('stay: a past check-in date is rejected, today is accepted', () => {
+  const r = validateStayEnquiry({ ...goodStay, checkIn: '2026-11-30' }, TODAY);
+  assert.match(r.errors.checkIn, /check-in date/i);
+  assert.match(r.errors.checkIn, /today or later/i);
+  assert.equal(validateStayEnquiry({ ...goodStay, checkIn: TODAY }, TODAY).valid, true);
+});
+
+test('stay: an impossible check-in date is rejected', () => {
+  assert.match(validateStayEnquiry({ ...goodStay, checkIn: '2027-02-31' }, TODAY).errors.checkIn, /valid date/i);
+});
+
+test('stay: unknown nights and room type are rejected', () => {
+  const r = validateStayEnquiry({ ...goodStay, nights: '6', roomType: 'penthouse' }, TODAY);
+  assert.deepEqual(Object.keys(r.errors).sort(), ['nights', 'roomType']);
+});
+
+// ---------- formatting + messages ----------
 test('formatDate renders weekday, day, month name and year without timezone drift', () => {
   assert.equal(formatDate('2027-02-01'), 'Monday, 1 February 2027');
   assert.equal(formatDate('2026-12-31'), 'Thursday, 31 December 2026');
 });
 
-test('buildMessage (room) names the room type, date and lease', () => {
-  const m = buildMessage('room', { moveIn: '2027-02-01', lease: '10', roomType: 'premium' });
-  assert.match(m, /Premium en-suite room/);
-  assert.match(m, /Monday, 1 February 2027/);
-  assert.match(m, /10 months/);
-});
-
-test('buildMessage (venue) names the event type, date and guests', () => {
-  const m = buildMessage('venue', { eventDate: '2027-06-12', eventType: 'wedding', guests: '120' });
-  assert.match(m, /Wedding/);
+test('buildMessage (wedding) names the service, date and guests, and talks about a wedding', () => {
+  const m = buildMessage('wedding', goodWedding);
+  assert.match(m, /wedding/i);
+  assert.match(m, /Ceremony and reception/);
   assert.match(m, /Saturday, 12 June 2027/);
   assert.match(m, /120 guests/);
+});
+
+test('buildMessage (stay) names the room, check-in date and nights, and talks about the guesthouse', () => {
+  const m = buildMessage('stay', goodStay);
+  assert.match(m, /guesthouse/i);
+  assert.match(m, /Bridal Suite/);
+  assert.match(m, /Monday, 1 February 2027/);
+  assert.match(m, /2 nights/);
+});
+
+test('buildMessage (stay) says "1 night", not "1 nights"', () => {
+  const m = buildMessage('stay', { ...goodStay, nights: '1' });
+  assert.match(m, /1 night\b/);
+  assert.doesNotMatch(m, /1 nights/);
+});
+
+test('messages never use the old student wording', () => {
+  for (const m of [buildMessage('wedding', goodWedding), buildMessage('stay', goodStay)]) assert.doesNotMatch(m, /student|lease|academic|move-in|study/i);
 });
 
 // ---------- URL builders ----------
@@ -97,8 +137,8 @@ test('buildWhatsAppUrl refuses an empty number rather than building a broken lin
 });
 
 test('buildMailtoUrl encodes subject and body with %20 and %0A', () => {
-  const url = buildMailtoUrl('hello@example.com', 'Room enquiry', 'Line one\nLine two & more');
-  assert.equal(url, 'mailto:hello@example.com?subject=Room%20enquiry&body=Line%20one%0ALine%20two%20%26%20more');
+  const url = buildMailtoUrl('hello@example.com', 'Wedding enquiry', 'Line one\nLine two & more');
+  assert.equal(url, 'mailto:hello@example.com?subject=Wedding%20enquiry&body=Line%20one%0ALine%20two%20%26%20more');
 });
 
 // ---------- local date helper ----------

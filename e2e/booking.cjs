@@ -17,37 +17,43 @@ const SHOTS = process.env.SHOTS || '/tmp';
 
   // --- initial state (regression: author display rules must not defeat [hidden]) ---
   check('summary panel is hidden on first load', await page.locator('[data-booking-summary]').isHidden());
-  check('venue panel is hidden on first load', await page.locator('#panel-venue').isHidden());
+  check('the guesthouse-stay panel is hidden on first load (weddings lead)', await page.locator('#panel-stay').isHidden());
+  check('the wedding tab is first and selected', (await page.locator('.tabs [role="tab"]').first().getAttribute('id')) === 'tab-wedding' && (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true');
   check('every [hidden] element is actually not displayed', await page.evaluate(() => [...document.querySelectorAll('[hidden]')].every((e) => getComputedStyle(e).display === 'none')));
 
-  // --- room: validation ---
-  const room = page.locator('form[data-kind="room"]');
-  await room.locator('button[type="submit"]').click();
-  const errTexts = await room.locator('.field__error:not([hidden])').allInnerTexts();
-  check('empty room form shows 3 visible errors', errTexts.length === 3, JSON.stringify(errTexts));
-  check('first invalid field receives focus', await page.evaluate(() => document.activeElement.id === 'room-moveIn'));
-  check('invalid field has aria-invalid + aria-describedby', await page.evaluate(() => { const e = document.getElementById('room-moveIn'); return e.getAttribute('aria-invalid') === 'true' && e.getAttribute('aria-describedby') === 'room-moveIn-error'; }));
+  // --- wedding: validation ---
+  const wedding = page.locator('form[data-kind="wedding"]');
+  await wedding.locator('button[type="submit"]').click();
+  const errTexts = await wedding.locator('.field__error:not([hidden])').allInnerTexts();
+  check('empty wedding form shows 3 visible errors', errTexts.length === 3, JSON.stringify(errTexts));
+  check('first invalid field receives focus', await page.evaluate(() => document.activeElement.id === 'wedding-date'));
+  check('invalid field has aria-invalid + aria-describedby', await page.evaluate(() => { const e = document.getElementById('wedding-date'); return e.getAttribute('aria-invalid') === 'true' && e.getAttribute('aria-describedby') === 'wedding-date-error'; }));
   check('live region announces the error count', /Please fix 3 fields/.test(await page.locator('[data-booking-live]').innerText()));
   await page.screenshot({ path: `${SHOTS}/m2-desktop-errors.png` });
 
   // clearing on change
-  await page.selectOption('#room-lease', '10');
-  check('error clears once the field is changed', await page.locator('#room-lease-error').isHidden());
+  await page.selectOption('#wedding-service', 'ceremony-reception');
+  check('error clears once the field is changed', await page.locator('#wedding-service-error').isHidden());
 
   // past date rejected
-  await page.fill('#room-moveIn', '2020-01-01'); await page.selectOption('#room-roomType', 'single');
-  await room.locator('button[type="submit"]').click();
-  check('past move-in date rejected with message', /today or later/.test(await page.locator('#room-moveIn-error').innerText()));
+  await page.fill('#wedding-date', '2020-01-01'); await page.fill('#wedding-guests', '120');
+  await wedding.locator('button[type="submit"]').click();
+  check('past wedding date rejected with message', /today or later/.test(await page.locator('#wedding-date-error').innerText()));
 
-  // --- room: success -> summary ---
-  await page.fill('#room-moveIn', '2030-02-01');
-  await room.locator('button[type="submit"]').click();
+  // guest bounds
+  await page.fill('#wedding-date', '2030-06-15'); await page.fill('#wedding-guests', '0');
+  await wedding.locator('button[type="submit"]').click();
+  check('guests=0 rejected', /1 to 1000/.test(await page.locator('#wedding-guests-error').innerText()));
+
+  // --- wedding: success -> summary ---
+  await page.fill('#wedding-guests', '120');
+  await wedding.locator('button[type="submit"]').click();
   check('summary shown, form flow hidden', await page.locator('[data-booking-summary]').isVisible() && await page.locator('[data-booking-flow]').isHidden());
   check('focus moves to summary title', await page.evaluate(() => document.activeElement.hasAttribute('data-summary-title')));
   const wa = await page.locator('[data-send-whatsapp]').getAttribute('href');
   check('WhatsApp link targets the configured number', wa.startsWith('https://wa.me/27000000000?text='), wa);
   const waText = decodeURIComponent(wa.split('?text=')[1]);
-  check('WhatsApp message has room, date and lease', /Single room/.test(waText) && /Friday, 1 February 2030/.test(waText) && /10 months/.test(waText), waText);
+  check('WhatsApp message has the wedding, service, date and guests', /wedding/i.test(waText) && /Ceremony and reception/.test(waText) && /Saturday, 15 June 2030/.test(waText) && /120 guests/.test(waText), waText);
   const preview = await page.inputValue('#booking-message').catch(() => null);
   check('summary previews the exact message in a read-only box', preview === waText && await page.locator('#booking-message').getAttribute('readonly') !== null, String(preview));
   check('message box has a label', await page.evaluate(() => !!document.querySelector('label[for="booking-message"]')));
@@ -55,34 +61,34 @@ const SHOTS = process.env.SHOTS || '/tmp';
   check('Copy message puts the message on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())) === waText);
   check('Copy button confirms with "Copied"', /copied/i.test(await page.locator("[data-copy-message]").innerText()));
   const mail = await page.locator('[data-send-email]').getAttribute('href');
-  check('mailto link has recipient + subject', mail.startsWith('mailto:hello@abusekhovillage.example?subject=Student%20room%20enquiry'), mail);
+  check('mailto link has recipient + wedding subject', mail.startsWith('mailto:hello@abusekhovillage.example?subject=Wedding%20enquiry'), mail);
   await page.screenshot({ path: `${SHOTS}/m2-desktop-summary.png` });
 
   // edit returns to the form
   await page.locator('[data-edit]').click();
-  check('Edit details restores the form with values kept', await page.locator('[data-booking-flow]').isVisible() && (await page.inputValue('#room-moveIn')) === '2030-02-01');
-  check('focus returns to first field', await page.evaluate(() => document.activeElement.id === 'room-moveIn'));
+  check('Edit details restores the form with values kept', await page.locator('[data-booking-flow]').isVisible() && (await page.inputValue('#wedding-date')) === '2030-06-15');
+  check('focus returns to first field', await page.evaluate(() => document.activeElement.id === 'wedding-date'));
 
   // --- tabs keyboard ---
-  await page.locator('#tab-room').focus();
+  await page.locator('#tab-wedding').focus();
   await page.keyboard.press('ArrowRight');
-  check('ArrowRight selects the Venue tab and shows its panel', (await page.locator('#tab-venue').getAttribute('aria-selected')) === 'true' && await page.locator('#panel-venue').isVisible() && await page.locator('#panel-room').isHidden());
-  check('roving tabindex: inactive tab not in tab order', (await page.locator('#tab-room').getAttribute('tabindex')) === '-1');
+  check('ArrowRight selects the Stay tab and shows its panel', (await page.locator('#tab-stay').getAttribute('aria-selected')) === 'true' && await page.locator('#panel-stay').isVisible() && await page.locator('#panel-wedding').isHidden());
+  check('roving tabindex: inactive tab not in tab order', (await page.locator('#tab-wedding').getAttribute('tabindex')) === '-1');
   await page.keyboard.press('Home');
-  check('Home returns to the first tab', (await page.locator('#tab-room').getAttribute('aria-selected')) === 'true');
+  check('Home returns to the first tab', (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true');
   await page.keyboard.press('End');
 
-  // --- venue ---
-  const venue = page.locator('form[data-kind="venue"]');
-  await page.fill('#venue-eventDate', '2030-06-15'); await page.selectOption('#venue-eventType', 'wedding'); await page.fill('#venue-guests', '0');
-  await venue.locator('button[type="submit"]').click();
-  check('guests=0 rejected', /1 to 1000/.test(await page.locator('#venue-guests-error').innerText()));
-  await page.fill('#venue-guests', '120');
-  await venue.locator('button[type="submit"]').click();
+  // --- guesthouse stay ---
+  const stay = page.locator('form[data-kind="stay"]');
+  await stay.locator('button[type="submit"]').click();
+  check('empty stay form shows 3 visible errors', (await stay.locator('.field__error:not([hidden])').count()) === 3);
+  await page.fill('#stay-checkIn', '2030-02-01'); await page.selectOption('#stay-nights', '2'); await page.selectOption('#stay-roomType', 'suite');
+  await stay.locator('button[type="submit"]').click();
   const wa2 = decodeURIComponent((await page.locator('[data-send-whatsapp]').getAttribute('href')).split('?text=')[1]);
-  check('venue message has type, date, guests', /Wedding/.test(wa2) && /Saturday, 15 June 2030/.test(wa2) && /120 guests/.test(wa2), wa2);
+  check('stay message has room, check-in date and nights', /guesthouse/i.test(wa2) && /Bridal Suite/.test(wa2) && /Friday, 1 February 2030/.test(wa2) && /2 nights/.test(wa2), wa2);
+  check('stay email subject says guesthouse stay', (await page.locator('[data-send-email]').getAttribute('href')).includes('subject=Guesthouse%20stay%20enquiry'));
   await page.locator('[data-edit]').click();
-  check('Edit returns to the venue form (not room)', await page.locator('#panel-venue').isVisible());
+  check('Edit returns to the stay form (not the wedding form)', await page.locator('#panel-stay').isVisible());
 
   // --- responsive ---
   for (const [w, h] of [[375, 812], [768, 1024], [1024, 800], [1440, 900]]) {

@@ -28,14 +28,14 @@ const SHOTS = process.env.SHOTS || '/tmp';
 
   // prefill behaviour
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator('[data-prefill="room:premium"]').first().click();
+  await page.locator('[data-prefill="stay:suite"]').first().click();
   await page.waitForTimeout(800);
-  check('Enquire (premium) selects room tab + premium room type', (await page.locator('#tab-room').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#room-roomType')) === 'premium');
-  check('prefill focuses the first empty field (move-in date)', await page.evaluate(() => document.activeElement.id === 'room-moveIn'));
-  await page.locator('[data-prefill="venue:wedding"]').first().click();
+  check('Enquire (Bridal Suite) selects the stay tab + the suite', (await page.locator('#tab-stay').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#stay-roomType')) === 'suite');
+  check('prefill focuses the first empty field (check-in date)', await page.evaluate(() => document.activeElement.id === 'stay-checkIn'));
+  await page.locator('[data-prefill="wedding:ceremony-reception"]').first().click();
   await page.waitForTimeout(800);
-  check('Check your date selects venue tab + wedding', (await page.locator('#tab-venue').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#venue-eventType')) === 'wedding' && await page.locator('#panel-venue').isVisible());
-  check('prefill works again after switching tabs (room:single)', await (async () => { await page.locator('[data-prefill="room:single"]').first().click(); await page.waitForTimeout(500); return (await page.inputValue('#room-roomType')) === 'single' && await page.locator('#panel-room').isVisible(); })());
+  check('Plan your wedding selects the wedding tab + ceremony and reception', (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#wedding-service')) === 'ceremony-reception' && await page.locator('#panel-wedding').isVisible());
+  check('prefill works again after switching tabs (stay:double)', await (async () => { await page.locator('[data-prefill="stay:double"]').first().click(); await page.waitForTimeout(500); return (await page.inputValue('#stay-roomType')) === 'double' && await page.locator('#panel-stay').isVisible(); })());
 
   // responsive + shots
   for (const [w, hh] of [[375, 812], [768, 1024], [1024, 800], [1440, 900]]) {

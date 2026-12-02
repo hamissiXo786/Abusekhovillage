@@ -15,20 +15,20 @@ const secs = (s) => parseFloat(s.split(',')[0]);
   await page.waitForTimeout(1500);
 
   // ---- directional reveals: start state ----
-  let s = await style(page, '#village .intro__text'); check('intro text starts hidden and shifted LEFT', s.opacity === '0' && parse(s.transform).tx < 0, JSON.stringify(s));
-  s = await style(page, '#village .intro__media'); check('intro image starts hidden and shifted RIGHT', s.opacity === '0' && parse(s.transform).tx > 0, JSON.stringify(s));
-  s = await style(page, '#rooms .card'); check('room cards start hidden and scaled down', s.opacity === '0' && parse(s.transform).sx < 1, JSON.stringify(s));
+  let s = await style(page, '#welcome .intro__text'); check('intro text starts hidden and shifted LEFT', s.opacity === '0' && parse(s.transform).tx < 0, JSON.stringify(s));
+  s = await style(page, '#welcome .intro__media'); check('intro image starts hidden and shifted RIGHT', s.opacity === '0' && parse(s.transform).tx > 0, JSON.stringify(s));
+  s = await style(page, '#stay .card'); check('room cards start hidden and scaled down', s.opacity === '0' && parse(s.transform).sx < 1, JSON.stringify(s));
   s = await style(page, '.trust__item'); check('trust items start hidden and shifted DOWN (slide up)', s.opacity === '0' && parse(s.transform).ty > 0, JSON.stringify(s));
   const promos = await page.evaluate(() => [...document.querySelectorAll('.promo')].map((e) => getComputedStyle(e).transform));
   check('promos slide in from opposite sides', parse(promos[0]).tx < 0 && parse(promos[1]).tx > 0, JSON.stringify(promos));
-  check('section headings reveal piece by piece (eyebrow, title, text)', await page.evaluate(() => [...document.querySelectorAll('#rooms .section-head > *')].every((e) => e.hasAttribute('data-reveal'))));
-  const delays = await page.evaluate(() => [...document.querySelectorAll('#rooms .card')].map((e) => parseInt(getComputedStyle(e).getPropertyValue('--reveal-delay'))));
+  check('section headings reveal piece by piece (eyebrow, title, text)', await page.evaluate(() => [...document.querySelectorAll('#stay .section-head > *')].every((e) => e.hasAttribute('data-reveal'))));
+  const delays = await page.evaluate(() => [...document.querySelectorAll('#stay .card')].map((e) => parseInt(getComputedStyle(e).getPropertyValue('--reveal-delay'))));
   check('siblings stagger with increasing delays', delays.length === 3 && delays[0] < delays[1] && delays[1] < delays[2], JSON.stringify(delays));
-  s = await style(page, '#rooms .card'); check('only opacity and transform animate (compositor-only)', /^opacity, transform$/.test(s.transitionProperty), s.transitionProperty);
+  s = await style(page, '#stay .card'); check('only opacity and transform animate (compositor-only)', /^opacity, transform$/.test(s.transitionProperty), s.transitionProperty);
 
   // ---- reveal on scroll + settle ----
-  await page.locator('#rooms .cards').scrollIntoViewIfNeeded(); await page.waitForTimeout(1800);
-  s = await style(page, '#rooms .card'); check('cards settle to opacity 1 and no transform once revealed', s.opacity === '1' && parse(s.transform).tx === 0 && parse(s.transform).ty === 0 && parse(s.transform).sx === 1, JSON.stringify(s));
+  await page.locator('#stay .cards').scrollIntoViewIfNeeded(); await page.waitForTimeout(1800);
+  s = await style(page, '#stay .card'); check('cards settle to opacity 1 and no transform once revealed', s.opacity === '1' && parse(s.transform).tx === 0 && parse(s.transform).ty === 0 && parse(s.transform).sx === 1, JSON.stringify(s));
 
   // ---- load sequence ----
   s = await style(page, '.site-header'); check('header slides in on load', /header-in/.test(s.animationName), s.animationName);
@@ -40,21 +40,21 @@ const secs = (s) => parseFloat(s.split(',')[0]);
   // ---- tab panels slide by direction ----
   await page.evaluate(() => window.scrollTo(0, 0));
   check('no panel animates on initial load', await page.evaluate(() => [...document.querySelectorAll('[role="tabpanel"]')].every((p) => !p.hasAttribute('data-dir'))));
-  await page.locator('#venue').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
-  await page.locator('#vt-events').click(); await page.waitForTimeout(50);
-  s = await style(page, '#vp-events'); check('venue tab forward: panel slides in from the right', (await page.locator('#vp-events').getAttribute('data-dir')) === 'forward' && /panel-in-forward/.test(s.animationName), s.animationName);
-  await page.locator('#vt-wedding').click(); await page.waitForTimeout(50);
-  s = await style(page, '#vp-wedding'); check('venue tab back: panel slides in from the left', (await page.locator('#vp-wedding').getAttribute('data-dir')) === 'back' && /panel-in-back/.test(s.animationName), s.animationName);
-  await page.locator('#tab-venue').scrollIntoViewIfNeeded(); await page.locator('#tab-venue').click(); await page.waitForTimeout(50);
-  s = await style(page, '#panel-venue'); check('booking tabs animate too', /panel-in-forward/.test(s.animationName), s.animationName);
-  await page.locator('#tab-room').click();
+  await page.locator('#weddings').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+  await page.locator('#vt-reception').click(); await page.waitForTimeout(50);
+  s = await style(page, '#vp-reception'); check('venue tab forward: panel slides in from the right', (await page.locator('#vp-reception').getAttribute('data-dir')) === 'forward' && /panel-in-forward/.test(s.animationName), s.animationName);
+  await page.locator('#vt-ceremony').click(); await page.waitForTimeout(50);
+  s = await style(page, '#vp-ceremony'); check('venue tab back: panel slides in from the left', (await page.locator('#vp-ceremony').getAttribute('data-dir')) === 'back' && /panel-in-back/.test(s.animationName), s.animationName);
+  await page.locator('#tab-stay').scrollIntoViewIfNeeded(); await page.locator('#tab-stay').click(); await page.waitForTimeout(50);
+  s = await style(page, '#panel-stay'); check('booking tabs animate too', /panel-in-forward/.test(s.animationName), s.animationName);
+  await page.locator('#tab-wedding').click();
 
   // ---- feedback motion ----
   await page.locator('#booking').scrollIntoViewIfNeeded();
-  await page.locator('form[data-kind="room"] button[type=submit]').click(); await page.waitForTimeout(50);
+  await page.locator('form[data-kind="wedding"] button[type=submit]').click(); await page.waitForTimeout(50);
   s = await style(page, '.field__error:not([hidden])'); check('validation errors slide/fade in', /error-in/.test(s.animationName), s.animationName);
-  await page.selectOption('#room-lease', '10'); await page.selectOption('#room-roomType', 'single'); await page.fill('#room-moveIn', '2031-02-01');
-  await page.locator('form[data-kind="room"] button[type=submit]').click(); await page.waitForTimeout(50);
+  await page.fill('#wedding-guests', '120'); await page.selectOption('#wedding-service', 'ceremony-reception'); await page.fill('#wedding-date', '2031-02-01');
+  await page.locator('form[data-kind="wedding"] button[type=submit]').click(); await page.waitForTimeout(50);
   s = await style(page, '[data-booking-summary]'); check('summary rises in', /rise-small/.test(s.animationName), s.animationName);
   await page.locator('[data-edit]').click(); await page.waitForTimeout(50);
   s = await style(page, '[data-booking-flow]'); check('form animates back in on Edit', /rise-small/.test(s.animationName), s.animationName);
@@ -110,8 +110,8 @@ const secs = (s) => parseFloat(s.split(',')[0]);
   await rm.goto(base + '/index.html', { waitUntil: 'networkidle' });
   s = await style(rm, '.site-header'); check('reduced motion: load animations are effectively instant', secs(s.animationDuration) <= 0.001, s.animationDuration);
   check('reduced motion: nothing is hidden or displaced', await rm.evaluate(() => [...document.querySelectorAll('[data-reveal]')].every((e) => { const c = getComputedStyle(e); return c.opacity === '1' && c.transform === 'none'; })));
-  await rm.locator('#vt-events').scrollIntoViewIfNeeded(); await rm.locator('#vt-events').click(); await rm.waitForTimeout(50);
-  s = await style(rm, '#vp-events'); check('reduced motion: tab panels do not slide', secs(s.animationDuration) <= 0.001, s.animationDuration);
+  await rm.locator('#vt-reception').scrollIntoViewIfNeeded(); await rm.locator('#vt-reception').click(); await rm.waitForTimeout(50);
+  s = await style(rm, '#vp-reception'); check('reduced motion: tab panels do not slide', secs(s.animationDuration) <= 0.001, s.animationDuration);
 
   check('no JS/console errors', errors.length === 0, errors.join(' | '));
   await close(); done();

@@ -10,14 +10,14 @@ const SHOTS = process.env.SHOTS || '/tmp';
   await page.goto(base + '/index.html', { waitUntil: 'networkidle' });
 
   // ---------- venue tabs ----------
-  const tabs = page.locator('#venue [role="tab"]');
-  check('venue section has 4 tabs and 4 panels', (await tabs.count()) === 4 && (await page.locator('#venue [role="tabpanel"]').count()) === 4);
-  check('exactly one venue panel visible at load', await page.evaluate(() => [...document.querySelectorAll('#venue [role="tabpanel"]')].filter((p) => p.offsetParent !== null).length === 1));
-  await page.locator('#venue').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+  const tabs = page.locator('#weddings [role="tab"]');
+  check('wedding section has 4 tabs and 4 panels', (await tabs.count()) === 4 && (await page.locator('#weddings [role="tabpanel"]').count()) === 4);
+  check('exactly one wedding panel visible at load', await page.evaluate(() => [...document.querySelectorAll('#weddings [role="tabpanel"]')].filter((p) => p.offsetParent !== null).length === 1));
+  await page.locator('#weddings').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
   await page.screenshot({ path: `${SHOTS}/m4-venue-1.png` });
   await tabs.nth(0).focus();
   await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
-  check('ArrowRight x2 selects 3rd tab', (await tabs.nth(2).getAttribute('aria-selected')) === 'true' && await page.locator('#venue [role="tabpanel"]:visible').count() === 1);
+  check('ArrowRight x2 selects 3rd tab', (await tabs.nth(2).getAttribute('aria-selected')) === 'true' && await page.locator('#weddings [role="tabpanel"]:visible').count() === 1);
   await page.keyboard.press('End');
   check('End selects last tab', (await tabs.nth(3).getAttribute('aria-selected')) === 'true');
   await page.keyboard.press('ArrowRight');
@@ -26,8 +26,9 @@ const SHOTS = process.env.SHOTS || '/tmp';
   const panelId = await tabs.nth(1).getAttribute('aria-controls');
   check('tab aria-controls points to a visible panel labelled by the tab', await page.evaluate((id) => { const p = document.getElementById(id); return p && p.offsetParent !== null && p.getAttribute('aria-labelledby') && document.getElementById(p.getAttribute('aria-labelledby')) !== null; }, panelId));
   await page.screenshot({ path: `${SHOTS}/m4-venue-2.png` });
-  await page.locator(`#${panelId} [data-prefill]`).click(); await page.waitForTimeout(800);
-  check('panel CTA prefills the venue booking form', (await page.locator('#tab-venue').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#venue-eventType')) !== '');
+  await page.locator('#booking').scrollIntoViewIfNeeded(); await page.locator('#tab-stay').click(); // start on the OTHER tab, so the click below must switch it
+  await page.locator(`#${panelId} [data-prefill]`).scrollIntoViewIfNeeded(); await page.locator(`#${panelId} [data-prefill]`).click(); await page.waitForTimeout(800);
+  check('a wedding panel CTA switches the booking bar to the wedding tab and prefills it', (await page.locator('#tab-wedding').getAttribute('aria-selected')) === 'true' && (await page.inputValue('#wedding-service')) !== '');
 
   // ---------- testimonials carousel ----------
   const car = page.locator('[data-carousel]');
@@ -67,7 +68,7 @@ const SHOTS = process.env.SHOTS || '/tmp';
     check(`no horizontal scroll at ${w}px`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   }
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.locator('#venue').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+  await page.locator('#weddings').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
   await page.screenshot({ path: `${SHOTS}/m4-venue-mobile.png` });
   await page.locator('[data-carousel]').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
   await page.screenshot({ path: `${SHOTS}/m4-testimonials-mobile.png` });

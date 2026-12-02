@@ -9,15 +9,15 @@ const { start, check, done } = require('./lib.cjs');
 
   // 1. real browser: today's local date is accepted
   const today = await page.evaluate(() => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; });
-  await page.fill('#room-moveIn', today); await page.selectOption('#room-lease', '6'); await page.selectOption('#room-roomType', 'sharing');
-  await page.locator('form[data-kind="room"] button[type=submit]').click();
+  await page.fill('#wedding-date', today); await page.fill('#wedding-guests', '80'); await page.selectOption('#wedding-service', 'ceremony');
+  await page.locator('form[data-kind="wedding"] button[type=submit]').click();
   check("today's local date is accepted in a real browser", await page.locator('[data-booking-summary]').isVisible(), today);
 
   // 2. prefill while the summary is open returns to the form with the new choice
-  await page.locator('[data-prefill="room:premium"]').first().click(); await page.waitForTimeout(900);
+  await page.locator('[data-prefill="wedding:ceremony-reception"]').first().click(); await page.waitForTimeout(900);
   check('prefill while summary is open restores the form', await page.locator('[data-booking-flow]').isVisible() && await page.locator('[data-booking-summary]').isHidden());
-  check('prefill replaced the room type with the new choice', (await page.inputValue('#room-roomType')) === 'premium');
-  check('previously entered date is kept', (await page.inputValue('#room-moveIn')) === today);
+  check('prefill replaced the service with the new choice', (await page.inputValue('#wedding-service')) === 'ceremony-reception');
+  check('previously entered date is kept', (await page.inputValue('#wedding-date')) === today);
 
   // 3. skip link
   const fresh = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();

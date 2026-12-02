@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const { start, check, done } = require('./lib.cjs');
 const ROOT = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.resolve(__dirname, '..');
-const SLOTS = ['hero', 'intro', 'room-single', 'room-sharing', 'room-premium', 'venue-wedding', 'venue-events', 'venue-gardens', 'venue-catering', 'promo-early', 'promo-wedding', 'gallery-1', 'gallery-2', 'gallery-3', 'gallery-4', 'gallery-5'];
+const SLOTS = ['hero', 'intro', 'room-suite', 'room-double', 'room-twin', 'venue-ceremony', 'venue-reception', 'venue-gardens', 'venue-catering', 'promo-wedding', 'promo-stay', 'gallery-1', 'gallery-2', 'gallery-3', 'gallery-4', 'gallery-5'];
 const KB = 1024;
 const webpSize = (buf) => { // VP8 (lossy), VP8L (lossless) and VP8X (extended) headers
   const t = buf.slice(12, 16).toString();

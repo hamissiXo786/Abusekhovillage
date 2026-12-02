@@ -121,17 +121,17 @@ const parseRgb = (s) => { const m = /rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+
   bad = await scan(page); check('scrolled (solid header): every element is black/white/grey', bad.length === 0, bad.join(' | '));
   await page.locator('.btn--primary').first().hover(); await page.waitForTimeout(300);
   bad = await scan(page); check('hover state of the primary button is neutral', bad.length === 0, bad.join(' | '));
-  await page.locator('#vt-events').scrollIntoViewIfNeeded(); await page.locator('#vt-events').click(); await page.waitForTimeout(700);
+  await page.locator('#vt-reception').scrollIntoViewIfNeeded(); await page.locator('#vt-reception').click(); await page.waitForTimeout(700);
   bad = await scan(page); check('venue section (dark) and tab switch are neutral', bad.length === 0, bad.join(' | '));
   await page.locator('#booking').scrollIntoViewIfNeeded();
-  await page.selectOption('#room-lease', '10'); await page.selectOption('#room-roomType', 'single'); await page.fill('#room-moveIn', '2031-02-01');
-  await page.locator('form[data-kind="room"] button[type=submit]').click(); await page.waitForTimeout(800);
+  await page.fill('#wedding-guests', '120'); await page.selectOption('#wedding-service', 'ceremony-reception'); await page.fill('#wedding-date', '2031-02-01');
+  await page.locator('form[data-kind="wedding"] button[type=submit]').click(); await page.waitForTimeout(800);
   bad = await scan(page); check('booking summary step is neutral', bad.length === 0, bad.join(' | '));
 
   { const n = await forceStates(page); await page.waitForTimeout(500); bad = await scan(page);
     check(`hover / focus / active states of all ${n} interactive elements are neutral`, n > 40 && bad.length === 0, n <= 40 ? 'forced too few elements: ' + n : bad.join(' | ')); }
   { // same on the dark venue section and the light-card state, scrolled into view so every context is rendered
-    const p2 = await mk(1440, 900); await p2.locator('#venue').scrollIntoViewIfNeeded(); await p2.waitForTimeout(900);
+    const p2 = await mk(1440, 900); await p2.locator('#weddings').scrollIntoViewIfNeeded(); await p2.waitForTimeout(900);
     await forceStates(p2); await p2.waitForTimeout(500); bad = await scan(p2); check('forced states are neutral with the dark venue section in view', bad.length === 0, bad.join(' | ')); }
 
   { // browser defaults are blue: text selection, native pickers and checkboxes must follow the brand too
@@ -142,7 +142,7 @@ const parseRgb = (s) => { const m = /rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+
   const btn = (pg, sel) => pg.evaluate((s) => { const el = document.querySelector(s); if (!el) return null; const cs = getComputedStyle(el); return { fg: cs.color, bg: cs.backgroundColor, text: el.textContent.trim().slice(0, 24) }; }, sel);
   const verdict = (b) => { if (!b) return 'missing'; const f = parseRgb(b.fg), g = parseRgb(b.bg); if (!f || !g || g.a < 0.99) return `bg not opaque (${b.bg})`; const c = contrast(f.rgb, g.rgb); return c >= 4.5 ? true : `contrast ${c.toFixed(2)} (${b.fg} on ${b.bg})`; };
   const top = await mk(1440, 900);
-  for (const [label, sel] of [['header CTA over the hero', '.site-header .btn--primary'], ['hero CTA', '.hero .btn--primary'], ['booking submit (white card)', '#booking .btn--primary'], ['promo CTA (on photo)', '.promo .btn--primary'], ['venue panel CTA (dark section)', '#vp-wedding .btn']]) {
+  for (const [label, sel] of [['header CTA over the hero', '.site-header .btn--primary'], ['hero CTA', '.hero .btn--primary'], ['booking submit (white card)', '#booking .btn--primary'], ['promo CTA (on photo)', '.promo .btn--primary'], ['venue panel CTA (dark section)', '#vp-ceremony .btn']]) {
     const v = verdict(await btn(top, sel)); check(`primary action readable: ${label}`, v === true, String(v));
   }
   await top.evaluate(() => window.scrollTo(0, 1500)); await top.waitForTimeout(700);

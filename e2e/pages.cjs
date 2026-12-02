@@ -73,9 +73,9 @@ const EXTERNAL_OK = /^https:\/\/(facebook\.com|instagram\.com|wa\.me|www\.google
   check('under /Abusekhovillage/ nothing 404s (no root-relative URL slipped in)', bad4xx.length === 0, bad4xx.slice(0, 4).join(' | '));
   check('under /Abusekhovillage/ fonts and the hero photo load', await page.evaluate(async () => { await document.fonts.ready; const h = document.querySelector('.hero img'); return ['400 1em "Caveat Brush"', '400 1em "DM Sans"', '600 1em "Fraunces"'].every((f) => document.fonts.check(f)) && h.naturalWidth > 0; }));
   check('the live page carries the noindex tag and its canonical URL', await page.evaluate((s) => document.querySelector('meta[name="robots"]').content === 'noindex, nofollow' && document.querySelector('link[rel="canonical"]').href === s, SITE));
-  await page.selectOption('#room-lease', '10'); await page.selectOption('#room-roomType', 'single'); await page.fill('#room-moveIn', '2031-02-01');
-  await page.locator('form[data-kind="room"] button[type=submit]').click(); await page.waitForTimeout(700);
-  check('under /Abusekhovillage/ the booking bar works end to end (summary appears with the message)', await page.locator('[data-booking-summary]').isVisible() && /Single room/.test(await page.inputValue('#booking-message')));
+  await page.fill('#wedding-guests', '120'); await page.selectOption('#wedding-service', 'ceremony-reception'); await page.fill('#wedding-date', '2031-02-01');
+  await page.locator('form[data-kind="wedding"] button[type=submit]').click(); await page.waitForTimeout(700);
+  check('under /Abusekhovillage/ the booking bar works end to end (summary appears with the message)', await page.locator('[data-booking-summary]').isVisible() && /Ceremony and reception/.test(await page.inputValue('#booking-message')));
   const r404 = await page.request.get(base.replace('/Abusekhovillage', '') + '/assets/css/tokens.css'); // proves the subpath simulation is strict
   check('the subpath server really is strict (a root-level asset URL returns 404)', r404.status() === 404);
   check('no JS or console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
